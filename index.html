@@ -1177,6 +1177,7 @@
         setNotice("cloneNotice", "Voice clone ban raha hai, kripya rukhein...", "");
         try {
           const fd = new FormData();
+          fd.append("type", "tts");
           fd.append("title", title);
           fd.append("voices", file, file.name || "sample.mp3");
           fd.append("visibility", "private");
@@ -1203,9 +1204,12 @@
           }
 
           if (!res.ok) {
+            const detailArr = Array.isArray(parsed?.detail)
+              ? parsed.detail.map((d) => `${d.loc?.join(".") || "field"}: ${d.msg}`).join(" | ")
+              : null;
             const errTxt =
+              detailArr ||
               parsed?.message ||
-              parsed?.detail ||
               parsed?.error ||
               (rawText ? rawText.slice(0, 240) : `HTTP ${res.status}`);
             throw new Error(errTxt);

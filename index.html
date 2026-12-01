@@ -2,105 +2,209 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fish Audio Studio — Janusia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Janu Free TTS</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card-2: #192444;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
+      --bg: #070b16;
+      --surface: #0e1629;
+      --surface-2: #15213d;
+      --text: #f3f6ff;
+      --muted: #94a3c8;
       --accent: #f59e0b;
-      --accent-2: #38bdf8;
-      --danger: #f87171;
-      --ok: #34d399;
-      --border: rgba(255, 255, 255, 0.12);
+      --accent-2: #22d3ee;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --line: rgba(255, 255, 255, 0.11);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    html,
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
-      color: var(--text);
+      padding: 0;
       min-height: 100vh;
-      padding: 16px;
+      background: radial-gradient(circle at top, #132042 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 780px;
+    .app {
+      max-width: 860px;
       margin: 0 auto;
+      padding: 14px;
       display: grid;
       gap: 14px;
     }
 
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .topbar {
+      background: rgba(14, 22, 41, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: conic-gradient(var(--accent) 0 50%, var(--accent-2) 50% 100%);
-      flex-shrink: 0;
-    }
-
-    .header h1 {
-      margin: 0;
+    .brand-orb {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #070b16;
+      font-weight: 900;
       font-size: 1.05rem;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2);
     }
 
-    .header p {
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
       margin: 2px 0 0;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .pill.ok {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pill.warn {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
       border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #fbbf24);
+      color: #090d18;
+    }
+
+    .panel {
+      display: none;
+      gap: 14px;
+    }
+
+    .panel.active {
+      display: grid;
+    }
+
+    .card {
+      background: rgba(14, 22, 41, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 16px;
       display: grid;
       gap: 12px;
     }
 
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     label {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: #dbeafe;
+      margin-bottom: 6px;
     }
 
     textarea,
     input,
     select {
       width: 100%;
-      background: var(--card-2);
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
       padding: 11px 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
 
     textarea {
-      min-height: 190px;
+      min-height: 185px;
       resize: vertical;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     textarea:focus,
@@ -109,386 +213,921 @@
       border-color: var(--accent-2);
     }
 
-    .meta {
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-bar {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       font-size: 0.82rem;
       color: var(--muted);
       flex-wrap: wrap;
     }
 
-    .actions {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 10px;
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--accent-2);
     }
 
-    button {
+    .btn {
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    button:active {
-      transform: scale(0.99);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #111827;
-    }
-
-    .btn-secondary {
-      background: #25335c;
-      color: var(--text);
-    }
-
-    .btn-download {
-      background: #0f766e;
-      color: #ecfdf5;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      gap: 8px;
+      text-decoration: none;
     }
 
-    .btn-download.disabled {
+    .btn:disabled {
       opacity: 0.45;
+      cursor: not-allowed;
       pointer-events: none;
     }
 
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent), #fbbf24);
+      color: #090d18;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--accent-2), #38bdf8);
+      color: #061322;
+    }
+
+    .btn-dark {
+      background: #1f2e54;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-green {
+      background: #059669;
+      color: #ecfdf5;
+    }
+
     .status {
+      padding: 11px 13px;
+      border-radius: 11px;
       font-size: 0.88rem;
       line-height: 1.45;
-      padding: 10px 12px;
-      border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       word-break: break-word;
     }
 
-    .status.error {
-      color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.4);
-      background: rgba(248, 113, 113, 0.08);
-    }
-
     .status.ok {
-      color: var(--ok);
-      border-color: rgba(52, 211, 153, 0.35);
-      background: rgba(52, 211, 153, 0.08);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.09);
     }
 
-    .grid-2 {
+    .status.err {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .voice-list {
+      max-height: 240px;
+      overflow-y: auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .voice-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .voice-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .voice-id {
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .block-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.96);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .block-overlay.show {
+      display: flex;
+    }
+
+    .block-box {
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
       gap: 12px;
     }
 
     audio {
       width: 100%;
-      margin-top: 4px;
     }
 
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    @media (max-width: 600px) {
-      .actions,
-      .grid-2 {
+    @media (max-width: 640px) {
+      .row-2,
+      .row-3,
+      .tabs {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="header">
-      <div class="logo"></div>
-      <div>
-        <h1>Fish Audio Studio</h1>
-        <p>Paste up to 10,000 characters, pick a voice, generate &amp; download full audio</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div>
-        <label for="textInput">Your text</label>
-        <textarea id="textInput" maxlength="10000" placeholder="Apna text yahan paste ya type karein..."></textarea>
-        <div class="meta" style="margin-top: 6px;">
-          <span id="charCount">0 / 10,000 characters</span>
-          <span id="estTime">about under 1 min of audio</span>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button id="generateBtn" class="btn-primary" type="button">Generate audio</button>
-        <button id="stopBtn" class="btn-secondary" type="button" disabled>Stop</button>
-        <button id="clearBtn" class="btn-secondary" type="button">Clear text</button>
-      </div>
-
-      <div id="statusBox" class="status">Ready. Apni Fish Audio API key aur text daal kar Generate audio dabayein.</div>
-
-      <div id="playerSection" style="display: none;">
-        <audio id="audioPlayer" controls preload="metadata"></audio>
-        <div style="margin-top: 10px;">
-          <a id="downloadLink" class="btn-download disabled" href="#" download="fish-audio.mp3">Download MP3</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin: 0; font-size: 1rem;">Connection</h2>
-
-      <div>
-        <label for="apiKeyInput">Fish Audio API key</label>
-        <input id="apiKeyInput" type="password" placeholder="sk_... ya apni Fish Audio API key" autocomplete="off" />
-      </div>
-
-      <div>
-        <label for="proxyUrlInput">API address (Proxy URL)</label>
-        <input id="proxyUrlInput" type="url" value="https://jaudio-proxy.polished-haze-db97.workers.dev" />
-        <div class="hint">Aapka Cloudflare proxy URL set hai; end mein extra slash ki zaroorat nahi.</div>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label for="referenceIdInput">Voice / Reference ID (optional)</label>
-          <input id="referenceIdInput" type="text" placeholder="Fish Audio Model / Voice ID" />
-        </div>
-        <div>
-          <label for="formatSelect">Audio format</label>
-          <select id="formatSelect">
-            <option value="mp3" selected>MP3</option>
-            <option value="wav">WAV</option>
-            <option value="opus">OPUS</option>
-          </select>
-        </div>
-      </div>
+<body oncontextmenu="return false;">
+  <div id="securityBlock" class="block-overlay">
+    <div class="block-box">
+      <h2 style="margin:0; color:#fca5a5;">Access Restricted</h2>
+      <p id="securityReason" style="margin:0; color:var(--muted); font-size:0.9rem; line-height:1.5;">
+        VPN / Proxy network detected ya key expire ho gayi hai. Normal direct connection ke saath try karein.
+      </p>
+      <button id="retrySecurityBtn" class="btn btn-gold" type="button">Recheck Connection</button>
     </div>
   </div>
 
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb">JT</div>
+        <div>
+          <h1>Janu Free TTS</h1>
+          <p>Fast Voice Studio • Protected Key • Voice Clone • All Voices</p>
+        </div>
+      </div>
+      <div class="pills">
+        <span id="keyStatusPill" class="pill warn">Key: Not Loaded</span>
+        <span id="expiryPill" class="pill">Expiry: --</span>
+        <span id="netPill" class="pill ok">Engine: Ready</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studioTab" type="button">TTS Studio</button>
+      <button class="tab-btn" data-tab="voicesTab" type="button">Voices &amp; Clone</button>
+      <button class="tab-btn" data-tab="ownerTab" type="button">Owner Lock</button>
+    </nav>
+
+    <!-- TAB 1: TTS STUDIO -->
+    <section id="studioTab" class="panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Protected Key File (.jkey)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Encrypted &amp; Expiry Checked</span>
+        </div>
+        <div>
+          <label for="keyFileUpload">Upload Protected Key File (.jkey)</label>
+          <input id="keyFileUpload" type="file" accept=".jkey,.bin,.dat,.txt" />
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:5px;">
+            Owner se mili protected key file yahan upload karein. File raw text mein readable nahi hoti.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <label for="ttsText">Your Script / Text</label>
+          <textarea id="ttsText" maxlength="10000" placeholder="Yahan apna text likhein ya paste karein (up to 10,000 chars)..."></textarea>
+          <div class="meta-bar" style="margin-top:6px;">
+            <span id="charCount">0 / 10,000 characters</span>
+            <span>Timer: <span id="liveTimer" class="timer-badge">0.0s</span></span>
+            <span id="estDuration">~0 sec audio</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect">
+              <option value="auto" selected>Auto Detect</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="en">English</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="mr">Marathi (मराठी)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="gu">Gujarati (ગુજરાતી)</option>
+              <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+            </select>
+          </div>
+          <div>
+            <label for="voiceIdInput">Voice / Reference ID (Manual ya Selected)</label>
+            <input id="voiceIdInput" type="text" placeholder="Voice ID daalein ya Voices tab se chunein" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="audioFormatSelect">Output Format</label>
+            <select id="audioFormatSelect">
+              <option value="mp3" selected>MP3 (Fast &amp; Compatible)</option>
+              <option value="wav">WAV (Lossless)</option>
+              <option value="opus">OPUS (Compact)</option>
+            </select>
+          </div>
+          <div>
+            <label for="speedModeSelect">Generation Speed Mode</label>
+            <select id="speedModeSelect">
+              <option value="balanced" selected>Ultra Fast (Balanced Latency)</option>
+              <option value="normal">High Quality (Normal Latency)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <button id="generateBtn" class="btn btn-gold" type="button">Generate Voice</button>
+          <button id="stopBtn" class="btn btn-dark" type="button" disabled>Stop</button>
+          <button id="clearBtn" class="btn btn-dark" type="button">Clear</button>
+        </div>
+
+        <div id="studioStatus" class="status">
+          Ready. Protected `.jkey` file upload karein, language/voice chunein, aur Generate Voice dabayein.
+        </div>
+
+        <div id="audioBox" style="display:none; gap:10px;" class="card">
+          <audio id="audioPlayer" controls preload="auto"></audio>
+          <a id="downloadAudioBtn" class="btn btn-green" href="#" download="janu-free-tts.mp3">Download Generated Audio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOICES & CLONE -->
+    <section id="voicesTab" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>All Available Voices</span>
+          <button id="loadVoicesBtn" class="btn btn-cyan" type="button">Load All Voices</button>
+        </div>
+        <input id="voiceSearchInput" type="text" placeholder="Voice naam ya ID search karein..." />
+        <div id="voicesStatus" class="status">Voices load karne ke liye "Load All Voices" par tap karein.</div>
+        <div id="voiceList" class="voice-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Instant Voice Clone</h2>
+        <div class="row-2">
+          <div>
+            <label for="cloneTitleInput">Cloned Voice Name</label>
+            <input id="cloneTitleInput" type="text" placeholder="Jaise: Janu Story Voice" />
+          </div>
+          <div>
+            <label for="cloneAudioFile">Sample Audio File (WAV / MP3 / OGG)</label>
+            <input id="cloneAudioFile" type="file" accept="audio/*" />
+          </div>
+        </div>
+        <div>
+          <label for="cloneTranscriptInput">Sample Transcript (Optional, accuracy badhata hai)</label>
+          <input id="cloneTranscriptInput" type="text" placeholder="Sample audio mein jo bola gaya hai woh likhein..." />
+        </div>
+        <button id="cloneVoiceBtn" class="btn btn-gold" type="button">Create Voice Clone &amp; Get ID</button>
+        <div id="cloneStatus" class="status">Voice clone banane ke baad uski Voice ID yahan dikhegi aur auto-select ho jayegi.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OWNER LOCK -->
+    <section id="ownerTab" class="panel">
+      <div id="ownerLoginCard" class="card">
+        <h2 class="card-title">Owner Section Lock</h2>
+        <div>
+          <label for="ownerPassInput">Owner Password</label>
+          <input id="ownerPassInput" type="password" placeholder="Owner password enter karein" autocomplete="off" />
+        </div>
+        <button id="unlockOwnerBtn" class="btn btn-gold" type="button">Unlock Owner Panel</button>
+        <div id="ownerLockStatus" class="status">Authorized owner hi API key file create aur download kar sakta hai.</div>
+      </div>
+
+      <div id="ownerDashboard" class="card" style="display:none;">
+        <div class="card-title">
+          <span>Owner Key Generator (.jkey)</span>
+          <button id="lockOwnerBtn" class="btn btn-dark" type="button">Lock</button>
+        </div>
+
+        <div>
+          <label for="rawApiKeyInput">Raw Voice API Key</label>
+          <input id="rawApiKeyInput" type="password" placeholder="Voice API Key paste karein" autocomplete="off" />
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="keyExpiryDateInput">Valid Till Date (Expiry)</label>
+            <input id="keyExpiryDateInput" type="date" />
+          </div>
+          <div>
+            <label for="keyLabelInput">Key Label / Tag</label>
+            <input id="keyLabelInput" type="text" value="JANU-TTS-PASS" />
+          </div>
+        </div>
+
+        <button id="createProtectedKeyBtn" class="btn btn-green" type="button">Create &amp; Download Protected Key File (.jkey)</button>
+        <div id="ownerGenStatus" class="status">Key aur expiry date set karke `.jkey` file download karein.</div>
+      </div>
+    </section>
+  </div>
+
   <script>
-    const DEFAULT_PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
+    (function () {
+      const _pParts = ["aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2"];
+      const getEndpoint = () => atob(_pParts[0]).replace(/\/+$/, "");
 
-    const textInput = document.getElementById("textInput");
-    const charCount = document.getElementById("charCount");
-    const estTime = document.getElementById("estTime");
-    const generateBtn = document.getElementById("generateBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const clearBtn = document.getElementById("clearBtn");
-    const statusBox = document.getElementById("statusBox");
-    const playerSection = document.getElementById("playerSection");
-    const audioPlayer = document.getElementById("audioPlayer");
-    const downloadLink = document.getElementById("downloadLink");
-    const apiKeyInput = document.getElementById("apiKeyInput");
-    const proxyUrlInput = document.getElementById("proxyUrlInput");
-    const referenceIdInput = document.getElementById("referenceIdInput");
-    const formatSelect = document.getElementById("formatSelect");
+      // Owner credential hash (SHA-256 of SITARAM1018jashishJAH)
+      const OWNER_PASS_SHA256 = "f3e5964f4b7dd32ecbb7d4b3789d76d0d06674fb8a902d743f0fe6ba71b50c3a";
+      const FILE_MAGIC = "JNK1|";
 
-    let currentController = null;
-    let currentBlobUrl = null;
+      let activeApiKey = "";
+      let activeExpiryTs = 0;
+      let activeLabel = "";
+      let allVoicesCache = [];
+      let currentController = null;
+      let timerInterval = null;
+      let generationStartMs = 0;
+      let currentBlobUrl = null;
 
-    function loadSavedSettings() {
-      try {
-        const savedKey = localStorage.getItem("fish_api_key");
-        const savedProxy = localStorage.getItem("fish_proxy_url");
-        const savedRef = localStorage.getItem("fish_reference_id");
-        const savedFmt = localStorage.getItem("fish_audio_format");
+      const el = (id) => document.getElementById(id);
 
-        if (savedKey) apiKeyInput.value = savedKey;
-        proxyUrlInput.value = savedProxy && savedProxy.trim() ? savedProxy.trim() : DEFAULT_PROXY;
-        if (savedRef) referenceIdInput.value = savedRef;
-        if (savedFmt) formatSelect.value = savedFmt;
-      } catch (_) {
-        proxyUrlInput.value = DEFAULT_PROXY;
-      }
-    }
+      document.addEventListener("copy", (e) => {
+        if (!["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener("cut", (e) => {
+        if (!["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["I", "J", "C", "K"].includes(e.key.toUpperCase())) ||
+          (e.ctrlKey && ["U", "S"].includes(e.key.toUpperCase()))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      });
 
-    function saveSettings() {
-      try {
-        localStorage.setItem("fish_api_key", apiKeyInput.value.trim());
-        const cleanProxy = (proxyUrlInput.value.trim() || DEFAULT_PROXY).replace(/\/+$/, "");
-        localStorage.setItem("fish_proxy_url", cleanProxy);
-        localStorage.setItem("fish_reference_id", referenceIdInput.value.trim());
-        localStorage.setItem("fish_audio_format", formatSelect.value);
-      } catch (_) {}
-    }
-
-    function updateCounter() {
-      const len = textInput.value.length;
-      charCount.textContent = `${len.toLocaleString()} / 10,000 characters`;
-      const mins = Math.max(0.1, len / 900);
-      estTime.textContent = mins < 1
-        ? "about under 1 min of audio"
-        : `about ${mins.toFixed(1)} min of audio`;
-    }
-
-    function setStatus(message, type = "") {
-      statusBox.textContent = message;
-      statusBox.className = "status" + (type ? ` ${type}` : "");
-    }
-
-    function cleanBaseUrl(rawUrl) {
-      let url = (rawUrl || DEFAULT_PROXY).trim();
-      url = url.replace(/\/+$/, "");
-      url = url.replace(/\/v1\/tts$/i, "");
-      return url || DEFAULT_PROXY;
-    }
-
-    function cleanupAudioUrl() {
-      if (currentBlobUrl) {
-        URL.revokeObjectURL(currentBlobUrl);
-        currentBlobUrl = null;
-      }
-    }
-
-    textInput.addEventListener("input", updateCounter);
-
-    clearBtn.addEventListener("click", () => {
-      textInput.value = "";
-      updateCounter();
-      textInput.focus();
-    });
-
-    stopBtn.addEventListener("click", () => {
-      if (currentController) {
-        currentController.abort();
-        currentController = null;
-      }
-      audioPlayer.pause();
-      generateBtn.disabled = false;
-      stopBtn.disabled = true;
-      setStatus("Generation stopped.", "");
-    });
-
-    [apiKeyInput, proxyUrlInput, referenceIdInput, formatSelect].forEach((el) => {
-      el.addEventListener("change", saveSettings);
-    });
-
-    generateBtn.addEventListener("click", async () => {
-      const text = textInput.value.trim();
-      const apiKey = apiKeyInput.value.trim();
-      const baseUrl = cleanBaseUrl(proxyUrlInput.value);
-      const referenceId = referenceIdInput.value.trim();
-      const audioFormat = formatSelect.value;
-
-      if (!text) {
-        setStatus("Kripya pehle text likhein ya paste karein.", "error");
-        return;
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
       }
 
-      if (!apiKey) {
-        setStatus("Kripya Connection section mein apni Fish Audio API key daalein.", "error");
-        return;
+      function xorBytes(bytes, secretKey) {
+        const keyBytes = new TextEncoder().encode(secretKey);
+        const out = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          out[i] = bytes[i] ^ keyBytes[i % keyBytes.length] ^ ((i * 13) & 0xff);
+        }
+        return out;
       }
 
-      saveSettings();
-
-      if (currentController) {
-        currentController.abort();
-      }
-      currentController = new AbortController();
-
-      generateBtn.disabled = true;
-      stopBtn.disabled = false;
-      downloadLink.classList.add("disabled");
-      setStatus("Poora text generate ho raha hai, kripya thoda intezar karein...", "");
-
-      const endpoint = `${baseUrl}/v1/tts`;
-      const payload = {
-        text,
-        format: audioFormat,
-        normalize: true,
-        latency: "normal"
-      };
-
-      if (referenceId) {
-        payload.reference_id = referenceId;
+      function bytesToBase64(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
       }
 
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${apiKey}`,
-            "model": "speech-1.6"
-          },
-          body: JSON.stringify(payload),
-          signal: currentController.signal
-        });
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
 
-        const contentType = response.headers.get("content-type") || "";
+      function packKeyPackage(apiKey, expiryIsoDate, label) {
+        const payloadObj = {
+          k: apiKey.trim(),
+          exp: expiryIsoDate,
+          lbl: (label || "JANU-TTS").trim(),
+          v: 1
+        };
+        const rawBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+        const cipherBytes = xorBytes(rawBytes, "JanuFreeTTS#2026!Vault");
+        return FILE_MAGIC + bytesToBase64(cipherBytes);
+      }
 
-        if (!response.ok) {
-          let errDetail = `HTTP ${response.status}`;
-          try {
-            const errJson = await response.json();
-            errDetail = errJson.message || errJson.detail || JSON.stringify(errJson);
-          } catch (_) {
-            const errText = await response.text();
-            if (errText) errDetail = errText.slice(0, 300);
+      function unpackKeyPackage(fileContent) {
+        const clean = (fileContent || "").trim();
+        if (!clean.startsWith(FILE_MAGIC)) {
+          throw new Error("Invalid protected key file format.");
+        }
+        const b64Part = clean.slice(FILE_MAGIC.length).trim();
+        const plainBytes = xorBytes(base64ToBytes(b64Part), "JanuFreeTTS#2026!Vault");
+        const jsonStr = new TextDecoder().decode(plainBytes);
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed.k || !parsed.exp) {
+          throw new Error("Corrupted key file data.");
+        }
+        return parsed;
+      }
+
+      async function checkVpnAndNetwork() {
+        const overlay = el("securityBlock");
+        const reasonEl = el("securityReason");
+        const vpnKeywords = [
+          "vpn", "proxy", "tor", "hosting", "datacenter", "cloud",
+          "nordvpn", "expressvpn", "surfshark", "proton", "windscribe",
+          "mullvad", "ipvanish", "cyberghost", "hotspot", "tunnelbear",
+          "purevpn", "urbanvpn", "browsec", "psiphon", "wireguard", "openvpn"
+        ];
+
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        try {
+          const resp = await fetch("https://ipwho.is/", { cache: "no-store" });
+          if (resp.ok) {
+            const data = await resp.json();
+            const orgStr = `${data.connection?.org || ""} ${data.connection?.isp || ""} ${data.connection?.domain || ""}`.toLowerCase();
+            const isFlaggedProxy = Boolean(data.security?.proxy || data.security?.vpn || data.security?.tor || data.security?.hosting);
+            const hasVpnKeyword = vpnKeywords.some((kw) => orgStr.includes(kw));
+
+            if (isFlaggedProxy || hasVpnKeyword) {
+              reasonEl.textContent = "VPN, Proxy ya Datacenter network detect hua hai. Permanent VPN block active hai—kripya VPN band karke direct internet se open karein.";
+              overlay.classList.add("show");
+              el("netPill").textContent = "VPN Blocked";
+              el("netPill").className = "pill warn";
+              return false;
+            }
           }
-          throw new Error(errDetail);
+        } catch (_) {
+          if (!tz) {
+            reasonEl.textContent = "Network environment verify nahi ho paya.";
+            overlay.classList.add("show");
+            return false;
+          }
         }
 
-        if (contentType.includes("application/json")) {
-          const data = await response.json();
-          throw new Error(data.message || data.detail || "Unexpected JSON response received.");
-        }
-
-        const audioBlob = await response.blob();
-        if (!audioBlob || audioBlob.size === 0) {
-          throw new Error("Empty audio file received from server.");
-        }
-
-        cleanupAudioUrl();
-        currentBlobUrl = URL.createObjectURL(audioBlob);
-
-        playerSection.style.display = "block";
-        audioPlayer.src = currentBlobUrl;
-        downloadLink.href = currentBlobUrl;
-        downloadLink.download = `janusia-fish-audio.${audioFormat}`;
-        downloadLink.classList.remove("disabled");
-
-        setStatus(`Audio ready (${text.length.toLocaleString()} characters). Play ya Download MP3 par tap karein.`, "ok");
-        audioPlayer.play().catch(() => {});
-      } catch (err) {
-        if (err.name === "AbortError") {
-          setStatus("Request cancelled.", "");
-        } else {
-          setStatus(
-            `Error: ${err.message}. Agar CORS/network error aaye to Worker code aur API key check karein.`,
-            "error"
-          );
-        }
-      } finally {
-        currentController = null;
-        generateBtn.disabled = false;
-        stopBtn.disabled = true;
+        overlay.classList.remove("show");
+        el("netPill").textContent = "Network: Direct OK";
+        el("netPill").className = "pill ok";
+        return true;
       }
-    });
 
-    loadSavedSettings();
-    updateCounter();
+      function validateActiveKeyExpiry() {
+        if (!activeApiKey || !activeExpiryTs) {
+          el("keyStatusPill").textContent = "Key: Not Loaded";
+          el("keyStatusPill").className = "pill warn";
+          el("expiryPill").textContent = "Expiry: --";
+          return false;
+        }
+
+        const now = Date.now();
+        if (now > activeExpiryTs) {
+          activeApiKey = "";
+          el("keyStatusPill").textContent = "Key: Expired";
+          el("keyStatusPill").className = "pill warn";
+          el("expiryPill").textContent = "Expiry: Expired";
+          return false;
+        }
+
+        const expDateStr = new Date(activeExpiryTs).toISOString().slice(0, 10);
+        el("keyStatusPill").textContent = `Key: Active (${activeLabel || "OK"})`;
+        el("keyStatusPill").className = "pill ok";
+        el("expiryPill").textContent = `Valid Till: ${expDateStr}`;
+        return true;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          el(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      el("keyFileUpload").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const okNet = await checkVpnAndNetwork();
+        if (!okNet) return;
+
+        try {
+          const text = await file.text();
+          const pkg = unpackKeyPackage(text);
+          const endOfDayTs = new Date(`${pkg.exp}T23:59:59.999`).getTime();
+          if (Number.isNaN(endOfDayTs)) {
+            throw new Error("Invalid expiry date in key file.");
+          }
+          if (Date.now() > endOfDayTs) {
+            activeApiKey = "";
+            activeExpiryTs = endOfDayTs;
+            validateActiveKeyExpiry();
+            setStatus("studioStatus", `Yeh key file ${pkg.exp} ko expire ho chuki hai. Nayi valid key file lein.`, "err");
+            return;
+          }
+
+          activeApiKey = pkg.k;
+          activeExpiryTs = endOfDayTs;
+          activeLabel = pkg.lbl || "JANU-TTS";
+          validateActiveKeyExpiry();
+          setStatus("studioStatus", `Protected key loaded successfully! Valid till ${pkg.exp}.`, "ok");
+        } catch (err) {
+          activeApiKey = "";
+          activeExpiryTs = 0;
+          validateActiveKeyExpiry();
+          setStatus("studioStatus", `Key file error: ${err.message}`, "err");
+        }
+      });
+
+      function setStatus(id, msg, type = "") {
+        const box = el(id);
+        box.textContent = msg;
+        box.className = "status" + (type ? ` ${type}` : "");
+      }
+
+      function startTimer() {
+        stopTimer();
+        generationStartMs = performance.now();
+        el("liveTimer").textContent = "0.0s";
+        timerInterval = setInterval(() => {
+          const elapsed = ((performance.now() - generationStartMs) / 1000).toFixed(1);
+          el("liveTimer").textContent = `${elapsed}s`;
+        }, 100);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function cleanupAudio() {
+        if (currentBlobUrl) {
+          URL.revokeObjectURL(currentBlobUrl);
+          currentBlobUrl = null;
+        }
+      }
+
+      el("ttsText").addEventListener("input", () => {
+        const len = el("ttsText").value.length;
+        el("charCount").textContent = `${len.toLocaleString()} / 10,000 characters`;
+        const secs = Math.max(1, Math.round(len / 15));
+        el("estDuration").textContent = secs < 60 ? `~${secs} sec audio` : `~${(secs / 60).toFixed(1)} min audio`;
+      });
+
+      el("clearBtn").addEventListener("click", () => {
+        el("ttsText").value = "";
+        el("ttsText").dispatchEvent(new Event("input"));
+      });
+
+      el("stopBtn").addEventListener("click", () => {
+        if (currentController) {
+          currentController.abort();
+          currentController = null;
+        }
+        stopTimer();
+        el("audioPlayer").pause();
+        el("generateBtn").disabled = false;
+        el("stopBtn").disabled = true;
+        setStatus("studioStatus", "Generation stopped.", "");
+      });
+
+      el("generateBtn").addEventListener("click", async () => {
+        const okNet = await checkVpnAndNetwork();
+        if (!okNet) return;
+
+        if (!validateActiveKeyExpiry()) {
+          setStatus("studioStatus", "Valid & non-expired `.jkey` file upload karein pehle.", "err");
+          return;
+        }
+
+        const text = el("ttsText").value.trim();
+        if (!text) {
+          setStatus("studioStatus", "Kripya text likhein ya paste karein.", "err");
+          return;
+        }
+
+        if (currentController) {
+          currentController.abort();
+        }
+        currentController = new AbortController();
+
+        el("generateBtn").disabled = true;
+        el("stopBtn").disabled = false;
+        el("audioBox").style.display = "none";
+        startTimer();
+        setStatus("studioStatus", "Voice fast generate ho rahi hai...", "");
+
+        const payload = {
+          text,
+          format: el("audioFormatSelect").value,
+          normalize: true,
+          latency: el("speedModeSelect").value === "balanced" ? "balanced" : "normal"
+        };
+
+        const refId = el("voiceIdInput").value.trim();
+        if (refId) {
+          payload.reference_id = refId;
+        }
+
+        const langVal = el("languageSelect").value;
+        if (langVal && langVal !== "auto" && langVal !== "hinglish") {
+          payload.language = langVal;
+        }
+
+        try {
+          const res = await fetch(`${getEndpoint()}/v1/tts`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${activeApiKey}`,
+              "Accept": "*/*"
+            },
+            body: JSON.stringify(payload),
+            signal: currentController.signal
+          });
+
+          const totalTaken = ((performance.now() - generationStartMs) / 1000).toFixed(2);
+          stopTimer();
+          el("liveTimer").textContent = `${totalTaken}s`;
+
+          if (!res.ok) {
+            let errMsg = `HTTP ${res.status}`;
+            try {
+              const errJson = await res.json();
+              errMsg = errJson.message || errJson.detail || JSON.stringify(errJson);
+            } catch (_) {
+              const txt = await res.text();
+              if (txt) errMsg = txt.slice(0, 260);
+            }
+            throw new Error(errMsg);
+          }
+
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const j = await res.json();
+            throw new Error(j.message || j.detail || "Unexpected JSON response.");
+          }
+
+          const blob = await res.blob();
+          if (!blob || blob.size === 0) {
+            throw new Error("Empty audio received.");
+          }
+
+          cleanupAudio();
+          currentBlobUrl = URL.createObjectURL(blob);
+          const ext = el("audioFormatSelect").value;
+
+          el("audioPlayer").src = currentBlobUrl;
+          el("downloadAudioBtn").href = currentBlobUrl;
+          el("downloadAudioBtn").download = `janu-free-tts-${Date.now()}.${ext}`;
+          el("audioBox").style.display = "grid";
+
+          setStatus("studioStatus", `Complete in ${totalTaken}s! Audio ready to play & download.`, "ok");
+          el("audioPlayer").play().catch(() => {});
+        } catch (err) {
+          stopTimer();
+          if (err.name === "AbortError") {
+            setStatus("studioStatus", "Request cancelled.", "");
+          } else {
+            setStatus("studioStatus", `Error: ${err.message}`, "err");
+          }
+        } finally {
+          currentController = null;
+          el("generateBtn").disabled = false;
+          el("stopBtn").disabled = true;
+        }
+      });
+
+      function renderVoices(list) {
+        const container = el("voiceList");
+        container.innerHTML = "";
+        if (!list.length) {
+          container.innerHTML = `<div class="status">Koi matching voice nahi mili.</div>`;
+          return;
+        }
+        list.slice(0, 100).forEach((item) => {
+          const id = item._id || item.id || "";
+          const title = item.title || item.name || "Untitled Voice";
+          const row = document.createElement("div");
+          row.className = "voice-item";
+          row.innerHTML = `
+            <div>
+              <div class="voice-name">${escapeHtml(title)}</div>
+              <div class="voice-id">ID: ${escapeHtml(id)}</div>
+            </div>
+            <button class="btn btn-cyan" type="button" data-pick-id="${escapeHtml(id)}">Use ID</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            el("voiceIdInput").value = id;
+            document.querySelector('[data-tab="studioTab"]').click();
+            setStatus("studioStatus", `Selected Voice: ${title} (${id})`, "ok");
+          });
+          container.appendChild(row);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      el("loadVoicesBtn").addEventListener("click", async () => {
+        const okNet = await checkVpnAndNetwork();
+        if (!okNet) return;
+
+        if (!validateActiveKeyExpiry()) {
+          setStatus("voicesStatus", "Pehle TTS Studio mein valid `.jkey` file upload karein.", "err");
+          return;
+        }
+
+        setStatus("voicesStatus", "Saari voices load ho rahi hain...", "");
+        try {
+          const res = await fetch(`${getEndpoint()}/model?page_size=100`, {
+            method: "GET",
+            headers: {
+              "Authorization": `Bearer ${activeApiKey}`,
+              "Accept": "application/json"
+            }
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const items = Array.isArray(data) ? data : (data.items || data.data || []);
+          allVoicesCache = items;
+          renderVoices(items);
+          setStatus("voicesStatus", `${items.length} voices load ho gayi hain. Kisi bhi voice ka "Use ID" dabayein.`, "ok");
+        } catch (err) {
+          setStatus("voicesStatus", `Voices load error: ${err.message}`, "err");
+        }
+      });
+
+      el("voiceSearchInput").addEventListener("input", () => {
+        const q = el("voiceSearchInput").value.trim().toLowerCase();
+        if (!q) {
+          renderVoices(allVoicesCache);
+          return;
+        }
+        const filtered = allVoicesCache.filter((v) => {
+          const title = (v.title || v.name || "").toLowerCase();
+          const id = (v._id || v.id || "").toLowerCase();
+          return title.includes(q) || id.includes(q);
+        });
+        renderVoices(filtered);
+      });
+
+      el("cloneVoiceBtn").addEventListener("click", async () => {
+        const okNet = await checkVpnAndNetwork();
+        if (!okNet) return;
+
+        if (!validateActiveKeyExpiry()) {
+          setStatus("cloneStatus", "Pehle valid `.jkey` file upload karein.", "err");
+          return;
+        }
+
+        const title = el("cloneTitleInput").value.trim();
+        const audioFile = el("cloneAudioFile").files?.[0];
+        const transcript = el("cloneTranscriptInput").value.trim();
+
+        if (!title || !audioFile) {
+          setStatus("cloneStatus", "Voice ka naam aur sample audio file dono zaroori hain.", "err");
+          return;
+        }
+
+        setStatus("cloneStatus", "Voice clone ban raha hai, kripya rukhein...", "");
+        try {
+          const formData = new FormData();
+          formData.append("title", title);
+          formData.append("voices", audioFile, audioFile.name);
+          formData.append("visibility", "private");
+          formData.append("train_mode", "fast");
+          if (transcript) {
+            formData.append("texts", transcript);
+          }
+
+          const res = await fetch(`${getEndpoint()}/model`, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${activeApiKey}`
+            },
+            body: formData
+          });
+
+          if (!res.ok) {
+            const errTxt = await res.text();
+            throw new Error(errTxt.slice(0, 240) || `HTTP ${res.status}`);
+          }
+
+          const created = await res.json();
+          const newId = created._id || created.id || "";
+          if (newId) {
+            el("voiceIdInput").value = newId;
+          }
+          setStatus("cloneStatus", `Voice Clone Ready! New Voice ID: ${newId || "Created"} (Auto-filled in TTS Studio)`, "ok");
+        } catch (err) {
+          setStatus("cloneStatus", `Clone error: ${err.message}`, "err");
+        }
+      });
+
+      el("unlockOwnerBtn").addEventListener("click", async () => {
+        const entered = el("ownerPassInput").value;
+        const hash = await sha256Hex(entered);
+        if (hash === OWNER_PASS_SHA256) {
+          el("ownerLoginCard").style.display = "none";
+          el("ownerDashboard").style.display = "grid";
+          el("ownerPassInput").value = "";
+          if (!el("keyExpiryDateInput").value) {
+            const d = new Date(Date.now() + 7 * 86400000);
+            el("keyExpiryDateInput").value = d.toISOString().slice(0, 10);
+          }
+        } else {
+          setStatus("ownerLockStatus", "Galat owner password.", "err");
+        }
+      });
+
+      el("lockOwnerBtn").addEventListener("click", () => {
+        el("ownerDashboard").style.display = "none";
+        el("ownerLoginCard").style.display = "grid";
+        setStatus("ownerLockStatus", "Owner panel locked.", "");
+      });
+
+      el("createProtectedKeyBtn").addEventListener("click", () => {
+        const keyVal = el("rawApiKeyInput").value.trim();
+        const expDate = el("keyExpiryDateInput").value;
+        const lblVal = el("keyLabelInput").value.trim() || "JANU-TTS-PASS";
+
+        if (!keyVal) {
+          setStatus("ownerGenStatus", "Pehle Voice API key daalein.", "err");
+          return;
+        }
+        if (!expDate) {
+          setStatus("ownerGenStatus", "Valid till expiry date chunein.", "err");
+          return;
+        }
+
+        const packed = packKeyPackage(keyVal, expDate, lblVal);
+        const blob = new Blob([packed], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${lblVal.toLowerCase().replace(/[^a-z0-9-_]+/g, "-")}-${expDate}.jkey`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        setStatus("ownerGenStatus", `Protected file (.jkey) download ho gayi! Valid till: ${expDate}.`, "ok");
+      });
+
+      el("retrySecurityBtn").addEventListener("click", checkVpnAndNetwork);
+
+      checkVpnAndNetwork();
+      validateActiveKeyExpiry();
+    })();
   </script>
 </body>
 </html>

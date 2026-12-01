@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Janusia.in — Janu Free TTS</title>
+  <title>janusia.in — Janu Free TTS</title>
   <style>
     :root {
       --bg-deep: #060918;
       --bg-mid: #0c122b;
-      --card: rgba(16, 24, 54, 0.88);
-      --card-2: rgba(23, 35, 76, 0.92);
-      --line: rgba(139, 92, 246, 0.28);
+      --card: rgba(16, 24, 54, 0.9);
+      --card-2: rgba(23, 35, 76, 0.94);
+      --line: rgba(139, 92, 246, 0.3);
       --line-soft: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --sub: #cbd5e1;
       --muted: #94a3b8;
       --violet: #7c3aed;
-      --purple: #9333ea;
       --cyan: #06b6d4;
       --sky: #38bdf8;
       --pink: #ec4899;
       --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.16);
       --rose: #fb7185;
       --gold: #f59e0b;
     }
@@ -38,8 +36,7 @@
     input,
     textarea,
     select,
-    .selectable-id,
-    [contenteditable="true"] {
+    .selectable-id {
       -webkit-user-select: text;
       -moz-user-select: text;
       -ms-user-select: text;
@@ -69,7 +66,6 @@
       gap: 14px;
     }
 
-    /* TOP HEADER */
     .top-bar {
       display: flex;
       align-items: center;
@@ -77,7 +73,7 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 18px;
-      background: rgba(12, 18, 43, 0.85);
+      background: rgba(12, 18, 43, 0.88);
       border: 1px solid var(--line-soft);
       backdrop-filter: blur(12px);
     }
@@ -112,17 +108,15 @@
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
     }
 
     .brand-block h1 {
       margin: 0;
       font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
     }
 
     .brand-block p {
@@ -144,17 +138,14 @@
       flex-shrink: 0;
     }
 
-    /* HERO BANNER */
     .hero-banner {
-      position: relative;
       border-radius: 22px;
-      padding: 18px 16px;
+      padding: 16px;
       background:
-        radial-gradient(circle at 12% 35%, rgba(168, 85, 247, 0.34), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 35%, rgba(168, 85, 247, 0.32), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.26), transparent 45%),
         linear-gradient(135deg, rgba(22, 31, 71, 0.95), rgba(13, 19, 46, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(168, 85, 247, 0.42);
       display: grid;
       gap: 12px;
       text-align: center;
@@ -169,36 +160,34 @@
     }
 
     .mic-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
       background: linear-gradient(145deg, #1e293b, #0f172a);
       border: 1px solid rgba(56, 189, 248, 0.45);
       display: grid;
       place-items: center;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       flex-shrink: 0;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
     }
 
     .hero-title {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
       color: #fff;
     }
 
     .hero-sub {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
+      margin: 3px 0 0;
+      font-size: 0.8rem;
       color: var(--sub);
       line-height: 1.35;
     }
 
     .script-tag {
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #f472b6;
       font-weight: 700;
       flex-shrink: 0;
@@ -215,7 +204,6 @@
       border-radius: 14px;
       font-size: 0.73rem;
       font-weight: 700;
-      line-height: 1.25;
       background: var(--card-2);
       border: 1px solid var(--line-soft);
       color: var(--sub);
@@ -239,7 +227,6 @@
       color: #ddd6fe;
     }
 
-    /* SEGMENTED MODE SWITCHER */
     .mode-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -263,13 +250,12 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.16s ease;
     }
 
     .mode-btn.active {
       background: linear-gradient(135deg, var(--violet), #6366f1);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.42);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
     }
 
     .view-section {
@@ -281,7 +267,6 @@
       display: grid;
     }
 
-    /* GLASS CARD */
     .glass-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -290,7 +275,6 @@
       display: grid;
       gap: 12px;
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
-      backdrop-filter: blur(12px);
     }
 
     .card-top {
@@ -308,25 +292,25 @@
     }
 
     .card-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(6, 182, 212, 0.25));
       border: 1px solid rgba(139, 92, 246, 0.4);
       display: grid;
       place-items: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .card-h2 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
     }
 
     .card-sub {
       margin: 2px 0 0;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -340,11 +324,44 @@
       color: #6ee7b7;
     }
 
+    .editor-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-tool {
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 10px;
+      padding: 6px 11px;
+      background: rgba(23, 35, 76, 0.95);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-tool.clear-tool {
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
     .drop-zone {
       border: 1.5px dashed rgba(129, 140, 248, 0.5);
       background: rgba(15, 23, 53, 0.72);
       border-radius: 16px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -354,44 +371,21 @@
     .btn-choose {
       border: none;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       background: linear-gradient(135deg, #3b82f6, var(--cyan));
       color: #fff;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       flex-shrink: 0;
     }
 
     .file-chosen-name {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--sub);
       font-weight: 600;
       word-break: break-all;
       flex: 1;
-    }
-
-    .hint-note {
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.4;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .counter-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      background: rgba(124, 58, 237, 0.25);
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      color: #e9d5ff;
-      font-variant-numeric: tabular-nums;
     }
 
     textarea,
@@ -407,11 +401,10 @@
       padding: 12px 14px;
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     textarea {
-      min-height: 155px;
+      min-height: 165px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -420,7 +413,7 @@
     input:focus,
     select:focus {
       border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
     .meta-strip {
@@ -431,13 +424,42 @@
       flex-wrap: wrap;
       font-size: 0.78rem;
       color: var(--sub);
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-item {
-      display: inline-flex;
+    .progress-wrap {
+      display: grid;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(10, 16, 38, 0.9);
+      border: 1px solid var(--line-soft);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 5px;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), #a855f7, var(--pink));
+      transition: width 0.18s ease;
     }
 
     .grid-2 {
@@ -447,10 +469,8 @@
     }
 
     .field-lbl {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.84rem;
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
@@ -465,14 +485,12 @@
       color: #fff;
       font-size: 1rem;
       font-weight: 900;
-      letter-spacing: 0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       box-shadow: 0 10px 26px rgba(217, 70, 239, 0.35);
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn-cta-cyan {
@@ -482,14 +500,13 @@
       padding: 13px 16px;
       background: linear-gradient(90deg, #7c3aed, #3b82f6, #06b6d4);
       color: #fff;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.28);
     }
 
     .btn-cta-green {
@@ -511,16 +528,14 @@
 
     .btn-mini {
       border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 11px;
+      padding: 8px 13px;
       background: linear-gradient(135deg, #3b82f6, var(--cyan));
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-ghost {
@@ -539,29 +554,6 @@
     .btn-ghost:disabled {
       opacity: 0.45;
       cursor: not-allowed;
-    }
-
-    .feature-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 10px;
-      border-radius: 16px;
-      background: rgba(13, 20, 48, 0.8);
-      border: 1px solid var(--line-soft);
-      text-align: center;
-    }
-
-    .feat-cell {
-      display: grid;
-      gap: 3px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--sub);
-    }
-
-    .feat-cell span:first-child {
-      font-size: 1rem;
     }
 
     .status-box {
@@ -587,116 +579,8 @@
       color: #fecdd3;
     }
 
-    /* CLONE SUCCESS CARD (MATCHING SECOND IMAGE) */
-    .clone-ready-card {
-      display: none;
-      gap: 12px;
-      padding: 16px;
-      border-radius: 20px;
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(13, 24, 52, 0.95));
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
-      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.14);
-    }
-
-    .clone-ready-card.show {
-      display: grid;
-    }
-
-    .clone-ready-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .clone-check-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .check-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #042f1e;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .copied-pill {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.25);
-      border: 1px solid rgba(52, 211, 153, 0.6);
-      color: #a7f3d0;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .copied-pill.show {
-      display: inline-flex;
-    }
-
-    .id-copy-row {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(8, 14, 34, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .id-value-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      color: #d1fae5;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 4px 6px;
-    }
-
-    .copy-id-btn {
-      width: 40px;
-      height: 38px;
-      border-radius: 11px;
-      border: none;
-      background: linear-gradient(135deg, #2563eb, var(--cyan));
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .copy-details-btn {
-      width: 100%;
-      border-radius: 14px;
-      padding: 11px 14px;
-      background: rgba(13, 27, 58, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e0f2fe;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
     .voice-scroll {
-      max-height: 250px;
+      max-height: 240px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -705,7 +589,7 @@
     .voice-row {
       padding: 10px 12px;
       border-radius: 14px;
-      background: rgba(12, 19, 46, 0.88);
+      background: rgba(12, 19, 46, 0.9);
       border: 1px solid var(--line-soft);
       display: flex;
       align-items: center;
@@ -725,7 +609,62 @@
       margin-top: 2px;
     }
 
-    /* LOW-PRICE PLANS GRID */
+    .clone-ready-card {
+      display: none;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(13, 24, 52, 0.95));
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+    }
+
+    .clone-ready-card.show {
+      display: grid;
+    }
+
+    .id-copy-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(8, 14, 34, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .id-value-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #d1fae5;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 4px 6px;
+    }
+
+    .copy-id-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, var(--cyan));
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-details-btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 11px 14px;
+      background: rgba(13, 27, 58, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .plans-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -733,12 +672,12 @@
     }
 
     .plan-box {
-      padding: 14px 12px;
+      padding: 13px 11px;
       border-radius: 16px;
       background: rgba(12, 19, 46, 0.9);
       border: 1px solid var(--line-soft);
       display: grid;
-      gap: 8px;
+      gap: 7px;
       text-align: center;
     }
 
@@ -748,18 +687,17 @@
     }
 
     .plan-price {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: #fde68a;
     }
 
     .plan-desc {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--sub);
       line-height: 1.35;
     }
 
-    /* BOTTOM NAV BAR */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -789,10 +727,6 @@
 
     .b-nav-btn.active {
       color: var(--sky);
-    }
-
-    .b-nav-btn span:first-child {
-      font-size: 1.05rem;
     }
 
     .vpn-overlay {
@@ -827,10 +761,6 @@
       .plans-grid {
         grid-template-columns: 1fr;
       }
-
-      .feature-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
   </style>
 </head>
@@ -838,36 +768,34 @@
   <div id="vpnOverlay" class="vpn-overlay">
     <div class="vpn-card">
       <h2 style="margin:0; color:var(--rose);">VPN / Proxy Blocked</h2>
-      <p id="vpnReason" style="margin:0; font-size:0.86rem; color:var(--sub); line-height:1.5;">
-        VPN ya proxy connection detect hua hai. Kripya VPN off karke direct internet se open karein.
+      <p style="margin:0; font-size:0.86rem; color:var(--sub); line-height:1.5;">
+        VPN ya proxy connection block hai. Kripya VPN off karke direct internet se open karein.
       </p>
       <button id="recheckConnBtn" class="btn-cta-pink" type="button">Recheck Connection</button>
     </div>
   </div>
 
   <div class="shell">
-    <!-- TOP BAR -->
     <header class="top-bar">
       <div class="top-left">
         <button id="drawerQuickBtn" class="icon-btn" type="button" title="Owner Lock">☰</button>
         <div class="wave-logo">|||</div>
         <div class="brand-block">
-          <h1>Janusia.in</h1>
-          <p>Your AI Voice Studio</p>
+          <h1>janusia.in</h1>
+          <p>Janu Free TTS • Your AI Voice Studio</p>
         </div>
       </div>
-      <div class="studio-pill">👑 Premium<br />TTS Studio</div>
+      <div class="studio-pill">👑 10× Fast<br />TTS Studio</div>
     </header>
 
-    <!-- HERO BANNER -->
     <section class="hero-banner">
       <div class="hero-top-row">
         <div class="mic-badge">🎙️</div>
         <div style="flex:1; min-width:0;">
           <h2 class="hero-title">Janu Free TTS</h2>
-          <p class="hero-sub">Up to 8,000 Chars • Protected Key • All Voices<br />Instant Voice Clone</p>
+          <p class="hero-sub">Up to 8,000 Chars • Unlimited Batches • My Clones &amp; Voice ID</p>
         </div>
-        <div class="script-tag">Speak<br />with AI</div>
+        <div class="script-tag">10×<br />Fast</div>
       </div>
 
       <div class="chip-row">
@@ -877,14 +805,13 @@
       </div>
     </section>
 
-    <!-- TOP SEGMENTED SWITCHER -->
     <nav class="mode-switcher">
       <button class="mode-btn active" data-mode="studioMode" type="button">🎚️ TTS Studio</button>
-      <button class="mode-btn" data-mode="voicesMode" type="button">🎙️ Voices &amp; Clone</button>
+      <button class="mode-btn" data-mode="voicesMode" type="button">🎙️ My Clones &amp; ID</button>
       <button class="mode-btn" data-mode="ownerMode" type="button">🔒 Owner Lock</button>
     </nav>
 
-    <!-- MODE 1: TTS STUDIO -->
+    <!-- STUDIO VIEW -->
     <section id="studioMode" class="view-section active">
       <div class="glass-card">
         <div class="card-top">
@@ -892,10 +819,10 @@
             <div class="card-icon">🛡️</div>
             <div>
               <h2 class="card-h2">Protected Key File (.jkey)</h2>
-              <p class="card-sub">Upload Protected Key File</p>
+              <p class="card-sub">Encrypted &amp; Expiry Checked</p>
             </div>
           </div>
-          <span class="badge-pill">✓ Encrypted &amp; Expiry Lock</span>
+          <span class="badge-pill">✓ Auto Connected</span>
         </div>
 
         <input id="keyFileInput" type="file" accept=".jkey,.bin,.dat,.txt" style="display:none;" />
@@ -903,67 +830,71 @@
           <button id="triggerKeyFileBtn" class="btn-choose" type="button">☁️ Choose File</button>
           <span id="keyFileNameLabel" class="file-chosen-name">No protected key file selected</span>
         </div>
-
-        <div class="hint-note">
-          <span>ℹ️</span>
-          <span>Owner se mili `.jkey` file select karein. Raw text mein key readable nahi hoti.</span>
-        </div>
       </div>
 
       <div class="glass-card">
-        <div class="card-top">
+        <div class="editor-top-bar">
           <div class="card-title-wrap">
             <div class="card-icon">📝</div>
-            <h2 class="card-h2">Your Script / Text (Max 8,000 characters)</h2>
+            <h2 class="card-h2">Your Script (8,000 / Unlimited)</h2>
           </div>
-          <span id="charPill" class="counter-pill">0 / 8,000</span>
+          <div class="editor-quick-actions">
+            <button id="pasteScriptBtn" class="btn-tool" type="button">📋 Paste</button>
+            <button id="clearTopBtn" class="btn-tool clear-tool" type="button">🗑️ Clear</button>
+          </div>
         </div>
 
-        <textarea id="scriptInput" maxlength="8000" placeholder="Yahan apna text likhein ya paste karein (maximum 8,000 characters)..."></textarea>
+        <textarea id="scriptInput" placeholder="Yahan apna text paste ya type karein (8,000 chars ya lamba script)..."></textarea>
 
         <div class="meta-strip">
-          <span id="charSummary" class="meta-item">📊 0 / 8,000 characters</span>
-          <span class="meta-item">🕒 Elapsed: <strong id="elapsedClock" style="color:#fde68a;">0.0s</strong></span>
-          <span id="estLength" class="meta-item">🎧 ~0 sec audio</span>
+          <span id="charCounterText">📊 0 chars • 0 / 8,000 block</span>
+          <span>⏱️ Time: <strong id="liveElapsed" style="color:#fde68a;">0.0s</strong></span>
+          <span id="progressPercentText" style="color:#67e8f9; font-weight:800;">0% done</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressDetailText">Idle • Ready for fast generation</span>
+            <span id="chunkCounterText">0 / 0 parts</span>
+          </div>
+          <div class="progress-track">
+            <div id="genProgressBar" class="progress-fill"></div>
+          </div>
         </div>
 
         <div class="grid-2">
           <div>
             <label for="langSelect" class="field-lbl">🌐 Language</label>
             <select id="langSelect">
-              <option value="auto" selected>🇮🇳 Auto Detect</option>
+              <option value="auto" selected>Auto Detect</option>
               <option value="hi">Hindi (हिन्दी)</option>
               <option value="en">English</option>
               <option value="hinglish">Hinglish</option>
-              <option value="mr">Marathi (मराठी)</option>
-              <option value="ta">Tamil (தமிழ்)</option>
-              <option value="te">Telugu (తెలుగు)</option>
-              <option value="bn">Bengali (বাংলা)</option>
-              <option value="gu">Gujarati (ગુજરાતી)</option>
-              <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
-              <option value="es">Spanish</option>
-              <option value="fr">French</option>
-              <option value="de">German</option>
-              <option value="ja">Japanese</option>
-              <option value="ko">Korean</option>
+              <option value="mr">Marathi</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="bn">Bengali</option>
+              <option value="gu">Gujarati</option>
+              <option value="pa">Punjabi</option>
             </select>
           </div>
 
           <div>
-            <label for="voiceSelectDropdown" class="field-lbl">🎤 Voice Select</label>
+            <label for="voiceSelectDropdown" class="field-lbl">🎤 My Clones / Saved IDs</label>
             <select id="voiceSelectDropdown">
-              <option value="__custom__" selected>(Dropdown ya Custom Voice ID)</option>
+              <option value="__custom__" selected>Custom Voice ID (Direct Input)</option>
             </select>
           </div>
         </div>
 
         <div class="grid-2">
           <div>
-            <label for="voiceIdField" class="field-lbl">🆔 Custom Voice ID</label>
-            <input id="voiceIdField" type="text" placeholder="Voice ID paste karein (ya clone/list se chunein)" />
+            <label for="voiceIdField" class="field-lbl">🆔 Voice ID (Search &amp; Select)</label>
+            <input id="voiceIdField" type="text" placeholder="Voice ID daalein ya paste karein..." />
           </div>
+
           <div>
-            <label for="formatSelect" class="field-lbl">🎵 Audio Format &amp; Speed</label>
+            <label for="formatSelect" class="field-lbl">🎵 Format &amp; Speed</label>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <select id="formatSelect">
                 <option value="mp3" selected>MP3</option>
@@ -971,62 +902,55 @@
                 <option value="opus">OPUS</option>
               </select>
               <select id="speedSelect">
-                <option value="balanced" selected>Fast</option>
+                <option value="balanced" selected>10× Fast</option>
                 <option value="normal">Normal</option>
               </select>
             </div>
           </div>
         </div>
 
-        <button id="generateSpeechBtn" class="btn-cta-pink" type="button">▶ Generate Speech</button>
+        <button id="generateSpeechBtn" class="btn-cta-pink" type="button">⚡ Generate Speech (10× Fast)</button>
 
         <div style="display:flex; gap:8px;">
           <button id="stopSpeechBtn" class="btn-ghost" type="button" style="flex:1;" disabled>⏹ Stop</button>
-          <button id="clearScriptBtn" class="btn-ghost" type="button" style="flex:1;">🗑️ Clear Text</button>
+          <button id="clearBottomBtn" class="btn-ghost" type="button" style="flex:1;">🗑️ Clear</button>
         </div>
 
         <div id="studioStatus" class="status-box">
-          Ready. Protected `.jkey` file upload karein aur Generate Speech dabayein.
+          Ready. `.jkey` file upload karein, apna clone ya Voice ID chunein, aur Generate Speech dabayein.
         </div>
 
         <div id="audioResultBox" style="display:none; gap:10px;">
           <audio id="studioAudioPlayer" controls preload="auto" style="width:100%;"></audio>
-          <a id="studioDownloadBtn" class="btn-cta-green" href="#" download="janusia-free-tts.mp3">⬇ Download Generated Audio</a>
-        </div>
-
-        <div class="feature-strip">
-          <div class="feat-cell"><span>🚀</span><span>Fast Speed</span></div>
-          <div class="feat-cell"><span>💎</span><span>High Quality</span></div>
-          <div class="feat-cell"><span>🛡️</span><span>Secure &amp; Safe</span></div>
-          <div class="feat-cell"><span>⚡</span><span>Premium Voices</span></div>
+          <a id="studioDownloadBtn" class="btn-cta-green" href="#" download="janusia-tts.mp3">⬇ Download Audio</a>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: VOICES & CLONE -->
+    <!-- MY CLONES & VOICE ID VIEW (NO RANDOM LIBRARY) -->
     <section id="voicesMode" class="view-section">
       <div class="glass-card">
         <div class="card-top">
           <div class="card-title-wrap">
-            <div class="card-icon">🎤</div>
+            <div class="card-icon">🔎</div>
             <div>
-              <h2 class="card-h2">All Available Voices</h2>
-              <p class="card-sub">Search and load voices from our library</p>
+              <h2 class="card-h2">Voice ID Search &amp; My Clones</h2>
+              <p class="card-sub">Sirf aapke cloned voices aur daali gayi Voice IDs</p>
             </div>
           </div>
-          <button id="loadVoicesBtn" class="btn-mini" type="button">🔄 Load All Voices</button>
+          <button id="applyTypedIdBtn" class="btn-mini" type="button">✓ Select ID</button>
         </div>
 
         <div style="position:relative;">
-          <input id="voiceSearchField" type="text" placeholder="🔍 Voice naam ya ID search karein..." style="padding-right:36px;" />
-          <button id="clearSearchBtn" type="button" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--muted); font-weight:800; cursor:pointer;">✕</button>
+          <input id="voiceIdSearchInput" type="text" placeholder="Voice ID ya clone naam likh kar search / select karein..." style="padding-right:34px;" />
+          <button id="clearIdSearchBtn" type="button" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--muted); font-weight:800; cursor:pointer;">✕</button>
         </div>
 
-        <div id="voicesCountBanner" class="status-box">
-          Voices load karne ke liye "Load All Voices" par tap karein.
+        <div id="myClonesBanner" class="status-box">
+          Aapke cloned voices yahan save hote hain. Kisi bhi Voice ID ko daal kar turant select karein.
         </div>
 
-        <div id="voiceListContainer" class="voice-scroll"></div>
+        <div id="myClonesList" class="voice-scroll"></div>
       </div>
 
       <div class="glass-card">
@@ -1035,15 +959,14 @@
             <div class="card-icon">🎛️</div>
             <div>
               <h2 class="card-h2">Instant Voice Clone</h2>
-              <p class="card-sub">Apni awaaz ko clone karein</p>
+              <p class="card-sub">Apni awaaz clone karein aur ID copy karein</p>
             </div>
           </div>
-          <button id="autoIdTagBtn" class="btn-mini" type="button">✨ Auto ID Generator</button>
         </div>
 
         <div>
           <label for="cloneTitleField" class="field-lbl">👤 Voice Name</label>
-          <input id="cloneTitleField" type="text" placeholder="Jaise: Janusia" />
+          <input id="cloneTitleField" type="text" placeholder="Jaise: Janusia Clone" />
         </div>
 
         <div>
@@ -1057,30 +980,23 @@
 
         <div>
           <label for="cloneTranscriptField" class="field-lbl">📄 Sample Transcript (Optional)</label>
-          <input id="cloneTranscriptField" type="text" placeholder="Sample audio ka text likhein (optional)..." />
+          <input id="cloneTranscriptField" type="text" placeholder="Sample audio ka text (optional)..." />
         </div>
 
         <button id="runCloneBtn" class="btn-cta-cyan" type="button">🎛️ Create Voice Clone →</button>
 
         <div id="cloneErrBox" class="status-box" style="display:none;"></div>
 
-        <!-- CLONE READY CARD -->
         <div id="cloneReadyCard" class="clone-ready-card">
-          <div class="clone-ready-head">
-            <div class="clone-check-wrap">
-              <div class="check-circle">✓</div>
-              <div>
-                <div style="font-weight:900; font-size:1.02rem; color:#6ee7b7;">Clone Ready!</div>
-                <div style="font-size:0.78rem; color:#d1fae5;">Aapki voice clone successfully create ho gayi hai. 🎉</div>
-              </div>
-            </div>
-            <span id="copiedToastBadge" class="copied-pill">✓ Copied!</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-weight:900; color:#6ee7b7;">✓ Clone Ready!</div>
+            <span id="copiedToastBadge" class="badge-pill" style="display:none;">✓ Copied!</span>
           </div>
 
           <div class="id-copy-row">
-            <span style="font-size:0.78rem; font-weight:800; color:#6ee7b7;">🗄️ Voice ID:</span>
+            <span style="font-size:0.78rem; font-weight:800; color:#6ee7b7;">ID:</span>
             <div id="clonedIdDisplay" class="id-value-box selectable-id">--</div>
-            <button id="copyClonedIdBtn" class="copy-id-btn" type="button" title="Copy Voice ID">⧉</button>
+            <button id="copyClonedIdBtn" class="copy-id-btn" type="button">⧉</button>
           </div>
 
           <button id="copyVoiceDetailsBtn" class="copy-details-btn" type="button">⧉ Copy Voice Details</button>
@@ -1089,7 +1005,7 @@
       </div>
     </section>
 
-    <!-- MODE 3: OWNER LOCK (PASSWORD: ASHISH1018) -->
+    <!-- OWNER LOCK VIEW (ASHISH1018) -->
     <section id="ownerMode" class="view-section">
       <div id="ownerGateCard" class="glass-card">
         <div class="card-top">
@@ -1097,7 +1013,7 @@
             <div class="card-icon">🔐</div>
             <div>
               <h2 class="card-h2">Owner Lock Panel</h2>
-              <p class="card-sub">Protected Key File (.jkey) Creator</p>
+              <p class="card-sub">Protected Key File (.jkey) Generator</p>
             </div>
           </div>
           <span class="badge-pill">Locked</span>
@@ -1109,7 +1025,7 @@
         </div>
 
         <button id="ownerUnlockBtn" class="btn-cta-pink" type="button">🔓 Unlock Owner Panel</button>
-        <div id="ownerGateStatus" class="status-box">Authorized owner password enter karke key file generate karein.</div>
+        <div id="ownerGateStatus" class="status-box">Owner password enter karke key file generate karein.</div>
       </div>
 
       <div id="ownerKeyCreatorCard" class="glass-card" style="display:none;">
@@ -1117,8 +1033,8 @@
           <div class="card-title-wrap">
             <div class="card-icon">🗝️</div>
             <div>
-              <h2 class="card-h2">Generate Protected Key (.jkey)</h2>
-              <p class="card-sub">Expiry date ke saath encrypted key file download karein</p>
+              <h2 class="card-h2">Create Protected Key (.jkey)</h2>
+              <p class="card-sub">Expiry date ke saath key file download karein</p>
             </div>
           </div>
           <button id="ownerLockBtn" class="btn-ghost" type="button">🔒 Lock</button>
@@ -1136,7 +1052,7 @@
           </div>
           <div>
             <label for="ownerTagInput" class="field-lbl">🏷️ Pass Tag</label>
-            <input id="ownerTagInput" type="text" value="JANU-FREE-TTS" />
+            <input id="ownerTagInput" type="text" value="JANUSIA-PASS" />
           </div>
         </div>
 
@@ -1145,105 +1061,78 @@
       </div>
     </section>
 
-    <!-- SAMPLES TAB VIEW -->
+    <!-- SAMPLES VIEW -->
     <section id="samplesMode" class="view-section">
       <div class="glass-card">
-        <div class="card-top">
-          <div class="card-title-wrap">
-            <div class="card-icon">⭐</div>
-            <div>
-              <h2 class="card-h2">Quick Script Samples</h2>
-              <p class="card-sub">Ek tap mein script TTS Studio mein load karein</p>
-            </div>
-          </div>
-        </div>
-
+        <h2 class="card-h2">Quick Script Samples</h2>
         <div class="voice-row">
           <div>
-            <div class="voice-title">Hindi Suspense / Story Intro</div>
-            <div class="voice-id-sub">Raat ke barah baj chuke the, aur us purane ghar ki khidki apne aap khul gayi...</div>
+            <div class="voice-title">Suspense Story Intro</div>
+            <div class="voice-id-sub">Raat ke barah baj chuke the, aur darwaze par kisi ne halki dastak di...</div>
           </div>
-          <button class="btn-mini sample-load-btn" data-sample="Raat ke barah baj chuke the, aur us purane ghar ki khidki apne aap khul gayi. Koi andar aaya tha, aur uske kadmon ki aahat seedha studio ke darwaze tak aa rahi thi." type="button">Use</button>
+          <button class="btn-mini sample-load-btn" data-sample="Raat ke barah baj chuke the, aur darwaze par kisi ne halki dastak di. Jab khidki se dekha, to bahar koi nahi tha." type="button">Use</button>
         </div>
-
         <div class="voice-row">
           <div>
-            <div class="voice-title">Motivational Voiceover</div>
-            <div class="voice-id-sub">Apni mehnat par bharosa rakho, kyunki khamoshi se ki gayi tayari ek din shor machati hai.</div>
+            <div class="voice-title">Motivational Script</div>
+            <div class="voice-id-sub">Lagataar mehnat aur niyam hi kisi bhi creator ko aage le jaate hain.</div>
           </div>
-          <button class="btn-mini sample-load-btn" data-sample="Apni mehnat par bharosa rakho, kyunki khamoshi se ki gayi tayari ek din shor machati hai. Aaj ka kadam kal ki pehchan banega." type="button">Use</button>
+          <button class="btn-mini sample-load-btn" data-sample="Lagataar mehnat aur niyam hi kisi bhi creator ko aage le jaate hain. Aaj ka focus kal ki safalta banega." type="button">Use</button>
         </div>
       </div>
     </section>
 
-    <!-- PLANS & UPGRADE TAB VIEW (LOW-PRICE CREATOR PASSES) -->
+    <!-- PLANS VIEW -->
     <section id="plansMode" class="view-section">
       <div class="glass-card">
         <div class="card-top">
-          <div class="card-title-wrap">
-            <div class="card-icon">👑</div>
-            <div>
-              <h2 class="card-h2">Low-Price Creator Passes</h2>
-              <p class="card-sub">Budget-friendly pass plans — payment ke baad owner se `.jkey` pass lein</p>
-            </div>
-          </div>
-          <span class="badge-pill">Budget Pricing</span>
+          <h2 class="card-h2">Low-Price Creator Passes</h2>
+          <span class="badge-pill">Budget Plans</span>
         </div>
 
         <div class="plans-grid">
           <div class="plan-box">
-            <div style="font-weight:800;">Mini Pass</div>
+            <div style="font-weight:800;">Starter</div>
             <div class="plan-price">₹49</div>
-            <div class="plan-desc">7 Days Access • Up to 8,000 Chars • Voice Clone &amp; ID</div>
-            <button class="btn-mini plan-select-btn" data-plan="Mini Pass (₹49 / 7 Days)" type="button">Select ₹49</button>
+            <div class="plan-desc">7 Days • 8,000+ Chars • Clone &amp; ID</div>
+            <button class="btn-mini plan-select-btn" data-plan="Starter (₹49)" type="button">Select ₹49</button>
           </div>
-
           <div class="plan-box featured">
-            <div style="font-weight:800; color:#f5d0fe;">Creator Pass</div>
+            <div style="font-weight:800; color:#f5d0fe;">Creator</div>
             <div class="plan-price">₹149</div>
-            <div class="plan-desc">30 Days Access • Up to 8,000 Chars • All Voices &amp; Clone</div>
-            <button class="btn-cta-pink plan-select-btn" data-plan="Creator Pass (₹149 / 30 Days)" type="button" style="padding:9px 12px; font-size:0.82rem;">Select ₹149</button>
+            <div class="plan-desc">30 Days • Unlimited Chars • Fast Mode</div>
+            <button class="btn-cta-pink plan-select-btn" data-plan="Creator (₹149)" type="button" style="padding:8px 10px; font-size:0.8rem;">Select ₹149</button>
           </div>
-
           <div class="plan-box">
             <div style="font-weight:800;">Studio Pro</div>
             <div class="plan-price">₹299</div>
-            <div class="plan-desc">90 Days Access • Priority Speed • Clone + Full Library</div>
-            <button class="btn-mini plan-select-btn" data-plan="Studio Pro (₹299 / 90 Days)" type="button">Select ₹299</button>
+            <div class="plan-desc">90 Days • Unlimited Chars • Priority</div>
+            <button class="btn-mini plan-select-btn" data-plan="Studio Pro (₹299)" type="button">Select ₹299</button>
           </div>
         </div>
 
         <div>
-          <label for="utrInput" class="field-lbl">🧾 Selected Plan &amp; UTR / Payment Note</label>
-          <input id="utrInput" type="text" placeholder="Plan chunein aur UPI UTR / Reference number likhein..." />
+          <label for="utrInput" class="field-lbl">🧾 Plan &amp; UTR Details</label>
+          <input id="utrInput" type="text" placeholder="Plan chunein aur UTR number likhein..." />
         </div>
 
         <button id="submitUtrBtn" class="btn-cta-cyan" type="button">✓ Save Payment Request</button>
-        <div id="planStatusBox" class="status-box">Koi plan chunein aur apna UTR note save karein.</div>
+        <div id="planStatusBox" class="status-box">Plan chun kar UTR note save karein.</div>
       </div>
     </section>
 
-    <!-- ACCOUNT TAB VIEW -->
+    <!-- ACCOUNT VIEW -->
     <section id="accountMode" class="view-section">
       <div class="glass-card">
-        <div class="card-top">
-          <div class="card-title-wrap">
-            <div class="card-icon">👤</div>
-            <div>
-              <h2 class="card-h2">Account &amp; Key Status</h2>
-              <p class="card-sub">Active `.jkey` session summary</p>
-            </div>
-          </div>
-        </div>
+        <h2 class="card-h2">janusia.in Session</h2>
         <div id="accountSummaryBox" class="status-box">
-          Key Status: Not Loaded | Limit: 8,000 characters | Protection: Direct Connection Only
+          Key Status: Not Loaded | Block Size: 8,000 chars | Unlimited Batch Loop: Active
         </div>
-        <button id="goOwnerFromAccountBtn" class="btn-ghost" type="button">🔒 Open Owner Lock Panel</button>
+        <button id="goOwnerFromAccountBtn" class="btn-ghost" type="button">🔒 Open Owner Lock</button>
       </div>
     </section>
   </div>
 
-  <!-- BOTTOM NAVIGATION BAR -->
   <nav class="bottom-nav">
     <button class="b-nav-btn active" data-bnav="studioMode" type="button">
       <span>🏠</span>
@@ -1272,26 +1161,26 @@
       const OWNER_PASS = "ASHISH1018";
       const FILE_PREFIX = "JNK2|";
       const CIPHER_SALT = "JanuFreeTTS#Ashish1018#2026";
-      const MAX_CHARS = 8000;
+      const CHUNK_SIZE = 8000;
 
       let activeKey = "";
       let activeExpMs = 0;
       let activeTag = "";
-      let voicesCache = [];
+      let myClones = [];
       let lastClonedId = "";
       let lastClonedTitle = "";
       let abortCtrl = null;
       let timerHandle = null;
       let timerStart = 0;
       let audioUrl = null;
+      let isGenerating = false;
 
       const $ = (id) => document.getElementById(id);
 
-      // Copy / Inspect protection outside inputs
       document.addEventListener("copy", (e) => {
         const tag = document.activeElement?.tagName;
-        const isSelectable = document.activeElement?.classList?.contains("selectable-id");
-        if (!["INPUT", "TEXTAREA"].includes(tag) && !isSelectable) {
+        const okSel = document.activeElement?.classList?.contains("selectable-id");
+        if (!["INPUT", "TEXTAREA"].includes(tag) && !okSel) {
           e.preventDefault();
         }
       });
@@ -1330,7 +1219,6 @@
             return true;
           }
         } catch (_) {}
-
         try {
           const ta = document.createElement("textarea");
           ta.value = clean;
@@ -1348,14 +1236,16 @@
         }
       }
 
-      function showCopiedBadge() {
+      function showCopiedToast() {
         const badge = $("copiedToastBadge");
-        badge.classList.add("show");
+        badge.style.display = "inline-flex";
         clearTimeout(badge._t);
-        badge._t = setTimeout(() => badge.classList.remove("show"), 2200);
+        badge._t = setTimeout(() => {
+          badge.style.display = "none";
+        }, 2000);
       }
 
-      // Cipher helpers for .jkey files
+      // .jkey cipher helpers
       function xorStream(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
         const out = new Uint8Array(bytes.length);
@@ -1380,25 +1270,91 @@
 
       function packJkey(key, exp, tag) {
         const raw = new TextEncoder().encode(
-          JSON.stringify({ key: key.trim(), exp: exp.trim(), tag: (tag || "JANU-FREE-TTS").trim(), v: 2 })
+          JSON.stringify({ key: key.trim(), exp: exp.trim(), tag: (tag || "JANUSIA-PASS").trim(), v: 2 })
         );
         return FILE_PREFIX + bytesToB64(xorStream(raw, CIPHER_SALT));
       }
 
       function unpackJkey(content) {
         const trim = (content || "").trim();
-        if (!trim.startsWith(FILE_PREFIX)) {
-          throw new Error("Invalid .jkey file format.");
-        }
+        if (!trim.startsWith(FILE_PREFIX)) throw new Error("Invalid .jkey file format.");
         const plain = xorStream(b64ToBytes(trim.slice(FILE_PREFIX.length).trim()), CIPHER_SALT);
         const obj = JSON.parse(new TextDecoder().decode(plain));
-        if (!obj.key || !obj.exp) {
-          throw new Error("Corrupted .jkey payload.");
-        }
+        if (!obj.key || !obj.exp) throw new Error("Corrupted key payload.");
         return obj;
       }
 
-      // Direct network / VPN block check
+      // Saved user clones (local persistence)
+      function loadSavedClones() {
+        try {
+          const raw = localStorage.getItem("janusia_my_clones_v1");
+          myClones = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(myClones)) myClones = [];
+        } catch (_) {
+          myClones = [];
+        }
+        renderMyClones(myClones);
+        rebuildCloneDropdown();
+      }
+
+      function saveCloneRecord(id, name) {
+        const cleanId = String(id || "").trim();
+        if (!cleanId) return;
+        const cleanName = String(name || "My Clone").trim() || "My Clone";
+        myClones = myClones.filter((item) => item.id !== cleanId);
+        myClones.unshift({ id: cleanId, name: cleanName, savedAt: Date.now() });
+        myClones = myClones.slice(0, 60);
+        try {
+          localStorage.setItem("janusia_my_clones_v1", JSON.stringify(myClones));
+        } catch (_) {}
+        renderMyClones(myClones);
+        rebuildCloneDropdown();
+      }
+
+      function rebuildCloneDropdown() {
+        const sel = $("voiceSelectDropdown");
+        const cur = $("voiceIdField").value.trim();
+        sel.innerHTML = `<option value="__custom__">Custom Voice ID (Direct Input)</option>`;
+        myClones.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = `${c.name} (${c.id.slice(0, 8)}...${c.id.slice(-4)})`;
+          sel.appendChild(opt);
+        });
+        if (cur) {
+          sel.value = Array.from(sel.options).some((o) => o.value === cur) ? cur : "__custom__";
+        }
+      }
+
+      function renderMyClones(list) {
+        const box = $("myClonesList");
+        box.innerHTML = "";
+        if (!list.length) {
+          box.innerHTML = `<div class="status-box">Abhi koi saved clone nahi hai. Upar Voice ID likh kar Select dabayein ya neeche Instant Voice Clone banayein.</div>`;
+          return;
+        }
+        list.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "voice-row";
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div class="voice-title">${esc(item.name)}</div>
+              <div class="voice-id-sub selectable-id">ID: ${esc(item.id)}</div>
+            </div>
+            <button class="btn-mini" type="button">Select</button>
+          `;
+          row.querySelector("button").addEventListener("click", () => {
+            $("voiceIdField").value = item.id;
+            $("voiceIdSearchInput").value = item.id;
+            rebuildCloneDropdown();
+            activateView("studioMode");
+            setBox("studioStatus", `Selected "${item.name}" (${item.id})`, "ok");
+          });
+          box.appendChild(row);
+        });
+      }
+
+      // Direct network / VPN check
       async function checkDirectNetwork() {
         const vpnList = [
           "vpn", "proxy", "tor", "hosting", "datacenter", "cloud",
@@ -1420,7 +1376,6 @@
             }
           }
         } catch (_) {}
-
         $("vpnOverlay").classList.remove("show");
         $("netChip").textContent = "⚡ Network: Direct OK";
         $("netChip").className = "status-chip ok";
@@ -1432,53 +1387,76 @@
           $("keyChip").textContent = "⚠️ Key: Not Loaded";
           $("keyChip").className = "status-chip warn";
           $("expiryChip").textContent = "📅 Valid Till: --";
-          $("accountSummaryBox").textContent = "Key Status: Not Loaded | Limit: 8,000 characters | Connection: Direct Only";
+          $("accountSummaryBox").textContent = "Key Status: Not Loaded | Block Size: 8,000 chars | Unlimited Batch Loop: Active";
           return false;
         }
-
         if (Date.now() > activeExpMs) {
           activeKey = "";
           $("keyChip").textContent = "⛔ Key: Expired";
           $("keyChip").className = "status-chip warn";
           $("expiryChip").textContent = "📅 Valid Till: Expired";
-          $("accountSummaryBox").textContent = "Key Status: Expired | Limit: 8,000 characters";
           return false;
         }
-
-        const isoDay = new Date(activeExpMs).toISOString().slice(0, 10);
+        const day = new Date(activeExpMs).toISOString().slice(0, 10);
         $("keyChip").textContent = `✓ Key: Active (${activeTag})`;
         $("keyChip").className = "status-chip ok";
-        $("expiryChip").textContent = `📅 Valid Till: ${isoDay}`;
-        $("accountSummaryBox").textContent = `Key Status: Active (${activeTag}) | Valid Till: ${isoDay} | Limit: 8,000 chars`;
+        $("expiryChip").textContent = `📅 Valid Till: ${day}`;
+        $("accountSummaryBox").textContent = `Key Status: Active (${activeTag}) | Valid Till: ${day} | 8,000+ Unlimited Mode`;
         return true;
       }
 
-      // Navigation helpers
       function activateView(viewId) {
         document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
         $(viewId)?.classList.add("active");
-
-        document.querySelectorAll(".mode-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.mode === viewId);
-        });
-
-        document.querySelectorAll(".b-nav-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.bnav === viewId);
-        });
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === viewId));
+        document.querySelectorAll(".b-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.bnav === viewId));
       }
 
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => activateView(btn.dataset.mode));
-      });
-
-      document.querySelectorAll(".b-nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => activateView(btn.dataset.bnav));
-      });
-
+      document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => activateView(b.dataset.mode)));
+      document.querySelectorAll(".b-nav-btn").forEach((b) => b.addEventListener("click", () => activateView(b.dataset.bnav)));
       $("drawerQuickBtn").addEventListener("click", () => activateView("ownerMode"));
       $("goOwnerFromAccountBtn").addEventListener("click", () => activateView("ownerMode"));
 
-      // File triggers
+      $("voiceSelectDropdown").addEventListener("change", () => {
+        if ($("voiceSelectDropdown").value !== "__custom__") {
+          $("voiceIdField").value = $("voiceSelectDropdown").value;
+        }
+      });
+
+      $("voiceIdField").addEventListener("input", rebuildCloneDropdown);
+
+      // Voice ID search & select
+      $("voiceIdSearchInput").addEventListener("input", () => {
+        const q = $("voiceIdSearchInput").value.trim().toLowerCase();
+        if (!q) {
+          renderMyClones(myClones);
+          return;
+        }
+        const matched = myClones.filter(
+          (c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)
+        );
+        renderMyClones(matched);
+      });
+
+      $("clearIdSearchBtn").addEventListener("click", () => {
+        $("voiceIdSearchInput").value = "";
+        renderMyClones(myClones);
+      });
+
+      $("applyTypedIdBtn").addEventListener("click", () => {
+        const typed = $("voiceIdSearchInput").value.trim() || $("voiceIdField").value.trim();
+        if (!typed) {
+          setBox("myClonesBanner", "Kripya Voice ID likhein ya paste karein.", "err");
+          return;
+        }
+        saveCloneRecord(typed, `Voice_${typed.slice(0, 6)}`);
+        $("voiceIdField").value = typed;
+        rebuildCloneDropdown();
+        activateView("studioMode");
+        setBox("studioStatus", `Voice ID selected: ${typed}`, "ok");
+      });
+
+      // Key file upload
       $("triggerKeyFileBtn").addEventListener("click", () => $("keyFileInput").click());
       $("triggerCloneFileBtn").addEventListener("click", () => $("cloneAudioInput").click());
 
@@ -1496,7 +1474,7 @@
         try {
           const pkg = unpackJkey(await f.text());
           const endTs = new Date(`${pkg.exp}T23:59:59.999`).getTime();
-          if (Number.isNaN(endTs)) throw new Error("Invalid date in key file.");
+          if (Number.isNaN(endTs)) throw new Error("Invalid expiry date.");
           if (Date.now() > endTs) {
             activeKey = "";
             activeExpMs = endTs;
@@ -1506,295 +1484,236 @@
           }
           activeKey = pkg.key;
           activeExpMs = endTs;
-          activeTag = pkg.tag || "JANU-FREE-TTS";
+          activeTag = pkg.tag || "JANUSIA-PASS";
           refreshKeyChips();
-          setBox("studioStatus", `Protected key active! Valid till ${pkg.exp}.`, "ok");
+          setBox("studioStatus", `Key active! Valid till ${pkg.exp}.`, "ok");
         } catch (err) {
           activeKey = "";
           activeExpMs = 0;
           refreshKeyChips();
-          setBox("studioStatus", `Key file error: ${err.message}`, "err");
+          setBox("studioStatus", `Key error: ${err.message}`, "err");
         }
       });
 
-      // Voice dropdown & Custom Voice ID sync
-      function syncVoiceSelect() {
-        const val = $("voiceIdField").value.trim();
-        const sel = $("voiceSelectDropdown");
-        if (!val) {
-          sel.value = "__custom__";
-          return;
-        }
-        const match = Array.from(sel.options).some((o) => o.value === val);
-        sel.value = match ? val : "__custom__";
-      }
-
-      function fillVoiceDropdown(list) {
-        const sel = $("voiceSelectDropdown");
-        const cur = $("voiceIdField").value.trim();
-        sel.innerHTML = `<option value="__custom__">(Dropdown ya Custom Voice ID)</option>`;
-        list.slice(0, 150).forEach((v) => {
-          const id = v._id || v.id || "";
-          if (!id) return;
-          const name = v.title || v.name || "Voice Model";
-          const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = `${name} (${id.slice(0, 8)}...${id.slice(-4)})`;
-          sel.appendChild(opt);
-        });
-        if (cur) {
-          sel.value = Array.from(sel.options).some((o) => o.value === cur) ? cur : "__custom__";
-        }
-      }
-
-      $("voiceSelectDropdown").addEventListener("change", () => {
-        if ($("voiceSelectDropdown").value !== "__custom__") {
-          $("voiceIdField").value = $("voiceSelectDropdown").value;
-        }
+      // Script paste & clear
+      $("pasteScriptBtn").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (clip) {
+              $("scriptInput").value = clip;
+              $("scriptInput").dispatchEvent(new Event("input"));
+              setBox("studioStatus", "Clipboard text paste ho gaya.", "ok");
+              return;
+            }
+          }
+        } catch (_) {}
+        $("scriptInput").focus();
+        setBox("studioStatus", "Script box mein long-press karke Paste dabayein.", "");
       });
 
-      $("voiceIdField").addEventListener("input", syncVoiceSelect);
+      function clearScriptEditor() {
+        $("scriptInput").value = "";
+        $("scriptInput").dispatchEvent(new Event("input"));
+      }
 
-      // Script counter & timer
-      function runTimer() {
+      $("clearTopBtn").addEventListener("click", clearScriptEditor);
+      $("clearBottomBtn").addEventListener("click", clearScriptEditor);
+
+      $("scriptInput").addEventListener("input", () => {
+        const len = $("scriptInput").value.length;
+        const blockUsed = Math.min(len, CHUNK_SIZE);
+        const totalChunks = len === 0 ? 0 : Math.ceil(len / CHUNK_SIZE);
+        $("charCounterText").textContent = `📊 ${len.toLocaleString()} chars • ${blockUsed.toLocaleString()} / 8,000 block`;
+        $("chunkCounterText").textContent = totalChunks > 1 ? `${totalChunks} × 8k batches` : `${totalChunks} / 1 part`;
+      });
+
+      function startClock() {
         clearInterval(timerHandle);
         timerStart = performance.now();
-        $("elapsedClock").textContent = "0.0s";
+        $("liveElapsed").textContent = "0.0s";
         timerHandle = setInterval(() => {
-          $("elapsedClock").textContent = `${((performance.now() - timerStart) / 1000).toFixed(1)}s`;
+          $("liveElapsed").textContent = `${((performance.now() - timerStart) / 1000).toFixed(1)}s`;
         }, 100);
       }
 
-      function stopTimer() {
+      function stopClock() {
         clearInterval(timerHandle);
         timerHandle = null;
       }
 
-      function clearAudioBlob() {
+      function setProgress(pct, detail, chunkLabel) {
+        const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+        $("genProgressBar").style.width = `${safePct}%`;
+        $("progressPercentText").textContent = `${safePct}% done`;
+        if (detail) $("progressDetailText").textContent = detail;
+        if (chunkLabel) $("chunkCounterText").textContent = chunkLabel;
+      }
+
+      function clearAudioUrl() {
         if (audioUrl) {
           URL.revokeObjectURL(audioUrl);
           audioUrl = null;
         }
       }
 
-      $("scriptInput").addEventListener("input", () => {
-        if ($("scriptInput").value.length > MAX_CHARS) {
-          $("scriptInput").value = $("scriptInput").value.slice(0, MAX_CHARS);
+      // Split long script cleanly into <= 8,000 char chunks without blocking main thread
+      function splitIntoBlocks(text, size) {
+        const chunks = [];
+        let idx = 0;
+        while (idx < text.length) {
+          let end = Math.min(idx + size, text.length);
+          if (end < text.length) {
+            const slice = text.slice(idx, end);
+            const cutAt = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("\n"), slice.lastIndexOf(" "));
+            if (cutAt > Math.floor(size * 0.6)) {
+              end = idx + cutAt + 1;
+            }
+          }
+          const part = text.slice(idx, end).trim();
+          if (part) chunks.push(part);
+          idx = end;
         }
-        const n = $("scriptInput").value.length;
-        $("charPill").textContent = `${n.toLocaleString()} / 8,000`;
-        $("charSummary").textContent = `📊 ${n.toLocaleString()} / 8,000 characters`;
-        const sec = Math.max(1, Math.round(n / 15));
-        $("estLength").textContent = sec < 60 ? `🎧 ~${sec} sec audio` : `🎧 ~${(sec / 60).toFixed(1)} min audio`;
-      });
-
-      $("clearScriptBtn").addEventListener("click", () => {
-        $("scriptInput").value = "";
-        $("scriptInput").dispatchEvent(new Event("input"));
-      });
+        return chunks;
+      }
 
       $("stopSpeechBtn").addEventListener("click", () => {
         if (abortCtrl) {
           abortCtrl.abort();
           abortCtrl = null;
         }
-        stopTimer();
+        isGenerating = false;
+        stopClock();
         $("studioAudioPlayer").pause();
         $("generateSpeechBtn").disabled = false;
         $("stopSpeechBtn").disabled = true;
         setBox("studioStatus", "Generation stopped.", "");
       });
 
-      // Generate Speech
+      // Fast multi-block / unlimited generation
       $("generateSpeechBtn").addEventListener("click", async () => {
+        if (isGenerating) return;
         if (!(await checkDirectNetwork())) return;
         if (!refreshKeyChips()) {
           setBox("studioStatus", "Pehle valid `.jkey` key file upload karein.", "err");
           return;
         }
 
-        const text = $("scriptInput").value.trim().slice(0, MAX_CHARS);
-        if (!text) {
+        const fullText = $("scriptInput").value.trim();
+        if (!fullText) {
           setBox("studioStatus", "Kripya script box mein text likhein ya paste karein.", "err");
           return;
         }
 
-        if (abortCtrl) abortCtrl.abort();
+        isGenerating = true;
         abortCtrl = new AbortController();
-
         $("generateSpeechBtn").disabled = true;
         $("stopSpeechBtn").disabled = false;
         $("audioResultBox").style.display = "none";
-        runTimer();
-        setBox("studioStatus", "Voice generate ho rahi hai...", "");
 
-        const payload = {
-          text,
-          format: $("formatSelect").value,
-          normalize: true,
-          latency: $("speedSelect").value === "balanced" ? "balanced" : "normal"
-        };
-
-        const ref = $("voiceIdField").value.trim();
-        if (ref) payload.reference_id = ref;
-
+        const chunks = splitIntoBlocks(fullText, CHUNK_SIZE);
+        const fmt = $("formatSelect").value;
+        const speed = $("speedSelect").value === "balanced" ? "balanced" : "normal";
+        const refId = $("voiceIdField").value.trim();
         const lang = $("langSelect").value;
-        if (lang && lang !== "auto" && lang !== "hinglish") {
-          payload.language = lang;
-        }
+        const collectedBlobs = [];
+
+        startClock();
+        setProgress(2, `Starting 10× fast generation (${chunks.length} part)...`, `0 / ${chunks.length} parts`);
+        setBox("studioStatus", `Generating ${fullText.length.toLocaleString()} characters across ${chunks.length} part(s)...`, "");
 
         try {
-          const resp = await fetch(`${getEndpoint()}/v1/tts`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${activeKey}`,
-              "Accept": "*/*"
-            },
-            body: JSON.stringify(payload),
-            signal: abortCtrl.signal
-          });
-
-          const took = ((performance.now() - timerStart) / 1000).toFixed(2);
-          stopTimer();
-          $("elapsedClock").textContent = `${took}s`;
-
-          if (!resp.ok) {
-            let errText = `HTTP ${resp.status}`;
-            try {
-              const j = await resp.json();
-              errText = j.message || j.detail || JSON.stringify(j);
-            } catch (_) {
-              const t = await resp.text();
-              if (t) errText = t.slice(0, 260);
+          for (let i = 0; i < chunks.length; i++) {
+            const partText = chunks[i];
+            const payload = {
+              text: partText,
+              format: fmt,
+              normalize: true,
+              latency: speed
+            };
+            if (refId) payload.reference_id = refId;
+            if (lang && lang !== "auto" && lang !== "hinglish") {
+              payload.language = lang;
             }
-            throw new Error(errText);
+
+            setProgress(
+              ((i + 0.25) / chunks.length) * 100,
+              `Generating part ${i + 1} of ${chunks.length}...`,
+              `${i} / ${chunks.length} parts`
+            );
+
+            const resp = await fetch(`${getEndpoint()}/v1/tts`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${activeKey}`,
+                "Accept": "*/*"
+              },
+              body: JSON.stringify(payload),
+              signal: abortCtrl.signal
+            });
+
+            if (!resp.ok) {
+              let errMsg = `HTTP ${resp.status}`;
+              try {
+                const j = await resp.json();
+                errMsg = j.message || j.detail || JSON.stringify(j);
+              } catch (_) {
+                const t = await resp.text();
+                if (t) errMsg = t.slice(0, 240);
+              }
+              throw new Error(errMsg);
+            }
+
+            const ct = resp.headers.get("content-type") || "";
+            if (ct.includes("application/json")) {
+              const j = await resp.json();
+              throw new Error(j.message || j.detail || "Unexpected JSON response.");
+            }
+
+            const blob = await resp.blob();
+            if (!blob || blob.size === 0) throw new Error(`Empty audio on part ${i + 1}.`);
+            collectedBlobs.push(blob);
+
+            setProgress(
+              ((i + 1) / chunks.length) * 100,
+              `Completed part ${i + 1} of ${chunks.length}`,
+              `${i + 1} / ${chunks.length} parts`
+            );
+
+            // Yield briefly so mobile browser stays responsive
+            await new Promise((r) => setTimeout(r, 10));
           }
 
-          const ct = resp.headers.get("content-type") || "";
-          if (ct.includes("application/json")) {
-            const j = await resp.json();
-            throw new Error(j.message || j.detail || "Unexpected server response.");
-          }
+          const finalBlob = new Blob(collectedBlobs, { type: collectedBlobs[0]?.type || `audio/${fmt}` });
+          clearAudioUrl();
+          audioUrl = URL.createObjectURL(finalBlob);
 
-          const blob = await resp.blob();
-          if (!blob || blob.size === 0) throw new Error("Empty audio stream received.");
-
-          clearAudioBlob();
-          audioUrl = URL.createObjectURL(blob);
-          const ext = $("formatSelect").value;
+          const totalSec = ((performance.now() - timerStart) / 1000).toFixed(2);
+          stopClock();
+          $("liveElapsed").textContent = `${totalSec}s`;
+          setProgress(100, `Done in ${totalSec}s! Ready to play & download.`, `${chunks.length} / ${chunks.length} parts`);
 
           $("studioAudioPlayer").src = audioUrl;
           $("studioDownloadBtn").href = audioUrl;
-          $("studioDownloadBtn").download = `janusia-free-tts-${Date.now()}.${ext}`;
+          $("studioDownloadBtn").download = `janusia-tts-${Date.now()}.${fmt}`;
           $("audioResultBox").style.display = "grid";
 
-          setBox("studioStatus", `Generated in ${took}s! Play ya Download karein.`, "ok");
+          setBox("studioStatus", `✓ Generated ${fullText.length.toLocaleString()} chars in ${totalSec}s!`, "ok");
           $("studioAudioPlayer").play().catch(() => {});
         } catch (err) {
-          stopTimer();
+          stopClock();
           if (err.name === "AbortError") {
-            setBox("studioStatus", "Generation cancelled.", "");
+            setBox("studioStatus", "Generation stopped by user.", "");
           } else {
             setBox("studioStatus", `Error: ${err.message}`, "err");
           }
         } finally {
+          isGenerating = false;
           abortCtrl = null;
           $("generateSpeechBtn").disabled = false;
           $("stopSpeechBtn").disabled = true;
         }
-      });
-
-      // Voices List & Search
-      function renderVoiceRows(list) {
-        const box = $("voiceListContainer");
-        box.innerHTML = "";
-        if (!list.length) {
-          box.innerHTML = `<div class="status-box">🔍 Koi matching voice nahi mili. Kripya alag naam ya ID se search karein.</div>`;
-          return;
-        }
-
-        list.slice(0, 120).forEach((v) => {
-          const id = v._id || v.id || "";
-          const name = v.title || v.name || "Voice Model";
-          const row = document.createElement("div");
-          row.className = "voice-row";
-          row.innerHTML = `
-            <div style="min-width:0;">
-              <div class="voice-title">${esc(name)}</div>
-              <div class="voice-id-sub selectable-id">ID: ${esc(id)}</div>
-            </div>
-            <button class="btn-mini" type="button">Select</button>
-          `;
-          row.querySelector("button").addEventListener("click", () => {
-            $("voiceIdField").value = id;
-            syncVoiceSelect();
-            activateView("studioMode");
-            setBox("studioStatus", `Voice selected: ${name} (${id})`, "ok");
-          });
-          box.appendChild(row);
-        });
-      }
-
-      $("loadVoicesBtn").addEventListener("click", async () => {
-        if (!(await checkDirectNetwork())) return;
-        if (!refreshKeyChips()) {
-          setBox("voicesCountBanner", "Pehle valid `.jkey` file upload karein.", "err");
-          return;
-        }
-
-        setBox("voicesCountBanner", "Voices load ho rahi hain...", "");
-        try {
-          const r = await fetch(`${getEndpoint()}/model?page_size=100`, {
-            method: "GET",
-            headers: {
-              "Authorization": `Bearer ${activeKey}`,
-              "Accept": "application/json"
-            }
-          });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const d = await r.json();
-          const arr = Array.isArray(d) ? d : (d.items || d.data || []);
-          voicesCache = arr;
-          fillVoiceDropdown(arr);
-          const q = $("voiceSearchField").value.trim().toLowerCase();
-          if (q) {
-            $("voiceSearchField").dispatchEvent(new Event("input"));
-          } else {
-            renderVoiceRows(arr);
-          }
-          setBox("voicesCountBanner", `✓ ${arr.length} voices loaded ho gayi hain!`, "ok");
-        } catch (err) {
-          setBox("voicesCountBanner", `Voices error: ${err.message}`, "err");
-        }
-      });
-
-      $("voiceSearchField").addEventListener("input", () => {
-        const q = $("voiceSearchField").value.trim().toLowerCase();
-        if (!q) {
-          renderVoiceRows(voicesCache);
-          return;
-        }
-        renderVoiceRows(
-          voicesCache.filter((v) => {
-            const n = (v.title || v.name || "").toLowerCase();
-            const i = (v._id || v.id || "").toLowerCase();
-            return n.includes(q) || i.includes(q);
-          })
-        );
-      });
-
-      $("clearSearchBtn").addEventListener("click", () => {
-        $("voiceSearchField").value = "";
-        renderVoiceRows(voicesCache);
-      });
-
-      $("autoIdTagBtn").addEventListener("click", () => {
-        if (!$("cloneTitleField").value.trim()) {
-          $("cloneTitleField").value = `Janusia_Voice_${Math.floor(100 + Math.random() * 900)}`;
-        }
-        setBox("cloneErrBox", "Auto ID mode active: Clone create hote hi unique Voice ID generate & copy-ready ho jayegi.", "ok");
-        $("cloneErrBox").style.display = "block";
       });
 
       // Instant Voice Clone
@@ -1815,16 +1734,15 @@
           setBox("cloneErrBox", "Voice Name aur Sample Audio File dono zaroori hain.", "err");
           return;
         }
-
         if (file.size === 0) {
           $("cloneErrBox").style.display = "block";
-          setBox("cloneErrBox", "Sample audio file empty (0 bytes) hai.", "err");
+          setBox("cloneErrBox", "Sample audio file empty hai.", "err");
           return;
         }
 
         $("cloneReadyCard").classList.remove("show");
         $("cloneErrBox").style.display = "block";
-        setBox("cloneErrBox", "Voice clone create ho raha hai, kripya rukhein...", "");
+        setBox("cloneErrBox", "Voice clone ban raha hai...", "");
 
         try {
           const fd = new FormData();
@@ -1833,9 +1751,7 @@
           fd.append("voices", file, file.name || "sample.mp3");
           fd.append("visibility", "private");
           fd.append("train_mode", "fast");
-          if (transcript) {
-            fd.append("texts", transcript);
-          }
+          if (transcript) fd.append("texts", transcript);
 
           const resp = await fetch(`${getEndpoint()}/model`, {
             method: "POST",
@@ -1856,25 +1772,25 @@
             const det = Array.isArray(parsed?.detail)
               ? parsed.detail.map((x) => `${x.loc?.join(".") || "field"}: ${x.msg}`).join(" | ")
               : null;
-            throw new Error(det || parsed?.message || parsed?.error || (raw ? raw.slice(0, 240) : `HTTP ${resp.status}`));
+            throw new Error(det || parsed?.message || parsed?.error || (raw ? raw.slice(0, 220) : `HTTP ${resp.status}`));
           }
 
           const newId = parsed?._id || parsed?.id || parsed?.data?._id || parsed?.data?.id || "";
-          if (!newId) {
-            throw new Error("Clone created, par response mein Voice ID nahi mili.");
-          }
+          if (!newId) throw new Error("Clone created, par response mein Voice ID nahi mili.");
 
           lastClonedId = newId;
           lastClonedTitle = title;
 
+          saveCloneRecord(newId, title);
           $("voiceIdField").value = newId;
-          syncVoiceSelect();
+          $("voiceIdSearchInput").value = newId;
+          rebuildCloneDropdown();
+
           $("clonedIdDisplay").textContent = newId;
           $("cloneErrBox").style.display = "none";
           $("cloneReadyCard").classList.add("show");
 
-          const autoCopied = await copyTextReliable(newId);
-          if (autoCopied) showCopiedBadge();
+          if (await copyTextReliable(newId)) showCopiedToast();
         } catch (err) {
           $("cloneErrBox").style.display = "block";
           setBox("cloneErrBox", `Clone error: ${err.message}`, "err");
@@ -1882,33 +1798,26 @@
       });
 
       $("copyClonedIdBtn").addEventListener("click", async () => {
-        if (!lastClonedId) return;
-        const ok = await copyTextReliable(lastClonedId);
-        if (ok) {
-          showCopiedBadge();
-        }
+        if (lastClonedId && (await copyTextReliable(lastClonedId))) showCopiedToast();
       });
 
       $("copyVoiceDetailsBtn").addEventListener("click", async () => {
-        if (!lastClonedId) return;
-        const ok = await copyTextReliable(`Voice Name: ${lastClonedTitle}\nVoice ID: ${lastClonedId}`);
-        if (ok) {
-          showCopiedBadge();
+        if (lastClonedId && (await copyTextReliable(`Name: ${lastClonedTitle}\nVoice ID: ${lastClonedId}`))) {
+          showCopiedToast();
         }
       });
 
       $("useClonedInStudioBtn").addEventListener("click", () => {
         if (!lastClonedId) return;
         $("voiceIdField").value = lastClonedId;
-        syncVoiceSelect();
+        rebuildCloneDropdown();
         activateView("studioMode");
-        setBox("studioStatus", `Cloned voice "${lastClonedTitle}" (${lastClonedId}) studio mein ready hai.`, "ok");
+        setBox("studioStatus", `Selected "${lastClonedTitle}" (${lastClonedId})`, "ok");
       });
 
-      // Owner Lock Panel (ASHISH1018)
-      function unlockOwnerPanel() {
-        const pass = ($("ownerPasswordInput").value || "").trim();
-        if (pass === OWNER_PASS) {
+      // Owner Lock (ASHISH1018)
+      function unlockOwner() {
+        if ((($("ownerPasswordInput").value || "").trim()) === OWNER_PASS) {
           $("ownerGateCard").style.display = "none";
           $("ownerKeyCreatorCard").style.display = "grid";
           $("ownerPasswordInput").value = "";
@@ -1916,35 +1825,31 @@
             $("ownerExpDateInput").value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
           }
         } else {
-          setBox("ownerGateStatus", "Galat owner password. Kripya sahi password enter karein.", "err");
+          setBox("ownerGateStatus", "Galat owner password.", "err");
         }
       }
 
-      $("ownerUnlockBtn").addEventListener("click", unlockOwnerPanel);
+      $("ownerUnlockBtn").addEventListener("click", unlockOwner);
       $("ownerPasswordInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          unlockOwnerPanel();
+          unlockOwner();
         }
       });
 
       $("ownerLockBtn").addEventListener("click", () => {
         $("ownerKeyCreatorCard").style.display = "none";
         $("ownerGateCard").style.display = "grid";
-        setBox("ownerGateStatus", "Owner panel lock ho gaya.", "");
+        setBox("ownerGateStatus", "Owner panel locked.", "");
       });
 
       $("ownerDownloadJkeyBtn").addEventListener("click", () => {
         const k = $("ownerRawKeyInput").value.trim();
         const exp = $("ownerExpDateInput").value;
-        const tag = $("ownerTagInput").value.trim() || "JANU-FREE-TTS";
+        const tag = $("ownerTagInput").value.trim() || "JANUSIA-PASS";
 
-        if (!k) {
-          setBox("ownerCreatorStatus", "Pehle API key paste karein.", "err");
-          return;
-        }
-        if (!exp) {
-          setBox("ownerCreatorStatus", "Valid till expiry date chunein.", "err");
+        if (!k || !exp) {
+          setBox("ownerCreatorStatus", "API key aur expiry date dono zaroori hain.", "err");
           return;
         }
 
@@ -1959,45 +1864,44 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        setBox("ownerCreatorStatus", `✓ Protected key file (.jkey) download ho gayi! Valid till: ${exp}.`, "ok");
+        setBox("ownerCreatorStatus", `✓ .jkey file download ho gayi! Valid till: ${exp}.`, "ok");
       });
 
-      // Samples & Low-Price Plans
+      // Samples & Plans
       document.querySelectorAll(".sample-load-btn").forEach((b) => {
         b.addEventListener("click", () => {
           $("scriptInput").value = b.dataset.sample || "";
           $("scriptInput").dispatchEvent(new Event("input"));
           activateView("studioMode");
-          setBox("studioStatus", "Sample script TTS Studio mein load ho gayi hai.", "ok");
+          setBox("studioStatus", "Sample loaded in studio.", "ok");
         });
       });
 
       document.querySelectorAll(".plan-select-btn").forEach((b) => {
         b.addEventListener("click", () => {
-          const p = b.dataset.plan || "";
-          $("utrInput").value = `${p} — UTR: `;
+          $("utrInput").value = `${b.dataset.plan} — UTR: `;
           $("utrInput").focus();
-          setBox("planStatusBox", `Selected: ${p}. Payment ke baad UTR enter karke save karein.`, "ok");
+          setBox("planStatusBox", `Selected ${b.dataset.plan}. UTR likh kar save karein.`, "ok");
         });
       });
 
       $("submitUtrBtn").addEventListener("click", () => {
-        const val = $("utrInput").value.trim();
-        if (!val) {
-          setBox("planStatusBox", "Pehle plan aur UTR details likhein.", "err");
+        const v = $("utrInput").value.trim();
+        if (!v) {
+          setBox("planStatusBox", "Plan aur UTR details likhein.", "err");
           return;
         }
         try {
-          localStorage.setItem("janusia_last_plan_utr", val);
+          localStorage.setItem("janusia_utr_note", v);
         } catch (_) {}
-        setBox("planStatusBox", `✓ Request saved: ${val}. Owner confirmation ke baad \`.jkey\` pass receive karein.`, "ok");
+        setBox("planStatusBox", `✓ Saved: ${v}`, "ok");
       });
 
       $("recheckConnBtn").addEventListener("click", checkDirectNetwork);
 
       checkDirectNetwork();
       refreshKeyChips();
-      syncVoiceSelect();
+      loadSavedClones();
     })();
   </script>
 </body>

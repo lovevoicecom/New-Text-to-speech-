@@ -537,28 +537,50 @@
               <option value="de">German</option>
               <option value="ja">Japanese</option>
               <option value="ko">Korean</option>
+              <option value="ar">Arabic</option>
+              <option value="pt">Portuguese</option>
+              <option value="ru">Russian</option>
+              <option value="zh">Chinese</option>
             </select>
           </div>
           <div>
-            <label for="voiceIdField">Voice / Reference ID</label>
-            <input id="voiceIdField" type="text" placeholder="Voice ID paste karein ya Voices tab se chunein" />
+            <label for="voiceSelectDropdown">Voice Select (Dropdown ya Custom Voice ID)</label>
+            <select id="voiceSelectDropdown">
+              <option value="__custom__" selected>Custom Voice ID (Manual Input)</option>
+            </select>
           </div>
         </div>
 
         <div class="grid-2">
+          <div>
+            <label for="voiceIdField">Custom Voice ID</label>
+            <input id="voiceIdField" type="text" placeholder="Apni Custom Voice ID paste karein (ya dropdown chunein)" />
+            <div class="helper">Custom Voice ID type karne par dropdown automatically "Custom Voice ID" par set ho jayega.</div>
+          </div>
           <div>
             <label for="formatSelect">Audio Format</label>
             <select id="formatSelect">
               <option value="mp3" selected>MP3 (Fast &amp; Universal)</option>
               <option value="wav">WAV (High Clarity)</option>
               <option value="opus">OPUS (Lightweight)</option>
+              <option value="pcm">PCM (Raw)</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid-2">
           <div>
             <label for="speedSelect">Generation Speed</label>
             <select id="speedSelect">
               <option value="balanced" selected>Fast Generation (Balanced)</option>
               <option value="normal">Standard Quality (Normal)</option>
+            </select>
+          </div>
+          <div>
+            <label for="normalizeSelect">Text Normalization</label>
+            <select id="normalizeSelect">
+              <option value="true" selected>Enabled (Numbers &amp; Symbols Clean)</option>
+              <option value="false">Disabled (Raw Text)</option>
             </select>
           </div>
         </div>
@@ -570,7 +592,7 @@
         </div>
 
         <div id="studioNotice" class="notice">
-          Ready. `.jkey` file upload karein, language/voice chunein, aur Generate Voice dabayein.
+          Ready. `.jkey` file upload karein, custom voice ID ya voice select karein, aur Generate Voice dabayein.
         </div>
 
         <div id="playerBox" class="player-card">
@@ -680,7 +702,6 @@
 
       const $ = (id) => document.getElementById(id);
 
-      // Block copy/cut/inspect shortcuts on non-input elements
       document.addEventListener("copy", (e) => {
         if (!["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
           e.preventDefault();
@@ -716,7 +737,6 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Pack & unpack encrypted .jkey payload
       function transformBytes(bytes, salt) {
         const sBytes = new TextEncoder().encode(salt);
         const out = new Uint8Array(bytes.length);
@@ -765,7 +785,6 @@
         return parsed;
       }
 
-      // Permanent VPN / Proxy block check
       async function verifyDirectConnection() {
         const vpnTerms = [
           "vpn", "proxy", "tor", "hosting", "datacenter", "cloud",
@@ -822,7 +841,47 @@
         return true;
       }
 
-      // Navigation tabs
+      function syncVoiceDropdownWithInput() {
+        const currentId = $("voiceIdField").value.trim();
+        const selectEl = $("voiceSelectDropdown");
+        if (!currentId) {
+          selectEl.value = "__custom__";
+          return;
+        }
+        const matchedOption = Array.from(selectEl.options).find((opt) => opt.value === currentId);
+        selectEl.value = matchedOption ? currentId : "__custom__";
+      }
+
+      function populateVoiceDropdown(items) {
+        const selectEl = $("voiceSelectDropdown");
+        const existingVal = $("voiceIdField").value.trim();
+        selectEl.innerHTML = `<option value="__custom__">Custom Voice ID (Manual Input)</option>`;
+
+        items.slice(0, 150).forEach((v) => {
+          const id = v._id || v.id || "";
+          if (!id) return;
+          const name = v.title || v.name || "Voice Model";
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = `${name} (${id.slice(0, 10)}...)`;
+          selectEl.appendChild(opt);
+        });
+
+        if (existingVal) {
+          const found = Array.from(selectEl.options).some((o) => o.value === existingVal);
+          selectEl.value = found ? existingVal : "__custom__";
+        }
+      }
+
+      $("voiceSelectDropdown").addEventListener("change", () => {
+        const chosen = $("voiceSelectDropdown").value;
+        if (chosen && chosen !== "__custom__") {
+          $("voiceIdField").value = chosen;
+        }
+      });
+
+      $("voiceIdField").addEventListener("input", syncVoiceDropdownWithInput);
+
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -832,7 +891,6 @@
         });
       });
 
-      // Upload .jkey file
       $("keyFileInput").addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -944,7 +1002,7 @@
         const bodyObj = {
           text,
           format: $("formatSelect").value,
-          normalize: true,
+          normalize: $("normalizeSelect").value === "true",
           latency: $("speedSelect").value === "balanced" ? "balanced" : "normal"
         };
 
@@ -1044,6 +1102,7 @@
           `;
           row.querySelector("button").addEventListener("click", () => {
             $("voiceIdField").value = id;
+            syncVoiceDropdownWithInput();
             document.querySelector('[data-target="studioView"]').click();
             setNotice("studioNotice", `Voice selected: ${name} (${id})`, "ok");
           });
@@ -1072,7 +1131,8 @@
           const list = Array.isArray(data) ? data : (data.items || data.data || []);
           voiceCache = list;
           renderVoiceList(list);
-          setNotice("voicesNotice", `${list.length} voices load ho gayi hain.`, "ok");
+          populateVoiceDropdown(list);
+          setNotice("voicesNotice", `${list.length} voices load ho gayi hain (Dropdown + List dono updated).`, "ok");
         } catch (err) {
           setNotice("voicesNotice", `Voices load error: ${err.message}`, "err");
         }
@@ -1109,11 +1169,16 @@
           return;
         }
 
+        if (file.size === 0) {
+          setNotice("cloneNotice", "Selected audio file empty hai. Valid audio file chunein.", "err");
+          return;
+        }
+
         setNotice("cloneNotice", "Voice clone ban raha hai, kripya rukhein...", "");
         try {
           const fd = new FormData();
           fd.append("title", title);
-          fd.append("voices", file, file.name);
+          fd.append("voices", file, file.name || "sample.mp3");
           fd.append("visibility", "private");
           fd.append("train_mode", "fast");
           if (transcript) {
@@ -1123,20 +1188,33 @@
           const res = await fetch(`${getApiBase()}/model`, {
             method: "POST",
             headers: {
-              "Authorization": `Bearer ${loadedKey}`
+              "Authorization": `Bearer ${loadedKey}`,
+              "Accept": "application/json"
             },
             body: fd
           });
 
-          if (!res.ok) {
-            const errTxt = await res.text();
-            throw new Error(errTxt.slice(0, 240) || `HTTP ${res.status}`);
+          const rawText = await res.text();
+          let parsed = null;
+          try {
+            parsed = rawText ? JSON.parse(rawText) : null;
+          } catch (_) {
+            parsed = null;
           }
 
-          const created = await res.json();
-          const newVoiceId = created._id || created.id || "";
+          if (!res.ok) {
+            const errTxt =
+              parsed?.message ||
+              parsed?.detail ||
+              parsed?.error ||
+              (rawText ? rawText.slice(0, 240) : `HTTP ${res.status}`);
+            throw new Error(errTxt);
+          }
+
+          const newVoiceId = parsed?._id || parsed?.id || parsed?.data?._id || parsed?.data?.id || "";
           if (newVoiceId) {
             $("voiceIdField").value = newVoiceId;
+            syncVoiceDropdownWithInput();
           }
           setNotice("cloneNotice", `Clone Ready! Voice ID: ${newVoiceId || "Created"} (TTS Studio mein set ho gayi)`, "ok");
         } catch (err) {
@@ -1144,7 +1222,6 @@
         }
       });
 
-      // Instant Owner Lock Unlock with ASHISH1018
       function attemptOwnerUnlock() {
         const entered = ($("ownerPassField").value || "").trim();
         if (entered === OWNER_PASS) {
@@ -1206,6 +1283,7 @@
 
       verifyDirectConnection();
       checkKeyValidity();
+      syncVoiceDropdownWithInput();
     })();
   </script>
 </body>

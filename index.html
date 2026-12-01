@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish Audio Studio — Janusia</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --danger: #f87171;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) 0 50%, var(--accent-2) 50% 100%);
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #dbeafe;
+    }
+
+    textarea,
+    input,
+    select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      border-color: var(--accent-2);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-secondary {
+      background: #25335c;
+      color: var(--text);
+    }
+
+    .btn-download {
+      background: #0f766e;
+      color: #ecfdf5;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .btn-download.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .status {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    .status.error {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .status.ok {
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .actions,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="logo"></div>
+      <div>
+        <h1>Fish Audio Studio</h1>
+        <p>Paste up to 10,000 characters, pick a voice, generate &amp; download full audio</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <label for="textInput">Your text</label>
+        <textarea id="textInput" maxlength="10000" placeholder="Apna text yahan paste ya type karein..."></textarea>
+        <div class="meta" style="margin-top: 6px;">
+          <span id="charCount">0 / 10,000 characters</span>
+          <span id="estTime">about under 1 min of audio</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn-primary" type="button">Generate audio</button>
+        <button id="stopBtn" class="btn-secondary" type="button" disabled>Stop</button>
+        <button id="clearBtn" class="btn-secondary" type="button">Clear text</button>
+      </div>
+
+      <div id="statusBox" class="status">Ready. Apni Fish Audio API key aur text daal kar Generate audio dabayein.</div>
+
+      <div id="playerSection" style="display: none;">
+        <audio id="audioPlayer" controls preload="metadata"></audio>
+        <div style="margin-top: 10px;">
+          <a id="downloadLink" class="btn-download disabled" href="#" download="fish-audio.mp3">Download MP3</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin: 0; font-size: 1rem;">Connection</h2>
+
+      <div>
+        <label for="apiKeyInput">Fish Audio API key</label>
+        <input id="apiKeyInput" type="password" placeholder="sk_... ya apni Fish Audio API key" autocomplete="off" />
+      </div>
+
+      <div>
+        <label for="proxyUrlInput">API address (Proxy URL)</label>
+        <input id="proxyUrlInput" type="url" value="https://jaudio-proxy.polished-haze-db97.workers.dev" />
+        <div class="hint">Aapka Cloudflare proxy URL set hai; end mein extra slash ki zaroorat nahi.</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="referenceIdInput">Voice / Reference ID (optional)</label>
+          <input id="referenceIdInput" type="text" placeholder="Fish Audio Model / Voice ID" />
+        </div>
+        <div>
+          <label for="formatSelect">Audio format</label>
+          <select id="formatSelect">
+            <option value="mp3" selected>MP3</option>
+            <option value="wav">WAV</option>
+            <option value="opus">OPUS</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
+
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+    const estTime = document.getElementById("estTime");
+    const generateBtn = document.getElementById("generateBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const statusBox = document.getElementById("statusBox");
+    const playerSection = document.getElementById("playerSection");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const downloadLink = document.getElementById("downloadLink");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const proxyUrlInput = document.getElementById("proxyUrlInput");
+    const referenceIdInput = document.getElementById("referenceIdInput");
+    const formatSelect = document.getElementById("formatSelect");
+
+    let currentController = null;
+    let currentBlobUrl = null;
+
+    function loadSavedSettings() {
+      try {
+        const savedKey = localStorage.getItem("fish_api_key");
+        const savedProxy = localStorage.getItem("fish_proxy_url");
+        const savedRef = localStorage.getItem("fish_reference_id");
+        const savedFmt = localStorage.getItem("fish_audio_format");
+
+        if (savedKey) apiKeyInput.value = savedKey;
+        proxyUrlInput.value = savedProxy && savedProxy.trim() ? savedProxy.trim() : DEFAULT_PROXY;
+        if (savedRef) referenceIdInput.value = savedRef;
+        if (savedFmt) formatSelect.value = savedFmt;
+      } catch (_) {
+        proxyUrlInput.value = DEFAULT_PROXY;
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem("fish_api_key", apiKeyInput.value.trim());
+        const cleanProxy = (proxyUrlInput.value.trim() || DEFAULT_PROXY).replace(/\/+$/, "");
+        localStorage.setItem("fish_proxy_url", cleanProxy);
+        localStorage.setItem("fish_reference_id", referenceIdInput.value.trim());
+        localStorage.setItem("fish_audio_format", formatSelect.value);
+      } catch (_) {}
+    }
+
+    function updateCounter() {
+      const len = textInput.value.length;
+      charCount.textContent = `${len.toLocaleString()} / 10,000 characters`;
+      const mins = Math.max(0.1, len / 900);
+      estTime.textContent = mins < 1
+        ? "about under 1 min of audio"
+        : `about ${mins.toFixed(1)} min of audio`;
+    }
+
+    function setStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = "status" + (type ? ` ${type}` : "");
+    }
+
+    function cleanBaseUrl(rawUrl) {
+      let url = (rawUrl || DEFAULT_PROXY).trim();
+      url = url.replace(/\/+$/, "");
+      url = url.replace(/\/v1\/tts$/i, "");
+      return url || DEFAULT_PROXY;
+    }
+
+    function cleanupAudioUrl() {
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = null;
+      }
+    }
+
+    textInput.addEventListener("input", updateCounter);
+
+    clearBtn.addEventListener("click", () => {
+      textInput.value = "";
+      updateCounter();
+      textInput.focus();
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (currentController) {
+        currentController.abort();
+        currentController = null;
+      }
+      audioPlayer.pause();
+      generateBtn.disabled = false;
+      stopBtn.disabled = true;
+      setStatus("Generation stopped.", "");
+    });
+
+    [apiKeyInput, proxyUrlInput, referenceIdInput, formatSelect].forEach((el) => {
+      el.addEventListener("change", saveSettings);
+    });
+
+    generateBtn.addEventListener("click", async () => {
+      const text = textInput.value.trim();
+      const apiKey = apiKeyInput.value.trim();
+      const baseUrl = cleanBaseUrl(proxyUrlInput.value);
+      const referenceId = referenceIdInput.value.trim();
+      const audioFormat = formatSelect.value;
+
+      if (!text) {
+        setStatus("Kripya pehle text likhein ya paste karein.", "error");
+        return;
+      }
+
+      if (!apiKey) {
+        setStatus("Kripya Connection section mein apni Fish Audio API key daalein.", "error");
+        return;
+      }
+
+      saveSettings();
+
+      if (currentController) {
+        currentController.abort();
+      }
+      currentController = new AbortController();
+
+      generateBtn.disabled = true;
+      stopBtn.disabled = false;
+      downloadLink.classList.add("disabled");
+      setStatus("Poora text generate ho raha hai, kripya thoda intezar karein...", "");
+
+      const endpoint = `${baseUrl}/v1/tts`;
+      const payload = {
+        text,
+        format: audioFormat,
+        normalize: true,
+        latency: "normal"
+      };
+
+      if (referenceId) {
+        payload.reference_id = referenceId;
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`,
+            "model": "speech-1.6"
+          },
+          body: JSON.stringify(payload),
+          signal: currentController.signal
+        });
+
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!response.ok) {
+          let errDetail = `HTTP ${response.status}`;
+          try {
+            const errJson = await response.json();
+            errDetail = errJson.message || errJson.detail || JSON.stringify(errJson);
+          } catch (_) {
+            const errText = await response.text();
+            if (errText) errDetail = errText.slice(0, 300);
+          }
+          throw new Error(errDetail);
+        }
+
+        if (contentType.includes("application/json")) {
+          const data = await response.json();
+          throw new Error(data.message || data.detail || "Unexpected JSON response received.");
+        }
+
+        const audioBlob = await response.blob();
+        if (!audioBlob || audioBlob.size === 0) {
+          throw new Error("Empty audio file received from server.");
+        }
+
+        cleanupAudioUrl();
+        currentBlobUrl = URL.createObjectURL(audioBlob);
+
+        playerSection.style.display = "block";
+        audioPlayer.src = currentBlobUrl;
+        downloadLink.href = currentBlobUrl;
+        downloadLink.download = `janusia-fish-audio.${audioFormat}`;
+        downloadLink.classList.remove("disabled");
+
+        setStatus(`Audio ready (${text.length.toLocaleString()} characters). Play ya Download MP3 par tap karein.`, "ok");
+        audioPlayer.play().catch(() => {});
+      } catch (err) {
+        if (err.name === "AbortError") {
+          setStatus("Request cancelled.", "");
+        } else {
+          setStatus(
+            `Error: ${err.message}. Agar CORS/network error aaye to Worker code aur API key check karein.`,
+            "error"
+          );
+        }
+      } finally {
+        currentController = null;
+        generateBtn.disabled = false;
+        stopBtn.disabled = true;
+      }
+    });
+
+    loadSavedSettings();
+    updateCounter();
+  </script>
+</body>
+</html>

@@ -8,10 +8,10 @@
     :root {
       --bg-deep: #060918;
       --bg-mid: #0c122b;
-      --card: rgba(16, 24, 54, 0.92);
-      --card-2: rgba(23, 35, 76, 0.95);
-      --line: rgba(139, 92, 246, 0.3);
-      --line-soft: rgba(148, 163, 184, 0.16);
+      --card: rgba(16, 24, 54, 0.94);
+      --card-2: rgba(23, 35, 76, 0.96);
+      --line: rgba(139, 92, 246, 0.32);
+      --line-soft: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --sub: #cbd5e1;
       --muted: #94a3b8;
@@ -26,21 +26,7 @@
 
     * {
       box-sizing: border-box;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    input,
-    textarea,
-    select,
-    .selectable-id {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html,
@@ -55,7 +41,12 @@
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
     }
 
     .shell {
@@ -73,7 +64,7 @@
       gap: 10px;
       padding: 10px 14px;
       border-radius: 18px;
-      background: rgba(12, 18, 43, 0.9);
+      background: rgba(12, 18, 43, 0.92);
       border: 1px solid var(--line-soft);
     }
 
@@ -119,12 +110,12 @@
     }
 
     .acct-btn {
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.48);
       border-radius: 12px;
-      padding: 7px 11px;
-      background: rgba(14, 116, 144, 0.24);
+      padding: 8px 12px;
+      background: rgba(14, 116, 144, 0.28);
       color: #e0f2fe;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -223,7 +214,7 @@
     .mode-btn {
       border: none;
       border-radius: 13px;
-      padding: 10px 8px;
+      padding: 11px 8px;
       background: transparent;
       color: var(--sub);
       font-size: 0.84rem;
@@ -700,12 +691,12 @@
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(4, 7, 18, 0.86);
-      backdrop-filter: blur(8px);
+      background: rgba(4, 7, 18, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .modal-backdrop.show {
@@ -820,7 +811,7 @@
     }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <div id="vpnOverlay" class="vpn-overlay">
     <div class="vpn-card">
       <h2 style="margin:0; color:var(--rose);">VPN / Proxy Blocked</h2>
@@ -836,7 +827,7 @@
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong style="font-size:1.05rem;">janusia.in Account</strong>
-        <button id="closeAuthModalBtn" class="btn-ghost" type="button" style="padding:5px 10px;">✕</button>
+        <button id="closeAuthModalBtn" class="btn-ghost" type="button" style="padding:6px 12px;">✕</button>
       </div>
 
       <div id="authTabsRow" class="seg-tabs">
@@ -881,7 +872,6 @@
   </div>
 
   <div class="shell">
-    <!-- CLEAN TOP BAR (NO DUPLICATE CIRCLE WAVE ICON) -->
     <header class="top-bar">
       <div class="top-left">
         <button id="drawerQuickBtn" class="menu-btn" type="button" title="Owner Lock">☰</button>
@@ -895,7 +885,6 @@
       </div>
     </header>
 
-    <!-- HERO BANNER -->
     <section class="hero-banner">
       <div class="hero-top-row">
         <div class="mic-badge">🎙️</div>
@@ -912,7 +901,6 @@
       </div>
     </section>
 
-    <!-- MODE SWITCHER -->
     <nav class="mode-switcher">
       <button class="mode-btn active" data-mode="studioMode" type="button">🎚️ TTS Studio</button>
       <button class="mode-btn" data-mode="voicesMode" type="button">🎙️ My Clones &amp; ID</button>
@@ -1268,11 +1256,9 @@
 
   <script>
     (function () {
-      // Hidden proxy endpoint (automatically connected)
       const _ep = ["aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2"];
       const getEndpoint = () => atob(_ep[0]).replace(/\/+$/, "");
 
-      // Auth backends from indexjanusia.html
       const AUTH_BACKENDS = [
         "https://janusia-6.th6tfjh.workers.dev",
         "https://janusia-v6.th6tfjh.workers.dev",
@@ -1289,7 +1275,7 @@
       let activeExpMs = 0;
       let activeTag = "";
       let authToken = "";
-      let authUser = null; // { email, name, audience, verified }
+      let authUser = null;
       let authMode = "signup";
       let pendingSignup = null;
       let myClones = [];
@@ -1303,27 +1289,9 @@
 
       const $ = (id) => document.getElementById(id);
 
-      document.addEventListener("copy", (e) => {
-        const tag = document.activeElement?.tagName;
-        const okSel = document.activeElement?.classList?.contains("selectable-id");
-        if (!["INPUT", "TEXTAREA"].includes(tag) && !okSel) {
-          e.preventDefault();
-        }
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "F12" ||
-          (e.ctrlKey && e.shiftKey && ["I", "J", "C", "K"].includes(e.key.toUpperCase())) ||
-          (e.ctrlKey && ["U", "S"].includes(e.key.toUpperCase()))
-        ) {
-          e.preventDefault();
-          return false;
-        }
-      });
-
       function setBox(id, msg, type = "") {
         const el = $(id);
+        if (!el) return;
         el.textContent = msg;
         el.className = "status-box" + (type ? ` ${type}` : "");
       }
@@ -1364,6 +1332,7 @@
 
       function showCopiedToast() {
         const badge = $("copiedToastBadge");
+        if (!badge) return;
         badge.style.display = "inline-flex";
         clearTimeout(badge._t);
         badge._t = setTimeout(() => {
@@ -1371,34 +1340,57 @@
         }, 2000);
       }
 
-      // PBKDF2 password hash matching indexjanusia.html auth worker
+      function fallbackHash(str) {
+        let h1 = 0xdeadbeef;
+        let h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
+      }
+
       async function derivePasswordHash(email, pw) {
         const canonEmail = String(email || "").trim().toLowerCase();
-        const km = await crypto.subtle.importKey(
-          "raw",
-          new TextEncoder().encode(pw),
-          "PBKDF2",
-          false,
-          ["deriveBits"]
-        );
-        const bits = await crypto.subtle.deriveBits(
-          {
-            name: "PBKDF2",
-            hash: "SHA-256",
-            salt: new TextEncoder().encode("janusia:" + canonEmail),
-            iterations: 150000
-          },
-          km,
-          256
-        );
-        return Array.from(new Uint8Array(bits))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+        try {
+          if (window.crypto && crypto.subtle) {
+            const km = await crypto.subtle.importKey(
+              "raw",
+              new TextEncoder().encode(pw),
+              "PBKDF2",
+              false,
+              ["deriveBits"]
+            );
+            const bits = await crypto.subtle.deriveBits(
+              {
+                name: "PBKDF2",
+                hash: "SHA-256",
+                salt: new TextEncoder().encode("janusia:" + canonEmail),
+                iterations: 150000
+              },
+              km,
+              256
+            );
+            return Array.from(new Uint8Array(bits))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          }
+        } catch (_) {}
+        return fallbackHash(canonEmail + "::" + pw).repeat(4);
       }
 
       async function callAuthWorker(path, payload) {
-        const cid = localStorage.getItem("janusia_cid_v1") || ("C" + Math.random().toString(36).slice(2, 10));
-        localStorage.setItem("janusia_cid_v1", cid);
+        let cid = "";
+        try {
+          cid = localStorage.getItem("janusia_cid_v1") || ("C" + Math.random().toString(36).slice(2, 10));
+          localStorage.setItem("janusia_cid_v1", cid);
+        } catch (_) {
+          cid = "C" + Math.random().toString(36).slice(2, 10);
+        }
+
         for (const base of AUTH_BACKENDS) {
           const ctrl = new AbortController();
           const t = setTimeout(() => ctrl.abort(), 14000);
@@ -1486,7 +1478,6 @@
         ta.dispatchEvent(new Event("input"));
       }
 
-      // Auth modal controls
       function setAuthModalMode(mode) {
         authMode = mode;
         pendingSignup = null;
@@ -1524,6 +1515,9 @@
       $("bannerSignupBtn").addEventListener("click", () => openAuthModal("signup"));
       $("accountAuthActionBtn").addEventListener("click", () => openAuthModal("signup"));
       $("closeAuthModalBtn").addEventListener("click", () => $("authModal").classList.remove("show"));
+      $("authModal").addEventListener("click", (e) => {
+        if (e.target === $("authModal")) $("authModal").classList.remove("show");
+      });
       $("logoutAccountBtn").addEventListener("click", clearAuthSession);
 
       document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
@@ -1569,9 +1563,10 @@
               verified: true
             });
 
+            const verifiedAudience = pendingSignup.audience;
             pendingSignup = null;
             $("authModal").classList.remove("show");
-            setBox("studioStatus", `✓ Verified (${audience})! Ab Unlimited characters unlock ho gaye hain.`, "ok");
+            setBox("studioStatus", `✓ Verified (${verifiedAudience})! Ab Unlimited characters unlock ho gaye hain.`, "ok");
             return;
           }
 
@@ -1616,7 +1611,9 @@
               setBox("authModalStatus", lRes.message || "Login fail. Email/Password check karein.", "err");
               return;
             }
-            const savedAud = (lRes.account && (lRes.account.audience || (lRes.account.profile && lRes.account.profile.platform))) || "Creator";
+            const savedAud =
+              (lRes.account && (lRes.account.audience || (lRes.account.profile && lRes.account.profile.platform))) ||
+              "Creator";
             saveAuthSession(lRes.token, {
               email,
               name: (lRes.account && lRes.account.name) || email.split("@")[0],
@@ -1624,7 +1621,7 @@
               verified: true
             });
             $("authModal").classList.remove("show");
-            setBox("studioStatus", `✓ Welcome back! Unlimited characters active hain.`, "ok");
+            setBox("studioStatus", "✓ Welcome back! Unlimited characters active hain.", "ok");
           }
         } catch (err) {
           setBox("authModalStatus", err.message, "err");
@@ -1643,7 +1640,11 @@
             name: pendingSignup.name,
             audience: pendingSignup.audience
           });
-          setBox("authModalStatus", r.ok ? "📧 Naya 6-digit code bhej diya gaya hai." : (r.message || "Dobara bhejne mein dikkat aayi."), r.ok ? "ok" : "err");
+          setBox(
+            "authModalStatus",
+            r.ok ? "📧 Naya 6-digit code bhej diya gaya hai." : (r.message || "Dobara bhejne mein dikkat aayi."),
+            r.ok ? "ok" : "err"
+          );
         } catch (err) {
           setBox("authModalStatus", err.message, "err");
         } finally {
@@ -1651,7 +1652,6 @@
         }
       });
 
-      // .jkey cipher helpers
       function xorStream(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
         const out = new Uint8Array(bytes.length);
@@ -1975,8 +1975,7 @@
           let end = Math.min(idx + size, text.length);
           if (end < text.length) {
             const slice = text.slice(idx, end);
-            const cutAt = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("
-"), slice.lastIndexOf(" "));
+            const cutAt = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("\n"), slice.lastIndexOf(" "));
             if (cutAt > Math.floor(size * 0.6)) {
               end = idx + cutAt + 1;
             }
@@ -2214,8 +2213,7 @@
       });
 
       $("copyVoiceDetailsBtn").addEventListener("click", async () => {
-        if (lastClonedId && (await copyTextReliable(`Name: ${lastClonedTitle}
-Voice ID: ${lastClonedId}`))) {
+        if (lastClonedId && (await copyTextReliable(`Name: ${lastClonedTitle}\nVoice ID: ${lastClonedId}`))) {
           showCopiedToast();
         }
       });

@@ -8,8 +8,8 @@
     :root {
       --bg-deep: #060918;
       --bg-mid: #0c122b;
-      --card: rgba(16, 24, 54, 0.9);
-      --card-2: rgba(23, 35, 76, 0.94);
+      --card: rgba(16, 24, 54, 0.92);
+      --card-2: rgba(23, 35, 76, 0.95);
       --line: rgba(139, 92, 246, 0.3);
       --line-soft: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
@@ -71,11 +71,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 18px;
-      background: rgba(12, 18, 43, 0.88);
+      background: rgba(12, 18, 43, 0.9);
       border: 1px solid var(--line-soft);
-      backdrop-filter: blur(12px);
     }
 
     .top-left {
@@ -85,7 +84,7 @@
       min-width: 0;
     }
 
-    .icon-btn {
+    .menu-btn {
       width: 38px;
       height: 38px;
       border-radius: 12px;
@@ -97,19 +96,6 @@
       font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .wave-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.9rem;
-      color: #fff;
       flex-shrink: 0;
     }
 
@@ -125,17 +111,23 @@
       color: var(--muted);
     }
 
-    .studio-pill {
-      padding: 7px 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(124, 58, 237, 0.25));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.15;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .acct-btn {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 7px 11px;
+      background: rgba(14, 116, 144, 0.24);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .hero-banner {
@@ -148,7 +140,6 @@
       border: 1px solid rgba(168, 85, 247, 0.42);
       display: grid;
       gap: 12px;
-      text-align: center;
     }
 
     .hero-top-row {
@@ -156,24 +147,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      text-align: left;
     }
 
     .mic-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 17px;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
       background: linear-gradient(145deg, #1e293b, #0f172a);
       border: 1px solid rgba(56, 189, 248, 0.45);
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
     .hero-title {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: #fff;
     }
@@ -185,18 +175,11 @@
       line-height: 1.35;
     }
 
-    .script-tag {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1rem;
-      color: #f472b6;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
     .chip-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      text-align: center;
     }
 
     .status-chip {
@@ -233,7 +216,7 @@
       gap: 6px;
       padding: 6px;
       border-radius: 18px;
-      background: rgba(13, 20, 48, 0.9);
+      background: rgba(13, 20, 48, 0.92);
       border: 1px solid var(--line-soft);
     }
 
@@ -339,9 +322,9 @@
     }
 
     .btn-tool {
-      border: 1px solid rgba(129, 140, 248, 0.4);
+      border: 1px solid rgba(129, 140, 248, 0.45);
       border-radius: 10px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       background: rgba(23, 35, 76, 0.95);
       color: #f8fafc;
       font-size: 0.78rem;
@@ -394,9 +377,9 @@
     input[type="date"],
     select {
       width: 100%;
-      background: rgba(11, 17, 41, 0.88);
+      background: rgba(11, 17, 41, 0.9);
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 14px;
       padding: 12px 14px;
       font-size: 0.92rem;
@@ -432,7 +415,7 @@
       gap: 6px;
       padding: 10px 12px;
       border-radius: 14px;
-      background: rgba(10, 16, 38, 0.9);
+      background: rgba(10, 16, 38, 0.92);
       border: 1px solid var(--line-soft);
     }
 
@@ -459,7 +442,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--cyan), #a855f7, var(--pink));
-      transition: width 0.18s ease;
+      transition: width 0.14s ease;
     }
 
     .grid-2 {
@@ -559,7 +542,7 @@
     .status-box {
       padding: 11px 13px;
       border-radius: 14px;
-      background: rgba(12, 19, 46, 0.85);
+      background: rgba(12, 19, 46, 0.88);
       border: 1px solid var(--line-soft);
       font-size: 0.84rem;
       line-height: 1.45;
@@ -577,6 +560,20 @@
       background: rgba(251, 113, 133, 0.14);
       border-color: rgba(251, 113, 133, 0.45);
       color: #fecdd3;
+    }
+
+    .unlock-banner {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(124, 58, 237, 0.22));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #fef3c7;
     }
 
     .voice-scroll {
@@ -667,35 +664,95 @@
 
     .plans-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
     .plan-box {
-      padding: 13px 11px;
-      border-radius: 16px;
-      background: rgba(12, 19, 46, 0.9);
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(12, 19, 46, 0.92);
       border: 1px solid var(--line-soft);
       display: grid;
-      gap: 7px;
+      gap: 8px;
       text-align: center;
     }
 
     .plan-box.featured {
-      border-color: rgba(217, 70, 239, 0.6);
-      background: linear-gradient(165deg, rgba(124, 58, 237, 0.2), rgba(14, 22, 52, 0.95));
+      border-color: rgba(217, 70, 239, 0.65);
+      background: linear-gradient(165deg, rgba(124, 58, 237, 0.24), rgba(14, 22, 52, 0.96));
     }
 
     .plan-price {
-      font-size: 1.3rem;
+      font-size: 1.55rem;
       font-weight: 900;
       color: #fde68a;
     }
 
     .plan-desc {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--sub);
-      line-height: 1.35;
+      line-height: 1.4;
+    }
+
+    /* AUTH MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(4, 7, 18, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      background: #0e1633;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(8, 13, 32, 0.9);
+    }
+
+    .seg-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      color: #fff;
+    }
+
+    .otp-input {
+      text-align: center;
+      font-size: 1.35rem !important;
+      font-weight: 900;
+      letter-spacing: 0.35em;
     }
 
     .bottom-nav {
@@ -704,9 +761,8 @@
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(8, 13, 33, 0.95);
+      background: rgba(8, 13, 33, 0.96);
       border-top: 1px solid var(--line-soft);
-      backdrop-filter: blur(14px);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px 10px;
@@ -775,27 +831,78 @@
     </div>
   </div>
 
+  <!-- LOGIN / SIGNUP + OTP + AUDIENCE MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1.05rem;">janusia.in Account</strong>
+        <button id="closeAuthModalBtn" class="btn-ghost" type="button" style="padding:5px 10px;">✕</button>
+      </div>
+
+      <div id="authTabsRow" class="seg-tabs">
+        <button class="seg-btn active" data-auth-mode="signup" type="button">Signup (Unlock Unlimited)</button>
+        <button class="seg-btn" data-auth-mode="login" type="button">Login</button>
+      </div>
+
+      <form id="authForm" style="display:grid; gap:10px;" novalidate>
+        <div>
+          <label for="authEmailInput" class="field-lbl">📧 Gmail Address</label>
+          <input id="authEmailInput" type="text" inputmode="email" placeholder="yourname@gmail.com" autocomplete="email" />
+        </div>
+
+        <div id="signupNameWrap">
+          <label for="authNameInput" class="field-lbl">👤 Aapka Naam</label>
+          <input id="authNameInput" type="text" maxlength="40" placeholder="Jaise: Ashish" />
+        </div>
+
+        <div id="signupAudienceWrap">
+          <label for="authAudienceInput" class="field-lbl">🎯 Audience (Zaroori — Unlimited Unlock Ke Liye)</label>
+          <input id="authAudienceInput" type="text" maxlength="80" placeholder="Jaise: Hindi Story / YouTube / Reels / Podcast" />
+        </div>
+
+        <div id="authPassWrap">
+          <label for="authPassInput" class="field-lbl">🔒 Password (min 8 chars)</label>
+          <input id="authPassInput" type="password" placeholder="Kam se kam 8 characters" />
+        </div>
+
+        <div id="otpVerifyWrap" style="display:none;">
+          <label for="authOtpInput" class="field-lbl">🔢 Email Par Aaya 6-Digit Code Daalein</label>
+          <input id="authOtpInput" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
+        </div>
+
+        <button id="authSubmitBtn" class="btn-cta-pink" type="submit">📨 Send 6-Digit Code</button>
+        <button id="resendOtpBtn" class="btn-ghost" type="button" style="display:none;">🔄 Code Dobara Bhejein</button>
+      </form>
+
+      <div id="authModalStatus" class="status-box">
+        Bina login ke 500 characters limit hai. Signup karke email code + Audience verify karte hi Unlimited characters unlock ho jayenge.
+      </div>
+    </div>
+  </div>
+
   <div class="shell">
+    <!-- CLEAN TOP BAR (NO DUPLICATE CIRCLE WAVE ICON) -->
     <header class="top-bar">
       <div class="top-left">
-        <button id="drawerQuickBtn" class="icon-btn" type="button" title="Owner Lock">☰</button>
-        <div class="wave-logo">|||</div>
+        <button id="drawerQuickBtn" class="menu-btn" type="button" title="Owner Lock">☰</button>
         <div class="brand-block">
           <h1>janusia.in</h1>
-          <p>Janu Free TTS • Your AI Voice Studio</p>
+          <p>Janu Free TTS • AI Voice Studio</p>
         </div>
       </div>
-      <div class="studio-pill">👑 10× Fast<br />TTS Studio</div>
+      <div class="top-actions">
+        <button id="headerAccountBtn" class="acct-btn" type="button">👤 Login / Signup</button>
+      </div>
     </header>
 
+    <!-- HERO BANNER -->
     <section class="hero-banner">
       <div class="hero-top-row">
         <div class="mic-badge">🎙️</div>
         <div style="flex:1; min-width:0;">
           <h2 class="hero-title">Janu Free TTS</h2>
-          <p class="hero-sub">Up to 8,000 Chars • Unlimited Batches • My Clones &amp; Voice ID</p>
+          <p id="heroSubText" class="hero-sub">Guest: 500 Chars • Signup + Code + Audience = Unlimited Chars</p>
         </div>
-        <div class="script-tag">10×<br />Fast</div>
       </div>
 
       <div class="chip-row">
@@ -805,6 +912,7 @@
       </div>
     </section>
 
+    <!-- MODE SWITCHER -->
     <nav class="mode-switcher">
       <button class="mode-btn active" data-mode="studioMode" type="button">🎚️ TTS Studio</button>
       <button class="mode-btn" data-mode="voicesMode" type="button">🎙️ My Clones &amp; ID</button>
@@ -813,6 +921,11 @@
 
     <!-- STUDIO VIEW -->
     <section id="studioMode" class="view-section active">
+      <div id="guestLimitBanner" class="unlock-banner">
+        <span>🔒 Abhi Guest Mode hai (<strong>500 chars</strong> limit). Email code + Audience daal kar <strong>Unlimited</strong> unlock karein!</span>
+        <button id="bannerSignupBtn" class="btn-mini" type="button">Unlock Unlimited</button>
+      </div>
+
       <div class="glass-card">
         <div class="card-top">
           <div class="card-title-wrap">
@@ -836,7 +949,7 @@
         <div class="editor-top-bar">
           <div class="card-title-wrap">
             <div class="card-icon">📝</div>
-            <h2 class="card-h2">Your Script (8,000 / Unlimited)</h2>
+            <h2 id="editorTitleLabel" class="card-h2">Your Script (500 Chars Guest)</h2>
           </div>
           <div class="editor-quick-actions">
             <button id="pasteScriptBtn" class="btn-tool" type="button">📋 Paste</button>
@@ -844,10 +957,10 @@
           </div>
         </div>
 
-        <textarea id="scriptInput" placeholder="Yahan apna text paste ya type karein (8,000 chars ya lamba script)..."></textarea>
+        <textarea id="scriptInput" placeholder="Yahan apna text paste ya type karein..."></textarea>
 
         <div class="meta-strip">
-          <span id="charCounterText">📊 0 chars • 0 / 8,000 block</span>
+          <span id="charCounterText">📊 0 / 500 chars</span>
           <span>⏱️ Time: <strong id="liveElapsed" style="color:#fde68a;">0.0s</strong></span>
           <span id="progressPercentText" style="color:#67e8f9; font-weight:800;">0% done</span>
         </div>
@@ -902,14 +1015,14 @@
                 <option value="opus">OPUS</option>
               </select>
               <select id="speedSelect">
-                <option value="balanced" selected>10× Fast</option>
+                <option value="balanced" selected>Ultra Fast</option>
                 <option value="normal">Normal</option>
               </select>
             </div>
           </div>
         </div>
 
-        <button id="generateSpeechBtn" class="btn-cta-pink" type="button">⚡ Generate Speech (10× Fast)</button>
+        <button id="generateSpeechBtn" class="btn-cta-pink" type="button">⚡ Generate Speech</button>
 
         <div style="display:flex; gap:8px;">
           <button id="stopSpeechBtn" class="btn-ghost" type="button" style="flex:1;" disabled>⏹ Stop</button>
@@ -917,7 +1030,7 @@
         </div>
 
         <div id="studioStatus" class="status-box">
-          Ready. `.jkey` file upload karein, apna clone ya Voice ID chunein, aur Generate Speech dabayein.
+          Ready. `.jkey` file upload karein, text daalein aur Generate Speech dabayein.
         </div>
 
         <div id="audioResultBox" style="display:none; gap:10px;">
@@ -927,7 +1040,7 @@
       </div>
     </section>
 
-    <!-- MY CLONES & VOICE ID VIEW (NO RANDOM LIBRARY) -->
+    <!-- MY CLONES & VOICE ID VIEW -->
     <section id="voicesMode" class="view-section">
       <div class="glass-card">
         <div class="card-top">
@@ -1082,53 +1195,54 @@
       </div>
     </section>
 
-    <!-- PLANS VIEW -->
+    <!-- UPDATED PLANS VIEW (₹149 = 14 DAYS, ₹349 = 30 DAYS) -->
     <section id="plansMode" class="view-section">
       <div class="glass-card">
         <div class="card-top">
-          <h2 class="card-h2">Low-Price Creator Passes</h2>
-          <span class="badge-pill">Budget Plans</span>
+          <h2 class="card-h2">Creator Pass Plans</h2>
+          <span class="badge-pill">Updated Pricing</span>
         </div>
 
         <div class="plans-grid">
           <div class="plan-box">
-            <div style="font-weight:800;">Starter</div>
-            <div class="plan-price">₹49</div>
-            <div class="plan-desc">7 Days • 8,000+ Chars • Clone &amp; ID</div>
-            <button class="btn-mini plan-select-btn" data-plan="Starter (₹49)" type="button">Select ₹49</button>
-          </div>
-          <div class="plan-box featured">
-            <div style="font-weight:800; color:#f5d0fe;">Creator</div>
+            <div style="font-weight:800; font-size:1rem;">14 Days Plan</div>
             <div class="plan-price">₹149</div>
-            <div class="plan-desc">30 Days • Unlimited Chars • Fast Mode</div>
-            <button class="btn-cta-pink plan-select-btn" data-plan="Creator (₹149)" type="button" style="padding:8px 10px; font-size:0.8rem;">Select ₹149</button>
+            <div class="plan-desc">14 Days Validity • Unlimited Batch Generation • Voice Clone &amp; ID</div>
+            <button class="btn-mini plan-select-btn" data-plan="14 Days Plan (₹149 / 14 Days)" type="button">Select ₹149</button>
           </div>
-          <div class="plan-box">
-            <div style="font-weight:800;">Studio Pro</div>
-            <div class="plan-price">₹299</div>
-            <div class="plan-desc">90 Days • Unlimited Chars • Priority</div>
-            <button class="btn-mini plan-select-btn" data-plan="Studio Pro (₹299)" type="button">Select ₹299</button>
+
+          <div class="plan-box featured">
+            <div style="font-weight:800; font-size:1rem; color:#f5d0fe;">30 Days Plan</div>
+            <div class="plan-price">₹349</div>
+            <div class="plan-desc">30 Days Validity • Unlimited Batch Generation • Priority Speed &amp; Clone</div>
+            <button class="btn-cta-pink plan-select-btn" data-plan="30 Days Plan (₹349 / 30 Days)" type="button" style="padding:9px 12px; font-size:0.84rem;">Select ₹349</button>
           </div>
         </div>
 
         <div>
-          <label for="utrInput" class="field-lbl">🧾 Plan &amp; UTR Details</label>
+          <label for="utrInput" class="field-lbl">🧾 Selected Plan &amp; UTR Number</label>
           <input id="utrInput" type="text" placeholder="Plan chunein aur UTR number likhein..." />
         </div>
 
         <button id="submitUtrBtn" class="btn-cta-cyan" type="button">✓ Save Payment Request</button>
-        <div id="planStatusBox" class="status-box">Plan chun kar UTR note save karein.</div>
+        <div id="planStatusBox" class="status-box">₹149 (14 Days) ya ₹349 (30 Days) plan chunein aur UTR note save karein.</div>
       </div>
     </section>
 
     <!-- ACCOUNT VIEW -->
     <section id="accountMode" class="view-section">
       <div class="glass-card">
-        <h2 class="card-h2">janusia.in Session</h2>
-        <div id="accountSummaryBox" class="status-box">
-          Key Status: Not Loaded | Block Size: 8,000 chars | Unlimited Batch Loop: Active
+        <div class="card-top">
+          <h2 class="card-h2">janusia.in Account &amp; Limits</h2>
+          <button id="accountAuthActionBtn" class="btn-mini" type="button">Login / Signup</button>
         </div>
-        <button id="goOwnerFromAccountBtn" class="btn-ghost" type="button">🔒 Open Owner Lock</button>
+        <div id="accountSummaryBox" class="status-box">
+          Status: Guest Mode (500 characters limit). Signup karke email code + Audience verify karein.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="logoutAccountBtn" class="btn-ghost" type="button" style="display:none;">Logout</button>
+          <button id="goOwnerFromAccountBtn" class="btn-ghost" type="button">🔒 Open Owner Lock</button>
+        </div>
       </div>
     </section>
   </div>
@@ -1158,14 +1272,26 @@
       const _ep = ["aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2"];
       const getEndpoint = () => atob(_ep[0]).replace(/\/+$/, "");
 
+      // Auth backends from indexjanusia.html
+      const AUTH_BACKENDS = [
+        "https://janusia-6.th6tfjh.workers.dev",
+        "https://janusia-v6.th6tfjh.workers.dev",
+        "https://janusia-v5.polished-haze-db97.workers.dev"
+      ];
+
       const OWNER_PASS = "ASHISH1018";
       const FILE_PREFIX = "JNK2|";
       const CIPHER_SALT = "JanuFreeTTS#Ashish1018#2026";
+      const GUEST_CHAR_LIMIT = 500;
       const CHUNK_SIZE = 8000;
 
       let activeKey = "";
       let activeExpMs = 0;
       let activeTag = "";
+      let authToken = "";
+      let authUser = null; // { email, name, audience, verified }
+      let authMode = "signup";
+      let pendingSignup = null;
       let myClones = [];
       let lastClonedId = "";
       let lastClonedTitle = "";
@@ -1245,6 +1371,286 @@
         }, 2000);
       }
 
+      // PBKDF2 password hash matching indexjanusia.html auth worker
+      async function derivePasswordHash(email, pw) {
+        const canonEmail = String(email || "").trim().toLowerCase();
+        const km = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(pw),
+          "PBKDF2",
+          false,
+          ["deriveBits"]
+        );
+        const bits = await crypto.subtle.deriveBits(
+          {
+            name: "PBKDF2",
+            hash: "SHA-256",
+            salt: new TextEncoder().encode("janusia:" + canonEmail),
+            iterations: 150000
+          },
+          km,
+          256
+        );
+        return Array.from(new Uint8Array(bits))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      async function callAuthWorker(path, payload) {
+        const cid = localStorage.getItem("janusia_cid_v1") || ("C" + Math.random().toString(36).slice(2, 10));
+        localStorage.setItem("janusia_cid_v1", cid);
+        for (const base of AUTH_BACKENDS) {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 14000);
+          try {
+            const res = await fetch(base + path, {
+              method: "POST",
+              headers: { "content-type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify({ cid, ...payload }),
+              signal: ctrl.signal
+            });
+            clearTimeout(t);
+            const data = await res.json().catch(() => ({}));
+            if (res.status < 500 && data && typeof data.ok === "boolean") {
+              return data;
+            }
+          } catch (_) {
+            clearTimeout(t);
+          }
+        }
+        throw new Error("Auth server se connect nahi ho paya. Thodi der baad try karein.");
+      }
+
+      function isUnlimitedUnlocked() {
+        return Boolean(authToken && authUser && authUser.email && authUser.verified && authUser.audience);
+      }
+
+      function loadAuthSession() {
+        try {
+          authToken = localStorage.getItem("janusia_free_auth_tok") || "";
+          const rawUser = localStorage.getItem("janusia_free_auth_user");
+          authUser = rawUser ? JSON.parse(rawUser) : null;
+        } catch (_) {
+          authToken = "";
+          authUser = null;
+        }
+        syncLimitAndAccountUI();
+      }
+
+      function saveAuthSession(tok, userObj) {
+        authToken = tok;
+        authUser = userObj;
+        try {
+          localStorage.setItem("janusia_free_auth_tok", tok);
+          localStorage.setItem("janusia_free_auth_user", JSON.stringify(userObj));
+        } catch (_) {}
+        syncLimitAndAccountUI();
+      }
+
+      function clearAuthSession() {
+        authToken = "";
+        authUser = null;
+        try {
+          localStorage.removeItem("janusia_free_auth_tok");
+          localStorage.removeItem("janusia_free_auth_user");
+        } catch (_) {}
+        syncLimitAndAccountUI();
+      }
+
+      function syncLimitAndAccountUI() {
+        const unl = isUnlimitedUnlocked();
+        const ta = $("scriptInput");
+
+        if (unl) {
+          ta.removeAttribute("maxlength");
+          $("guestLimitBanner").style.display = "none";
+          $("editorTitleLabel").textContent = "Your Script (♾️ Unlimited Unlocked)";
+          $("heroSubText").textContent = `Unlocked (${authUser.audience}) • Unlimited Characters • Fast Batch Engine`;
+          $("headerAccountBtn").textContent = `✓ ${authUser.email.split("@")[0]} (Unlimited)`;
+          $("accountAuthActionBtn").textContent = "Verified ✓";
+          $("logoutAccountBtn").style.display = "inline-flex";
+          $("accountSummaryBox").textContent = `Account: ${authUser.email} | Audience: ${authUser.audience} | Limit: Unlimited Characters (8,000/batch)`;
+        } else {
+          ta.setAttribute("maxlength", String(GUEST_CHAR_LIMIT));
+          if (ta.value.length > GUEST_CHAR_LIMIT) {
+            ta.value = ta.value.slice(0, GUEST_CHAR_LIMIT);
+          }
+          $("guestLimitBanner").style.display = "flex";
+          $("editorTitleLabel").textContent = "Your Script (500 Chars Guest Limit)";
+          $("heroSubText").textContent = "Guest: 500 Chars • Signup + Code + Audience = Unlimited Chars";
+          $("headerAccountBtn").textContent = "👤 Login / Signup";
+          $("accountAuthActionBtn").textContent = "Login / Signup";
+          $("logoutAccountBtn").style.display = "none";
+          $("accountSummaryBox").textContent = "Status: Guest Mode (500 characters limit). Email OTP + Audience verify karte hi Unlimited characters unlock honge.";
+        }
+        ta.dispatchEvent(new Event("input"));
+      }
+
+      // Auth modal controls
+      function setAuthModalMode(mode) {
+        authMode = mode;
+        pendingSignup = null;
+        document.querySelectorAll("[data-auth-mode]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.authMode === mode);
+        });
+        $("signupNameWrap").style.display = mode === "signup" ? "block" : "none";
+        $("signupAudienceWrap").style.display = mode === "signup" ? "block" : "none";
+        $("authPassWrap").style.display = "block";
+        $("otpVerifyWrap").style.display = "none";
+        $("resendOtpBtn").style.display = "none";
+        $("authEmailInput").readOnly = false;
+        $("authSubmitBtn").textContent = mode === "signup" ? "📨 Send 6-Digit Code" : "🔓 Login & Unlock";
+        setBox(
+          "authModalStatus",
+          mode === "signup"
+            ? "Gmail, Naam, Audience aur Password daalein — email par 6-digit code jayega."
+            : "Apne verified Gmail aur Password se login karein.",
+          ""
+        );
+      }
+
+      function openAuthModal(defaultMode = "signup") {
+        setAuthModalMode(defaultMode);
+        $("authModal").classList.add("show");
+      }
+
+      $("headerAccountBtn").addEventListener("click", () => {
+        if (isUnlimitedUnlocked()) {
+          activateView("accountMode");
+        } else {
+          openAuthModal("signup");
+        }
+      });
+      $("bannerSignupBtn").addEventListener("click", () => openAuthModal("signup"));
+      $("accountAuthActionBtn").addEventListener("click", () => openAuthModal("signup"));
+      $("closeAuthModalBtn").addEventListener("click", () => $("authModal").classList.remove("show"));
+      $("logoutAccountBtn").addEventListener("click", clearAuthSession);
+
+      document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => setAuthModalMode(btn.dataset.authMode));
+      });
+
+      $("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = $("authEmailInput").value.trim().toLowerCase();
+        const pw = $("authPassInput").value;
+        const name = $("authNameInput").value.trim();
+        const audience = $("authAudienceInput").value.trim();
+
+        if (!/^[a-z0-9._]{3,40}@gmail\.com$/i.test(email)) {
+          setBox("authModalStatus", "Sahi @gmail.com address daalein.", "err");
+          return;
+        }
+
+        $("authSubmitBtn").disabled = true;
+
+        try {
+          if (pendingSignup) {
+            const code = $("authOtpInput").value.replace(/\D/g, "");
+            if (code.length !== 6) {
+              setBox("authModalStatus", "Email par aaya 6-digit code daalein.", "err");
+              return;
+            }
+            setBox("authModalStatus", "Code verify ho raha hai...", "");
+            const vRes = await callAuthWorker("/api/auth/verify", {
+              email: pendingSignup.email,
+              code,
+              audience: pendingSignup.audience
+            });
+            if (!vRes.ok) {
+              setBox("authModalStatus", vRes.message || "Code galat ya expire ho gaya hai.", "err");
+              return;
+            }
+
+            saveAuthSession(vRes.token || ("tok_" + Date.now()), {
+              email: pendingSignup.email,
+              name: pendingSignup.name || email.split("@")[0],
+              audience: pendingSignup.audience,
+              verified: true
+            });
+
+            pendingSignup = null;
+            $("authModal").classList.remove("show");
+            setBox("studioStatus", `✓ Verified (${audience})! Ab Unlimited characters unlock ho gaye hain.`, "ok");
+            return;
+          }
+
+          if (pw.length < 8) {
+            setBox("authModalStatus", "Password kam se kam 8 characters ka rakhein.", "err");
+            return;
+          }
+
+          const pk = await derivePasswordHash(email, pw);
+
+          if (authMode === "signup") {
+            if (!audience) {
+              setBox("authModalStatus", "Audience likhna zaroori hai (jaise: YouTube / Hindi Story).", "err");
+              return;
+            }
+            setBox("authModalStatus", "6-digit verification code bheja ja raha hai...", "");
+            const sRes = await callAuthWorker("/api/auth/signup", {
+              email,
+              pk,
+              name: name || email.split("@")[0],
+              audience
+            });
+            if (!sRes.ok) {
+              setBox("authModalStatus", sRes.message || "Code nahi bhej paaye.", "err");
+              return;
+            }
+
+            pendingSignup = { email, pk, name: name || email.split("@")[0], audience };
+            $("authEmailInput").readOnly = true;
+            $("signupNameWrap").style.display = "none";
+            $("signupAudienceWrap").style.display = "none";
+            $("authPassWrap").style.display = "none";
+            $("otpVerifyWrap").style.display = "block";
+            $("resendOtpBtn").style.display = "inline-flex";
+            $("authSubmitBtn").textContent = "✓ Verify Code & Unlock Unlimited";
+            setBox("authModalStatus", `📧 ${email} par 6-digit code bhej diya gaya hai (Inbox/Spam check karein).`, "ok");
+            $("authOtpInput").focus();
+          } else {
+            setBox("authModalStatus", "Login ho raha hai...", "");
+            const lRes = await callAuthWorker("/api/auth/login", { email, pk });
+            if (!lRes.ok) {
+              setBox("authModalStatus", lRes.message || "Login fail. Email/Password check karein.", "err");
+              return;
+            }
+            const savedAud = (lRes.account && (lRes.account.audience || (lRes.account.profile && lRes.account.profile.platform))) || "Creator";
+            saveAuthSession(lRes.token, {
+              email,
+              name: (lRes.account && lRes.account.name) || email.split("@")[0],
+              audience: savedAud,
+              verified: true
+            });
+            $("authModal").classList.remove("show");
+            setBox("studioStatus", `✓ Welcome back! Unlimited characters active hain.`, "ok");
+          }
+        } catch (err) {
+          setBox("authModalStatus", err.message, "err");
+        } finally {
+          $("authSubmitBtn").disabled = false;
+        }
+      });
+
+      $("resendOtpBtn").addEventListener("click", async () => {
+        if (!pendingSignup) return;
+        $("resendOtpBtn").disabled = true;
+        try {
+          const r = await callAuthWorker("/api/auth/signup", {
+            email: pendingSignup.email,
+            pk: pendingSignup.pk,
+            name: pendingSignup.name,
+            audience: pendingSignup.audience
+          });
+          setBox("authModalStatus", r.ok ? "📧 Naya 6-digit code bhej diya gaya hai." : (r.message || "Dobara bhejne mein dikkat aayi."), r.ok ? "ok" : "err");
+        } catch (err) {
+          setBox("authModalStatus", err.message, "err");
+        } finally {
+          $("resendOtpBtn").disabled = false;
+        }
+      });
+
       // .jkey cipher helpers
       function xorStream(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
@@ -1284,7 +1690,6 @@
         return obj;
       }
 
-      // Saved user clones (local persistence)
       function loadSavedClones() {
         try {
           const raw = localStorage.getItem("janusia_my_clones_v1");
@@ -1354,7 +1759,6 @@
         });
       }
 
-      // Direct network / VPN check
       async function checkDirectNetwork() {
         const vpnList = [
           "vpn", "proxy", "tor", "hosting", "datacenter", "cloud",
@@ -1387,7 +1791,6 @@
           $("keyChip").textContent = "⚠️ Key: Not Loaded";
           $("keyChip").className = "status-chip warn";
           $("expiryChip").textContent = "📅 Valid Till: --";
-          $("accountSummaryBox").textContent = "Key Status: Not Loaded | Block Size: 8,000 chars | Unlimited Batch Loop: Active";
           return false;
         }
         if (Date.now() > activeExpMs) {
@@ -1401,7 +1804,6 @@
         $("keyChip").textContent = `✓ Key: Active (${activeTag})`;
         $("keyChip").className = "status-chip ok";
         $("expiryChip").textContent = `📅 Valid Till: ${day}`;
-        $("accountSummaryBox").textContent = `Key Status: Active (${activeTag}) | Valid Till: ${day} | 8,000+ Unlimited Mode`;
         return true;
       }
 
@@ -1425,17 +1827,15 @@
 
       $("voiceIdField").addEventListener("input", rebuildCloneDropdown);
 
-      // Voice ID search & select
       $("voiceIdSearchInput").addEventListener("input", () => {
         const q = $("voiceIdSearchInput").value.trim().toLowerCase();
         if (!q) {
           renderMyClones(myClones);
           return;
         }
-        const matched = myClones.filter(
-          (c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)
+        renderMyClones(
+          myClones.filter((c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
         );
-        renderMyClones(matched);
       });
 
       $("clearIdSearchBtn").addEventListener("click", () => {
@@ -1456,7 +1856,6 @@
         setBox("studioStatus", `Voice ID selected: ${typed}`, "ok");
       });
 
-      // Key file upload
       $("triggerKeyFileBtn").addEventListener("click", () => $("keyFileInput").click());
       $("triggerCloneFileBtn").addEventListener("click", () => $("cloneAudioInput").click());
 
@@ -1495,15 +1894,19 @@
         }
       });
 
-      // Script paste & clear
       $("pasteScriptBtn").addEventListener("click", async () => {
         try {
           if (navigator.clipboard && navigator.clipboard.readText) {
             const clip = await navigator.clipboard.readText();
             if (clip) {
-              $("scriptInput").value = clip;
+              const unl = isUnlimitedUnlocked();
+              $("scriptInput").value = unl ? clip : clip.slice(0, GUEST_CHAR_LIMIT);
               $("scriptInput").dispatchEvent(new Event("input"));
-              setBox("studioStatus", "Clipboard text paste ho gaya.", "ok");
+              setBox(
+                "studioStatus",
+                unl ? "Clipboard text paste ho gaya." : "Guest limit 500 chars tak paste hua. Unlimited ke liye Signup karein.",
+                "ok"
+              );
               return;
             }
           }
@@ -1521,11 +1924,19 @@
       $("clearBottomBtn").addEventListener("click", clearScriptEditor);
 
       $("scriptInput").addEventListener("input", () => {
+        const unl = isUnlimitedUnlocked();
+        if (!unl && $("scriptInput").value.length > GUEST_CHAR_LIMIT) {
+          $("scriptInput").value = $("scriptInput").value.slice(0, GUEST_CHAR_LIMIT);
+        }
         const len = $("scriptInput").value.length;
-        const blockUsed = Math.min(len, CHUNK_SIZE);
-        const totalChunks = len === 0 ? 0 : Math.ceil(len / CHUNK_SIZE);
-        $("charCounterText").textContent = `📊 ${len.toLocaleString()} chars • ${blockUsed.toLocaleString()} / 8,000 block`;
-        $("chunkCounterText").textContent = totalChunks > 1 ? `${totalChunks} × 8k batches` : `${totalChunks} / 1 part`;
+        if (unl) {
+          const totalChunks = len === 0 ? 0 : Math.ceil(len / CHUNK_SIZE);
+          $("charCounterText").textContent = `📊 ${len.toLocaleString()} chars (Unlimited)`;
+          $("chunkCounterText").textContent = `${totalChunks} part(s)`;
+        } else {
+          $("charCounterText").textContent = `📊 ${len} / ${GUEST_CHAR_LIMIT} guest chars`;
+          $("chunkCounterText").textContent = len > 0 ? "1 / 1 part" : "0 / 0 parts";
+        }
       });
 
       function startClock() {
@@ -1557,7 +1968,6 @@
         }
       }
 
-      // Split long script cleanly into <= 8,000 char chunks without blocking main thread
       function splitIntoBlocks(text, size) {
         const chunks = [];
         let idx = 0;
@@ -1565,7 +1975,8 @@
           let end = Math.min(idx + size, text.length);
           if (end < text.length) {
             const slice = text.slice(idx, end);
-            const cutAt = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("\n"), slice.lastIndexOf(" "));
+            const cutAt = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("
+"), slice.lastIndexOf(" "));
             if (cutAt > Math.floor(size * 0.6)) {
               end = idx + cutAt + 1;
             }
@@ -1590,7 +2001,6 @@
         setBox("studioStatus", "Generation stopped.", "");
       });
 
-      // Fast multi-block / unlimited generation
       $("generateSpeechBtn").addEventListener("click", async () => {
         if (isGenerating) return;
         if (!(await checkDirectNetwork())) return;
@@ -1599,10 +2009,17 @@
           return;
         }
 
-        const fullText = $("scriptInput").value.trim();
+        const unl = isUnlimitedUnlocked();
+        let fullText = $("scriptInput").value.trim();
         if (!fullText) {
           setBox("studioStatus", "Kripya script box mein text likhein ya paste karein.", "err");
           return;
+        }
+
+        if (!unl && fullText.length > GUEST_CHAR_LIMIT) {
+          fullText = fullText.slice(0, GUEST_CHAR_LIMIT);
+          $("scriptInput").value = fullText;
+          $("scriptInput").dispatchEvent(new Event("input"));
         }
 
         isGenerating = true;
@@ -1619,14 +2036,13 @@
         const collectedBlobs = [];
 
         startClock();
-        setProgress(2, `Starting 10× fast generation (${chunks.length} part)...`, `0 / ${chunks.length} parts`);
-        setBox("studioStatus", `Generating ${fullText.length.toLocaleString()} characters across ${chunks.length} part(s)...`, "");
+        setProgress(5, `Fast generating (${chunks.length} part)...`, `0 / ${chunks.length} parts`);
+        setBox("studioStatus", `Generating ${fullText.length.toLocaleString()} characters...`, "");
 
         try {
           for (let i = 0; i < chunks.length; i++) {
-            const partText = chunks[i];
             const payload = {
-              text: partText,
+              text: chunks[i],
               format: fmt,
               normalize: true,
               latency: speed
@@ -1637,7 +2053,7 @@
             }
 
             setProgress(
-              ((i + 0.25) / chunks.length) * 100,
+              ((i + 0.3) / chunks.length) * 100,
               `Generating part ${i + 1} of ${chunks.length}...`,
               `${i} / ${chunks.length} parts`
             );
@@ -1680,9 +2096,6 @@
               `Completed part ${i + 1} of ${chunks.length}`,
               `${i + 1} / ${chunks.length} parts`
             );
-
-            // Yield briefly so mobile browser stays responsive
-            await new Promise((r) => setTimeout(r, 10));
           }
 
           const finalBlob = new Blob(collectedBlobs, { type: collectedBlobs[0]?.type || `audio/${fmt}` });
@@ -1692,7 +2105,7 @@
           const totalSec = ((performance.now() - timerStart) / 1000).toFixed(2);
           stopClock();
           $("liveElapsed").textContent = `${totalSec}s`;
-          setProgress(100, `Done in ${totalSec}s! Ready to play & download.`, `${chunks.length} / ${chunks.length} parts`);
+          setProgress(100, `Done in ${totalSec}s!`, `${chunks.length} / ${chunks.length} parts`);
 
           $("studioAudioPlayer").src = audioUrl;
           $("studioDownloadBtn").href = audioUrl;
@@ -1704,7 +2117,7 @@
         } catch (err) {
           stopClock();
           if (err.name === "AbortError") {
-            setBox("studioStatus", "Generation stopped by user.", "");
+            setBox("studioStatus", "Generation stopped.", "");
           } else {
             setBox("studioStatus", `Error: ${err.message}`, "err");
           }
@@ -1716,7 +2129,6 @@
         }
       });
 
-      // Instant Voice Clone
       $("runCloneBtn").addEventListener("click", async () => {
         if (!(await checkDirectNetwork())) return;
         if (!refreshKeyChips()) {
@@ -1802,7 +2214,8 @@
       });
 
       $("copyVoiceDetailsBtn").addEventListener("click", async () => {
-        if (lastClonedId && (await copyTextReliable(`Name: ${lastClonedTitle}\nVoice ID: ${lastClonedId}`))) {
+        if (lastClonedId && (await copyTextReliable(`Name: ${lastClonedTitle}
+Voice ID: ${lastClonedId}`))) {
           showCopiedToast();
         }
       });
@@ -1815,7 +2228,6 @@
         setBox("studioStatus", `Selected "${lastClonedTitle}" (${lastClonedId})`, "ok");
       });
 
-      // Owner Lock (ASHISH1018)
       function unlockOwner() {
         if ((($("ownerPasswordInput").value || "").trim()) === OWNER_PASS) {
           $("ownerGateCard").style.display = "none";
@@ -1867,7 +2279,6 @@
         setBox("ownerCreatorStatus", `✓ .jkey file download ho gayi! Valid till: ${exp}.`, "ok");
       });
 
-      // Samples & Plans
       document.querySelectorAll(".sample-load-btn").forEach((b) => {
         b.addEventListener("click", () => {
           $("scriptInput").value = b.dataset.sample || "";
@@ -1902,6 +2313,7 @@
       checkDirectNetwork();
       refreshKeyChips();
       loadSavedClones();
+      loadAuthSession();
     })();
   </script>
 </body>

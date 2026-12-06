@@ -2,26 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>janusia.in — Janu Free TTS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Janu Free TTS — Janusia Tool</title>
+  <meta name="robots" content="noindex" />
   <style>
     :root {
-      --bg-deep: #060918;
-      --bg-mid: #0c122b;
-      --card: rgba(16, 24, 54, 0.94);
-      --card-2: rgba(23, 35, 76, 0.96);
-      --line: rgba(139, 92, 246, 0.32);
-      --line-soft: rgba(148, 163, 184, 0.18);
+      --bg-deep: #070b1a;
+      --bg-mid: #0e1633;
+      --card: rgba(18, 27, 61, 0.88);
+      --card-2: rgba(28, 40, 88, 0.92);
+      --line: rgba(167, 139, 250, 0.28);
+      --line-soft: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --sub: #cbd5e1;
       --muted: #94a3b8;
-      --violet: #7c3aed;
-      --cyan: #06b6d4;
-      --sky: #38bdf8;
-      --pink: #ec4899;
-      --green: #10b981;
-      --rose: #fb7185;
-      --gold: #f59e0b;
+      --violet: #a78bfa;
+      --cyan: #67e8f9;
+      --sky: #7dd3fc;
+      --pink: #f9a8d4;
+      --green: #6ee7b7;
+      --rose: #fda4af;
+      --gold: #fde68a;
     }
 
     * {
@@ -35,18 +36,24 @@
       padding: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 18% 8%, rgba(124, 58, 237, 0.28), transparent 42%),
-        radial-gradient(circle at 86% 14%, rgba(6, 182, 212, 0.22), transparent 40%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #070b1d 100%);
+        radial-gradient(circle at 15% 6%, rgba(167, 139, 250, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(103, 232, 249, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(249, 168, 212, 0.12), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 56%, #070b1a 100%);
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 86px;
+      padding-bottom: 90px;
     }
 
     button,
     a {
       touch-action: manipulation;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .shell {
@@ -63,9 +70,11 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      border-radius: 18px;
-      background: rgba(12, 18, 43, 0.92);
-      border: 1px solid var(--line-soft);
+      border-radius: 20px;
+      background: rgba(15, 23, 52, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(3, 7, 18, 0.35);
     }
 
     .top-left {
@@ -78,9 +87,9 @@
     .menu-btn {
       width: 38px;
       height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--line-soft);
-      background: var(--card-2);
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(167, 139, 250, 0.18), rgba(103, 232, 249, 0.12));
       color: var(--text);
       display: grid;
       place-items: center;
@@ -93,7 +102,11 @@
     .brand-block h1 {
       margin: 0;
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-block p {
@@ -110,25 +123,31 @@
     }
 
     .acct-btn {
-      border: 1px solid rgba(56, 189, 248, 0.48);
-      border-radius: 12px;
-      padding: 8px 12px;
-      background: rgba(14, 116, 144, 0.28);
-      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.22), rgba(103, 232, 249, 0.18));
+      color: #f0f9ff;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(103, 232, 249, 0.12);
+    }
+
+    .acct-btn:hover {
+      border-color: var(--cyan);
     }
 
     .hero-banner {
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px;
       background:
-        radial-gradient(circle at 12% 35%, rgba(168, 85, 247, 0.32), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.26), transparent 45%),
-        linear-gradient(135deg, rgba(22, 31, 71, 0.95), rgba(13, 19, 46, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.42);
+        radial-gradient(circle at 10% 30%, rgba(167, 139, 250, 0.26), transparent 46%),
+        radial-gradient(circle at 90% 25%, rgba(249, 168, 212, 0.2), transparent 45%),
+        linear-gradient(140deg, rgba(24, 35, 78, 0.92), rgba(14, 21, 48, 0.94));
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 32px rgba(4, 8, 22, 0.45);
       display: grid;
       gap: 12px;
     }
@@ -137,24 +156,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .mic-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(167, 139, 250, 0.28), rgba(103, 232, 249, 0.2));
+      border: 1px solid rgba(249, 168, 212, 0.45);
       display: grid;
       place-items: center;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px rgba(167, 139, 250, 0.2);
     }
 
     .hero-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: #fff;
     }
@@ -184,21 +204,21 @@
     }
 
     .status-chip.ok {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+      background: rgba(110, 231, 183, 0.12);
+      border-color: rgba(110, 231, 183, 0.42);
+      color: var(--green);
     }
 
     .status-chip.warn {
-      background: rgba(251, 113, 133, 0.14);
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fda4af;
+      background: rgba(253, 164, 175, 0.14);
+      border-color: rgba(253, 164, 175, 0.45);
+      color: var(--rose);
     }
 
     .status-chip.info {
-      background: rgba(124, 58, 237, 0.18);
-      border-color: rgba(167, 139, 250, 0.45);
-      color: #ddd6fe;
+      background: rgba(167, 139, 250, 0.15);
+      border-color: rgba(167, 139, 250, 0.42);
+      color: #ede9fe;
     }
 
     .mode-switcher {
@@ -207,7 +227,7 @@
       gap: 6px;
       padding: 6px;
       border-radius: 18px;
-      background: rgba(13, 20, 48, 0.92);
+      background: rgba(14, 21, 48, 0.9);
       border: 1px solid var(--line-soft);
     }
 
@@ -217,8 +237,8 @@
       padding: 11px 8px;
       background: transparent;
       color: var(--sub);
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.83rem;
+      font-weight: 750;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -227,9 +247,10 @@
     }
 
     .mode-btn.active {
-      background: linear-gradient(135deg, var(--violet), #6366f1);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.92), rgba(244, 114, 182, 0.88));
+      color: #0b1024;
+      font-weight: 850;
+      box-shadow: 0 6px 18px rgba(167, 139, 250, 0.32);
     }
 
     .view-section {
@@ -243,12 +264,13 @@
 
     .glass-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 16px;
       display: grid;
       gap: 12px;
-      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 14px 30px rgba(3, 7, 18, 0.42);
     }
 
     .card-top {
@@ -266,14 +288,14 @@
     }
 
     .card-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(6, 182, 212, 0.25));
-      border: 1px solid rgba(139, 92, 246, 0.4);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.24), rgba(103, 232, 249, 0.2));
+      border: 1px solid var(--line);
       display: grid;
       place-items: center;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .card-h2 {
@@ -289,13 +311,13 @@
     }
 
     .badge-pill {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      color: var(--green);
     }
 
     .editor-top-bar {
@@ -313,11 +335,11 @@
     }
 
     .btn-tool {
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      border-radius: 10px;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 11px;
       padding: 7px 12px;
-      background: rgba(23, 35, 76, 0.95);
-      color: #f8fafc;
+      background: var(--card-2);
+      color: var(--text);
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
@@ -327,13 +349,13 @@
     }
 
     .btn-tool.clear-tool {
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
+      border-color: rgba(253, 164, 175, 0.45);
+      color: var(--rose);
     }
 
     .drop-zone {
-      border: 1.5px dashed rgba(129, 140, 248, 0.5);
-      background: rgba(15, 23, 53, 0.72);
+      border: 1.5px dashed rgba(167, 139, 250, 0.48);
+      background: rgba(13, 20, 46, 0.72);
       border-radius: 16px;
       padding: 11px 12px;
       display: flex;
@@ -345,11 +367,11 @@
     .btn-choose {
       border: none;
       border-radius: 12px;
-      padding: 9px 13px;
-      background: linear-gradient(135deg, #3b82f6, var(--cyan));
-      color: #fff;
+      padding: 9px 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #090e20;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 850;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -368,10 +390,10 @@
     input[type="date"],
     select {
       width: 100%;
-      background: rgba(11, 17, 41, 0.9);
+      background: rgba(10, 16, 38, 0.88);
       color: var(--text);
       border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px 14px;
       font-size: 0.92rem;
       outline: none;
@@ -380,14 +402,14 @@
     textarea {
       min-height: 165px;
       resize: vertical;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     textarea:focus,
     input:focus,
     select:focus {
-      border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.16);
     }
 
     .meta-strip {
@@ -405,8 +427,8 @@
       display: grid;
       gap: 6px;
       padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(10, 16, 38, 0.92);
+      border-radius: 15px;
+      background: rgba(10, 16, 38, 0.9);
       border: 1px solid var(--line-soft);
     }
 
@@ -416,7 +438,7 @@
       align-items: center;
       font-size: 0.78rem;
       font-weight: 800;
-      color: #e0f2fe;
+      color: var(--sky);
       font-variant-numeric: tabular-nums;
     }
 
@@ -424,7 +446,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      background: rgba(148, 163, 184, 0.16);
       overflow: hidden;
     }
 
@@ -432,7 +454,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), #a855f7, var(--pink));
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
       transition: width 0.14s ease;
     }
 
@@ -453,10 +475,10 @@
     .btn-cta-pink {
       width: 100%;
       border: none;
-      border-radius: 16px;
+      border-radius: 17px;
       padding: 14px 18px;
-      background: linear-gradient(90deg, #7c3aed, #d946ef, #ec4899);
-      color: #fff;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899, #f9a8d4);
+      color: #090d1c;
       font-size: 1rem;
       font-weight: 900;
       cursor: pointer;
@@ -464,34 +486,35 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 26px rgba(217, 70, 239, 0.35);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.28);
     }
 
     .btn-cta-cyan {
       width: 100%;
       border: none;
-      border-radius: 16px;
+      border-radius: 17px;
       padding: 13px 16px;
-      background: linear-gradient(90deg, #7c3aed, #3b82f6, #06b6d4);
-      color: #fff;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      color: #090d1c;
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 850;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 8px 22px rgba(103, 232, 249, 0.2);
     }
 
     .btn-cta-green {
       width: 100%;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px 16px;
-      background: linear-gradient(90deg, #059669, #10b981);
-      color: #fff;
+      background: linear-gradient(90deg, #34d399, var(--cyan));
+      color: #07131a;
       font-size: 0.92rem;
-      font-weight: 800;
+      font-weight: 850;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -502,24 +525,24 @@
 
     .btn-mini {
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 8px 13px;
-      background: linear-gradient(135deg, #3b82f6, var(--cyan));
-      color: #fff;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #090d1c;
       font-size: 0.8rem;
-      font-weight: 800;
+      font-weight: 850;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .btn-ghost {
-      border: 1px solid var(--line-soft);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
       padding: 10px 14px;
       background: var(--card-2);
       color: var(--sub);
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 750;
       cursor: pointer;
     }
 
@@ -532,8 +555,8 @@
 
     .status-box {
       padding: 11px 13px;
-      border-radius: 14px;
-      background: rgba(12, 19, 46, 0.88);
+      border-radius: 15px;
+      background: rgba(12, 19, 46, 0.86);
       border: 1px solid var(--line-soft);
       font-size: 0.84rem;
       line-height: 1.45;
@@ -542,29 +565,29 @@
     }
 
     .status-box.ok {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
+      background: rgba(110, 231, 183, 0.12);
+      border-color: rgba(110, 231, 183, 0.42);
+      color: var(--green);
     }
 
     .status-box.err {
-      background: rgba(251, 113, 133, 0.14);
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
+      background: rgba(253, 164, 175, 0.14);
+      border-color: rgba(253, 164, 175, 0.45);
+      color: var(--rose);
     }
 
     .unlock-banner {
       padding: 12px 14px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(124, 58, 237, 0.22));
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.14), rgba(167, 139, 250, 0.2));
+      border: 1px solid rgba(253, 230, 138, 0.4);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       font-size: 0.82rem;
-      color: #fef3c7;
+      color: var(--gold);
     }
 
     .voice-scroll {
@@ -576,8 +599,8 @@
 
     .voice-row {
       padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(12, 19, 46, 0.9);
+      border-radius: 15px;
+      background: rgba(12, 19, 46, 0.88);
       border: 1px solid var(--line-soft);
       display: flex;
       align-items: center;
@@ -602,8 +625,8 @@
       gap: 12px;
       padding: 15px;
       border-radius: 20px;
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(13, 24, 52, 0.95));
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(160deg, rgba(110, 231, 183, 0.14), rgba(14, 24, 54, 0.94));
+      border: 1.5px solid rgba(110, 231, 183, 0.5);
     }
 
     .clone-ready-card.show {
@@ -618,13 +641,13 @@
       padding: 8px 10px;
       border-radius: 14px;
       background: rgba(8, 14, 34, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      border: 1px solid rgba(110, 231, 183, 0.35);
     }
 
     .id-value-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      color: #d1fae5;
+      color: var(--green);
       overflow-x: auto;
       white-space: nowrap;
       padding: 4px 6px;
@@ -635,9 +658,9 @@
       height: 36px;
       border-radius: 10px;
       border: none;
-      background: linear-gradient(135deg, #2563eb, var(--cyan));
-      color: #fff;
-      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #090d1c;
+      font-weight: 850;
       cursor: pointer;
     }
 
@@ -646,8 +669,8 @@
       border-radius: 14px;
       padding: 11px 14px;
       background: rgba(13, 27, 58, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #f0f9ff;
       font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
@@ -670,14 +693,14 @@
     }
 
     .plan-box.featured {
-      border-color: rgba(217, 70, 239, 0.65);
-      background: linear-gradient(165deg, rgba(124, 58, 237, 0.24), rgba(14, 22, 52, 0.96));
+      border-color: rgba(249, 168, 212, 0.6);
+      background: linear-gradient(165deg, rgba(167, 139, 250, 0.22), rgba(14, 22, 52, 0.96));
     }
 
     .plan-price {
       font-size: 1.55rem;
       font-weight: 900;
-      color: #fde68a;
+      color: var(--gold);
     }
 
     .plan-desc {
@@ -707,7 +730,7 @@
       width: 100%;
       max-width: 430px;
       background: #0e1633;
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      border: 1px solid var(--line);
       border-radius: 22px;
       padding: 18px;
       display: grid;
@@ -736,7 +759,7 @@
 
     .seg-btn.active {
       background: linear-gradient(135deg, var(--violet), var(--pink));
-      color: #fff;
+      color: #090d1c;
     }
 
     .otp-input {
@@ -752,10 +775,11 @@
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(8, 13, 33, 0.96);
-      border-top: 1px solid var(--line-soft);
+      background: rgba(10, 16, 38, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       padding: 8px 6px 10px;
     }
 
@@ -773,7 +797,7 @@
     }
 
     .b-nav-btn.active {
-      color: var(--sky);
+      color: var(--cyan);
     }
 
     .vpn-overlay {
@@ -795,9 +819,9 @@
     .vpn-card {
       max-width: 400px;
       padding: 22px;
-      border-radius: 20px;
+      border-radius: 22px;
       background: var(--card);
-      border: 1px solid rgba(251, 113, 133, 0.45);
+      border: 1px solid rgba(253, 164, 175, 0.45);
       display: grid;
       gap: 12px;
     }
@@ -809,9 +833,13 @@
         grid-template-columns: 1fr;
       }
     }
+
+    body.embedded {
+      padding-bottom: 78px;
+    }
   </style>
 </head>
-<body>
+<body class="">
   <div id="vpnOverlay" class="vpn-overlay">
     <div class="vpn-card">
       <h2 style="margin:0; color:var(--rose);">VPN / Proxy Blocked</h2>
@@ -822,62 +850,13 @@
     </div>
   </div>
 
-  <!-- LOGIN / SIGNUP + OTP + AUDIENCE MODAL -->
-  <div id="authModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:1.05rem;">janusia.in Account</strong>
-        <button id="closeAuthModalBtn" class="btn-ghost" type="button" style="padding:6px 12px;">✕</button>
-      </div>
-
-      <div id="authTabsRow" class="seg-tabs">
-        <button class="seg-btn active" data-auth-mode="signup" type="button">Signup (Unlock Unlimited)</button>
-        <button class="seg-btn" data-auth-mode="login" type="button">Login</button>
-      </div>
-
-      <form id="authForm" style="display:grid; gap:10px;" novalidate>
-        <div>
-          <label for="authEmailInput" class="field-lbl">📧 Gmail Address</label>
-          <input id="authEmailInput" type="text" inputmode="email" placeholder="yourname@gmail.com" autocomplete="email" />
-        </div>
-
-        <div id="signupNameWrap">
-          <label for="authNameInput" class="field-lbl">👤 Aapka Naam</label>
-          <input id="authNameInput" type="text" maxlength="40" placeholder="Jaise: Ashish" />
-        </div>
-
-        <div id="signupAudienceWrap">
-          <label for="authAudienceInput" class="field-lbl">🎯 Audience (Zaroori — Unlimited Unlock Ke Liye)</label>
-          <input id="authAudienceInput" type="text" maxlength="80" placeholder="Jaise: Hindi Story / YouTube / Reels / Podcast" />
-        </div>
-
-        <div id="authPassWrap">
-          <label for="authPassInput" class="field-lbl">🔒 Password (min 8 chars)</label>
-          <input id="authPassInput" type="password" placeholder="Kam se kam 8 characters" />
-        </div>
-
-        <div id="otpVerifyWrap" style="display:none;">
-          <label for="authOtpInput" class="field-lbl">🔢 Email Par Aaya 6-Digit Code Daalein</label>
-          <input id="authOtpInput" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
-        </div>
-
-        <button id="authSubmitBtn" class="btn-cta-pink" type="submit">📨 Send 6-Digit Code</button>
-        <button id="resendOtpBtn" class="btn-ghost" type="button" style="display:none;">🔄 Code Dobara Bhejein</button>
-      </form>
-
-      <div id="authModalStatus" class="status-box">
-        Bina login ke 500 characters limit hai. Signup karke email code + Audience verify karte hi Unlimited characters unlock ho jayenge.
-      </div>
-    </div>
-  </div>
-
   <div class="shell">
     <header class="top-bar">
       <div class="top-left">
         <button id="drawerQuickBtn" class="menu-btn" type="button" title="Owner Lock">☰</button>
         <div class="brand-block">
-          <h1>janusia.in</h1>
-          <p>Janu Free TTS • AI Voice Studio</p>
+          <h1>Janu Free TTS</h1>
+          <p>Janusia Tool • Voice Generate &amp; Clone</p>
         </div>
       </div>
       <div class="top-actions">
@@ -890,7 +869,7 @@
         <div class="mic-badge">🎙️</div>
         <div style="flex:1; min-width:0;">
           <h2 class="hero-title">Janu Free TTS</h2>
-          <p id="heroSubText" class="hero-sub">Guest: 500 Chars • Signup + Code + Audience = Unlimited Chars</p>
+          <p id="heroSubText" class="hero-sub">Guest: 500 Chars • Janusia login = Unlimited Chars</p>
         </div>
       </div>
 
@@ -910,7 +889,7 @@
     <!-- STUDIO VIEW -->
     <section id="studioMode" class="view-section active">
       <div id="guestLimitBanner" class="unlock-banner">
-        <span>🔒 Abhi Guest Mode hai (<strong>500 chars</strong> limit). Email code + Audience daal kar <strong>Unlimited</strong> unlock karein!</span>
+        <span>🔒 Abhi Guest Mode hai (<strong>500 chars</strong> limit). Janusia account se login karke <strong>Unlimited</strong> unlock karein!</span>
         <button id="bannerSignupBtn" class="btn-mini" type="button">Unlock Unlimited</button>
       </div>
 
@@ -923,7 +902,7 @@
               <p class="card-sub">Encrypted &amp; Expiry Checked</p>
             </div>
           </div>
-          <span class="badge-pill">✓ Auto Connected</span>
+          <span class="badge-pill" id="connBadge">Not connected</span>
         </div>
 
         <input id="keyFileInput" type="file" accept=".jkey,.bin,.dat,.txt" style="display:none;" />
@@ -949,8 +928,8 @@
 
         <div class="meta-strip">
           <span id="charCounterText">📊 0 / 500 chars</span>
-          <span>⏱️ Time: <strong id="liveElapsed" style="color:#fde68a;">0.0s</strong></span>
-          <span id="progressPercentText" style="color:#67e8f9; font-weight:800;">0% done</span>
+          <span>⏱️ Time: <strong id="liveElapsed" style="color:var(--gold);">0.0s</strong></span>
+          <span id="progressPercentText" style="color:var(--cyan); font-weight:800;">0% done</span>
         </div>
 
         <div class="progress-wrap">
@@ -1090,12 +1069,12 @@
 
         <div id="cloneReadyCard" class="clone-ready-card">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="font-weight:900; color:#6ee7b7;">✓ Clone Ready!</div>
+            <div style="font-weight:900; color:var(--green);">✓ Clone Ready!</div>
             <span id="copiedToastBadge" class="badge-pill" style="display:none;">✓ Copied!</span>
           </div>
 
           <div class="id-copy-row">
-            <span style="font-size:0.78rem; font-weight:800; color:#6ee7b7;">ID:</span>
+            <span style="font-size:0.78rem; font-weight:800; color:var(--green);">ID:</span>
             <div id="clonedIdDisplay" class="id-value-box selectable-id">--</div>
             <button id="copyClonedIdBtn" class="copy-id-btn" type="button">⧉</button>
           </div>
@@ -1183,52 +1162,18 @@
       </div>
     </section>
 
-    <!-- UPDATED PLANS VIEW (₹149 = 14 DAYS, ₹349 = 30 DAYS) -->
-    <section id="plansMode" class="view-section">
-      <div class="glass-card">
-        <div class="card-top">
-          <h2 class="card-h2">Creator Pass Plans</h2>
-          <span class="badge-pill">Updated Pricing</span>
-        </div>
-
-        <div class="plans-grid">
-          <div class="plan-box">
-            <div style="font-weight:800; font-size:1rem;">14 Days Plan</div>
-            <div class="plan-price">₹149</div>
-            <div class="plan-desc">14 Days Validity • Unlimited Batch Generation • Voice Clone &amp; ID</div>
-            <button class="btn-mini plan-select-btn" data-plan="14 Days Plan (₹149 / 14 Days)" type="button">Select ₹149</button>
-          </div>
-
-          <div class="plan-box featured">
-            <div style="font-weight:800; font-size:1rem; color:#f5d0fe;">30 Days Plan</div>
-            <div class="plan-price">₹349</div>
-            <div class="plan-desc">30 Days Validity • Unlimited Batch Generation • Priority Speed &amp; Clone</div>
-            <button class="btn-cta-pink plan-select-btn" data-plan="30 Days Plan (₹349 / 30 Days)" type="button" style="padding:9px 12px; font-size:0.84rem;">Select ₹349</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="utrInput" class="field-lbl">🧾 Selected Plan &amp; UTR Number</label>
-          <input id="utrInput" type="text" placeholder="Plan chunein aur UTR number likhein..." />
-        </div>
-
-        <button id="submitUtrBtn" class="btn-cta-cyan" type="button">✓ Save Payment Request</button>
-        <div id="planStatusBox" class="status-box">₹149 (14 Days) ya ₹349 (30 Days) plan chunein aur UTR note save karein.</div>
-      </div>
-    </section>
-
     <!-- ACCOUNT VIEW -->
     <section id="accountMode" class="view-section">
       <div class="glass-card">
         <div class="card-top">
-          <h2 class="card-h2">janusia.in Account &amp; Limits</h2>
+          <h2 class="card-h2">Janusia Account &amp; Limits</h2>
           <button id="accountAuthActionBtn" class="btn-mini" type="button">Login / Signup</button>
         </div>
         <div id="accountSummaryBox" class="status-box">
           Status: Guest Mode (500 characters limit). Signup karke email code + Audience verify karein.
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="logoutAccountBtn" class="btn-ghost" type="button" style="display:none;">Logout</button>
+          <a id="mainPlansBtn" class="btn-ghost" href="https://janusia.in/" target="_top" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">💎 Janusia Plans</a>
           <button id="goOwnerFromAccountBtn" class="btn-ghost" type="button">🔒 Open Owner Lock</button>
         </div>
       </div>
@@ -1244,10 +1189,6 @@
       <span>⭐</span>
       <span>Samples</span>
     </button>
-    <button class="b-nav-btn" data-bnav="plansMode" type="button">
-      <span>👑</span>
-      <span>Plans</span>
-    </button>
     <button class="b-nav-btn" data-bnav="accountMode" type="button">
       <span>👤</span>
       <span>Account</span>
@@ -1259,13 +1200,8 @@
       const _ep = ["aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2"];
       const getEndpoint = () => atob(_ep[0]).replace(/\/+$/, "");
 
-      const AUTH_BACKENDS = [
-        "https://janusia-6.th6tfjh.workers.dev",
-        "https://janusia-v6.th6tfjh.workers.dev",
-        "https://janusia-v5.polished-haze-db97.workers.dev"
-      ];
-
-      const OWNER_PASS = "ASHISH1018";
+      const OWNER_PASS_SHA = "9a67a65611ca348922158826aa295e45dd1bce964a384c37ff8ff9bd59a35dfe";
+      const sha256hex = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map((b) => b.toString(16).padStart(2, "0")).join("");
       const FILE_PREFIX = "JNK2|";
       const CIPHER_SALT = "JanuFreeTTS#Ashish1018#2026";
       const GUEST_CHAR_LIMIT = 500;
@@ -1276,8 +1212,6 @@
       let activeTag = "";
       let authToken = "";
       let authUser = null;
-      let authMode = "signup";
-      let pendingSignup = null;
       let myClones = [];
       let lastClonedId = "";
       let lastClonedTitle = "";
@@ -1340,114 +1274,21 @@
         }, 2000);
       }
 
-      function fallbackHash(str) {
-        let h1 = 0xdeadbeef;
-        let h2 = 0x41c6ce57;
-        for (let i = 0; i < str.length; i++) {
-          const ch = str.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 2654435761);
-          h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
-      }
-
-      async function derivePasswordHash(email, pw) {
-        const canonEmail = String(email || "").trim().toLowerCase();
-        try {
-          if (window.crypto && crypto.subtle) {
-            const km = await crypto.subtle.importKey(
-              "raw",
-              new TextEncoder().encode(pw),
-              "PBKDF2",
-              false,
-              ["deriveBits"]
-            );
-            const bits = await crypto.subtle.deriveBits(
-              {
-                name: "PBKDF2",
-                hash: "SHA-256",
-                salt: new TextEncoder().encode("janusia:" + canonEmail),
-                iterations: 150000
-              },
-              km,
-              256
-            );
-            return Array.from(new Uint8Array(bits))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
-          }
-        } catch (_) {}
-        return fallbackHash(canonEmail + "::" + pw).repeat(4);
-      }
-
-      async function callAuthWorker(path, payload) {
-        let cid = "";
-        try {
-          cid = localStorage.getItem("janusia_cid_v1") || ("C" + Math.random().toString(36).slice(2, 10));
-          localStorage.setItem("janusia_cid_v1", cid);
-        } catch (_) {
-          cid = "C" + Math.random().toString(36).slice(2, 10);
-        }
-
-        for (const base of AUTH_BACKENDS) {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 14000);
-          try {
-            const res = await fetch(base + path, {
-              method: "POST",
-              headers: { "content-type": "text/plain;charset=UTF-8" },
-              body: JSON.stringify({ cid, ...payload }),
-              signal: ctrl.signal
-            });
-            clearTimeout(t);
-            const data = await res.json().catch(() => ({}));
-            if (res.status < 500 && data && typeof data.ok === "boolean") {
-              return data;
-            }
-          } catch (_) {
-            clearTimeout(t);
-          }
-        }
-        throw new Error("Auth server se connect nahi ho paya. Thodi der baad try karein.");
-      }
-
       function isUnlimitedUnlocked() {
         return Boolean(authToken && authUser && authUser.email && authUser.verified && authUser.audience);
       }
 
-      function loadAuthSession() {
-        try {
-          authToken = localStorage.getItem("janusia_free_auth_tok") || "";
-          const rawUser = localStorage.getItem("janusia_free_auth_user");
-          authUser = rawUser ? JSON.parse(rawUser) : null;
-        } catch (_) {
-          authToken = "";
-          authUser = null;
-        }
+      /* Login website ka hi use hota hai (alag signup nahi) — parent page se account milta hai */
+      function askParent(msg) { try { if (window.parent && window.parent !== window) window.parent.postMessage(msg, "*"); } catch (_) {} }
+      window.addEventListener("message", (e) => {
+        const d = e.data;
+        if (!d || d.t !== "jn-acct") return;
+        authUser = d.email ? { email: String(d.email), name: String(d.name || d.email.split("@")[0]), audience: "Janusia Account", verified: true } : null;
+        authToken = authUser ? "parent" : "";
         syncLimitAndAccountUI();
-      }
-
-      function saveAuthSession(tok, userObj) {
-        authToken = tok;
-        authUser = userObj;
-        try {
-          localStorage.setItem("janusia_free_auth_tok", tok);
-          localStorage.setItem("janusia_free_auth_user", JSON.stringify(userObj));
-        } catch (_) {}
-        syncLimitAndAccountUI();
-      }
-
-      function clearAuthSession() {
-        authToken = "";
-        authUser = null;
-        try {
-          localStorage.removeItem("janusia_free_auth_tok");
-          localStorage.removeItem("janusia_free_auth_user");
-        } catch (_) {}
-        syncLimitAndAccountUI();
-      }
+      });
+      function loadAuthSession() { askParent({ t: "jn-need-acct" }); syncLimitAndAccountUI(); }
+      function openAuthModal() { askParent({ t: "jn-login" }); setBox("studioStatus", "Login / Signup ke liye Janusia website ka login khul raha hai…", ""); }
 
       function syncLimitAndAccountUI() {
         const unl = isUnlimitedUnlocked();
@@ -1459,8 +1300,7 @@
           $("editorTitleLabel").textContent = "Your Script (♾️ Unlimited Unlocked)";
           $("heroSubText").textContent = `Unlocked (${authUser.audience}) • Unlimited Characters • Fast Batch Engine`;
           $("headerAccountBtn").textContent = `✓ ${authUser.email.split("@")[0]} (Unlimited)`;
-          $("accountAuthActionBtn").textContent = "Verified ✓";
-          $("logoutAccountBtn").style.display = "inline-flex";
+          $("accountAuthActionBtn").textContent = "Logged in ✓";
           $("accountSummaryBox").textContent = `Account: ${authUser.email} | Audience: ${authUser.audience} | Limit: Unlimited Characters (8,000/batch)`;
         } else {
           ta.setAttribute("maxlength", String(GUEST_CHAR_LIMIT));
@@ -1472,185 +1312,14 @@
           $("heroSubText").textContent = "Guest: 500 Chars • Signup + Code + Audience = Unlimited Chars";
           $("headerAccountBtn").textContent = "👤 Login / Signup";
           $("accountAuthActionBtn").textContent = "Login / Signup";
-          $("logoutAccountBtn").style.display = "none";
-          $("accountSummaryBox").textContent = "Status: Guest Mode (500 characters limit). Email OTP + Audience verify karte hi Unlimited characters unlock honge.";
+          $("accountSummaryBox").textContent = "Status: Guest Mode (500 characters limit). Janusia login karte hi Unlimited characters unlock honge.";
         }
         ta.dispatchEvent(new Event("input"));
       }
 
-      function setAuthModalMode(mode) {
-        authMode = mode;
-        pendingSignup = null;
-        document.querySelectorAll("[data-auth-mode]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.authMode === mode);
-        });
-        $("signupNameWrap").style.display = mode === "signup" ? "block" : "none";
-        $("signupAudienceWrap").style.display = mode === "signup" ? "block" : "none";
-        $("authPassWrap").style.display = "block";
-        $("otpVerifyWrap").style.display = "none";
-        $("resendOtpBtn").style.display = "none";
-        $("authEmailInput").readOnly = false;
-        $("authSubmitBtn").textContent = mode === "signup" ? "📨 Send 6-Digit Code" : "🔓 Login & Unlock";
-        setBox(
-          "authModalStatus",
-          mode === "signup"
-            ? "Gmail, Naam, Audience aur Password daalein — email par 6-digit code jayega."
-            : "Apne verified Gmail aur Password se login karein.",
-          ""
-        );
-      }
-
-      function openAuthModal(defaultMode = "signup") {
-        setAuthModalMode(defaultMode);
-        $("authModal").classList.add("show");
-      }
-
-      $("headerAccountBtn").addEventListener("click", () => {
-        if (isUnlimitedUnlocked()) {
-          activateView("accountMode");
-        } else {
-          openAuthModal("signup");
-        }
-      });
-      $("bannerSignupBtn").addEventListener("click", () => openAuthModal("signup"));
-      $("accountAuthActionBtn").addEventListener("click", () => openAuthModal("signup"));
-      $("closeAuthModalBtn").addEventListener("click", () => $("authModal").classList.remove("show"));
-      $("authModal").addEventListener("click", (e) => {
-        if (e.target === $("authModal")) $("authModal").classList.remove("show");
-      });
-      $("logoutAccountBtn").addEventListener("click", clearAuthSession);
-
-      document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
-        btn.addEventListener("click", () => setAuthModalMode(btn.dataset.authMode));
-      });
-
-      $("authForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = $("authEmailInput").value.trim().toLowerCase();
-        const pw = $("authPassInput").value;
-        const name = $("authNameInput").value.trim();
-        const audience = $("authAudienceInput").value.trim();
-
-        if (!/^[a-z0-9._]{3,40}@gmail\.com$/i.test(email)) {
-          setBox("authModalStatus", "Sahi @gmail.com address daalein.", "err");
-          return;
-        }
-
-        $("authSubmitBtn").disabled = true;
-
-        try {
-          if (pendingSignup) {
-            const code = $("authOtpInput").value.replace(/\D/g, "");
-            if (code.length !== 6) {
-              setBox("authModalStatus", "Email par aaya 6-digit code daalein.", "err");
-              return;
-            }
-            setBox("authModalStatus", "Code verify ho raha hai...", "");
-            const vRes = await callAuthWorker("/api/auth/verify", {
-              email: pendingSignup.email,
-              code,
-              audience: pendingSignup.audience
-            });
-            if (!vRes.ok) {
-              setBox("authModalStatus", vRes.message || "Code galat ya expire ho gaya hai.", "err");
-              return;
-            }
-
-            saveAuthSession(vRes.token || ("tok_" + Date.now()), {
-              email: pendingSignup.email,
-              name: pendingSignup.name || email.split("@")[0],
-              audience: pendingSignup.audience,
-              verified: true
-            });
-
-            const verifiedAudience = pendingSignup.audience;
-            pendingSignup = null;
-            $("authModal").classList.remove("show");
-            setBox("studioStatus", `✓ Verified (${verifiedAudience})! Ab Unlimited characters unlock ho gaye hain.`, "ok");
-            return;
-          }
-
-          if (pw.length < 8) {
-            setBox("authModalStatus", "Password kam se kam 8 characters ka rakhein.", "err");
-            return;
-          }
-
-          const pk = await derivePasswordHash(email, pw);
-
-          if (authMode === "signup") {
-            if (!audience) {
-              setBox("authModalStatus", "Audience likhna zaroori hai (jaise: YouTube / Hindi Story).", "err");
-              return;
-            }
-            setBox("authModalStatus", "6-digit verification code bheja ja raha hai...", "");
-            const sRes = await callAuthWorker("/api/auth/signup", {
-              email,
-              pk,
-              name: name || email.split("@")[0],
-              audience
-            });
-            if (!sRes.ok) {
-              setBox("authModalStatus", sRes.message || "Code nahi bhej paaye.", "err");
-              return;
-            }
-
-            pendingSignup = { email, pk, name: name || email.split("@")[0], audience };
-            $("authEmailInput").readOnly = true;
-            $("signupNameWrap").style.display = "none";
-            $("signupAudienceWrap").style.display = "none";
-            $("authPassWrap").style.display = "none";
-            $("otpVerifyWrap").style.display = "block";
-            $("resendOtpBtn").style.display = "inline-flex";
-            $("authSubmitBtn").textContent = "✓ Verify Code & Unlock Unlimited";
-            setBox("authModalStatus", `📧 ${email} par 6-digit code bhej diya gaya hai (Inbox/Spam check karein).`, "ok");
-            $("authOtpInput").focus();
-          } else {
-            setBox("authModalStatus", "Login ho raha hai...", "");
-            const lRes = await callAuthWorker("/api/auth/login", { email, pk });
-            if (!lRes.ok) {
-              setBox("authModalStatus", lRes.message || "Login fail. Email/Password check karein.", "err");
-              return;
-            }
-            const savedAud =
-              (lRes.account && (lRes.account.audience || (lRes.account.profile && lRes.account.profile.platform))) ||
-              "Creator";
-            saveAuthSession(lRes.token, {
-              email,
-              name: (lRes.account && lRes.account.name) || email.split("@")[0],
-              audience: savedAud,
-              verified: true
-            });
-            $("authModal").classList.remove("show");
-            setBox("studioStatus", "✓ Welcome back! Unlimited characters active hain.", "ok");
-          }
-        } catch (err) {
-          setBox("authModalStatus", err.message, "err");
-        } finally {
-          $("authSubmitBtn").disabled = false;
-        }
-      });
-
-      $("resendOtpBtn").addEventListener("click", async () => {
-        if (!pendingSignup) return;
-        $("resendOtpBtn").disabled = true;
-        try {
-          const r = await callAuthWorker("/api/auth/signup", {
-            email: pendingSignup.email,
-            pk: pendingSignup.pk,
-            name: pendingSignup.name,
-            audience: pendingSignup.audience
-          });
-          setBox(
-            "authModalStatus",
-            r.ok ? "📧 Naya 6-digit code bhej diya gaya hai." : (r.message || "Dobara bhejne mein dikkat aayi."),
-            r.ok ? "ok" : "err"
-          );
-        } catch (err) {
-          setBox("authModalStatus", err.message, "err");
-        } finally {
-          $("resendOtpBtn").disabled = false;
-        }
-      });
+      $("headerAccountBtn").addEventListener("click", () => { if (isUnlimitedUnlocked()) activateView("accountMode"); else openAuthModal(); });
+      $("bannerSignupBtn").addEventListener("click", openAuthModal);
+      $("accountAuthActionBtn").addEventListener("click", openAuthModal);
 
       function xorStream(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
@@ -1761,9 +1430,8 @@
 
       async function checkDirectNetwork() {
         const vpnList = [
-          "vpn", "proxy", "tor", "hosting", "datacenter", "cloud",
-          "nordvpn", "expressvpn", "surfshark", "proton", "windscribe",
-          "mullvad", "ipvanish", "cyberghost", "hotspot", "tunnelbear",
+          "vpn", "nordvpn", "expressvpn", "surfshark", "windscribe",
+          "mullvad", "ipvanish", "cyberghost", "tunnelbear",
           "purevpn", "urbanvpn", "browsec", "psiphon", "wireguard", "openvpn"
         ];
         try {
@@ -1771,7 +1439,7 @@
           if (r.ok) {
             const d = await r.json();
             const org = `${d.connection?.org || ""} ${d.connection?.isp || ""} ${d.connection?.domain || ""}`.toLowerCase();
-            const bad = Boolean(d.security?.proxy || d.security?.vpn || d.security?.tor || d.security?.hosting);
+            const bad = Boolean(d.security?.proxy || d.security?.vpn || d.security?.tor);
             if (bad || vpnList.some((w) => org.includes(w))) {
               $("vpnOverlay").classList.add("show");
               $("netChip").textContent = "⛔ Network: VPN Blocked";
@@ -1787,6 +1455,8 @@
       }
 
       function refreshKeyChips() {
+        const cb = $("connBadge");
+        if (cb) { const live = activeKey && activeExpMs && Date.now() <= activeExpMs; cb.textContent = live ? "✓ Connected" : "Not connected"; }
         if (!activeKey || !activeExpMs) {
           $("keyChip").textContent = "⚠️ Key: Not Loaded";
           $("keyChip").className = "status-chip warn";
@@ -1884,8 +1554,9 @@
           activeKey = pkg.key;
           activeExpMs = endTs;
           activeTag = pkg.tag || "JANUSIA-PASS";
+          try { localStorage.setItem("jn_ftts_keyfile", (await f.text()).trim()); } catch (_) {}
           refreshKeyChips();
-          setBox("studioStatus", `Key active! Valid till ${pkg.exp}.`, "ok");
+          setBox("studioStatus", `Connected! Key active, valid till ${pkg.exp}.`, "ok");
         } catch (err) {
           activeKey = "";
           activeExpMs = 0;
@@ -2028,7 +1699,8 @@
         $("audioResultBox").style.display = "none";
 
         const chunks = splitIntoBlocks(fullText, CHUNK_SIZE);
-        const fmt = $("formatSelect").value;
+        let fmt = $("formatSelect").value;
+        if (chunks.length > 1 && fmt !== "mp3") { fmt = "mp3"; $("formatSelect").value = "mp3"; }
         const speed = $("speedSelect").value === "balanced" ? "balanced" : "normal";
         const refId = $("voiceIdField").value.trim();
         const lang = $("langSelect").value;
@@ -2039,63 +1711,47 @@
         setBox("studioStatus", `Generating ${fullText.length.toLocaleString()} characters...`, "");
 
         try {
-          for (let i = 0; i < chunks.length; i++) {
-            const payload = {
-              text: chunks[i],
-              format: fmt,
-              normalize: true,
-              latency: speed
-            };
+          const results = new Array(chunks.length);
+          let done = 0, nextIdx = 0, failed = null;
+          const part = async (i) => {
+            const payload = { text: chunks[i], format: fmt, normalize: true, latency: speed };
             if (refId) payload.reference_id = refId;
-            if (lang && lang !== "auto" && lang !== "hinglish") {
-              payload.language = lang;
-            }
-
-            setProgress(
-              ((i + 0.3) / chunks.length) * 100,
-              `Generating part ${i + 1} of ${chunks.length}...`,
-              `${i} / ${chunks.length} parts`
-            );
-
-            const resp = await fetch(`${getEndpoint()}/v1/tts`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${activeKey}`,
-                "Accept": "*/*"
-              },
-              body: JSON.stringify(payload),
-              signal: abortCtrl.signal
-            });
-
-            if (!resp.ok) {
-              let errMsg = `HTTP ${resp.status}`;
+            if (lang && lang !== "auto" && lang !== "hinglish") payload.language = lang;
+            let lastErr = null;
+            for (let attempt = 0; attempt < 3; attempt++) {
+              if (failed) return;
               try {
-                const j = await resp.json();
-                errMsg = j.message || j.detail || JSON.stringify(j);
-              } catch (_) {
-                const t = await resp.text();
-                if (t) errMsg = t.slice(0, 240);
+                const resp = await fetch(`${getEndpoint()}/v1/tts`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Authorization": `Bearer ${activeKey}`, "Accept": "*/*" },
+                  body: JSON.stringify(payload),
+                  signal: abortCtrl.signal
+                });
+                if (!resp.ok) {
+                  let errMsg = `HTTP ${resp.status}`;
+                  try { const j = await resp.json(); errMsg = j.message || j.detail || JSON.stringify(j); } catch (_) {}
+                  const e = new Error(errMsg); e.retry = resp.status >= 500 || resp.status === 429; throw e;
+                }
+                const ct = resp.headers.get("content-type") || "";
+                if (ct.includes("application/json")) { const j = await resp.json(); const e = new Error(j.message || j.detail || "Unexpected JSON response."); e.retry = false; throw e; }
+                const blob = await resp.blob();
+                if (!blob || blob.size === 0) { const e = new Error(`Empty audio on part ${i + 1}.`); e.retry = true; throw e; }
+                results[i] = blob; done++;
+                setProgress((done / chunks.length) * 100, `Completed ${done} of ${chunks.length} parts`, `${done} / ${chunks.length} parts`);
+                return;
+              } catch (e) {
+                if (e.name === "AbortError") throw e;
+                lastErr = e;
+                if (e.retry === false) break;
+                await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
               }
-              throw new Error(errMsg);
             }
-
-            const ct = resp.headers.get("content-type") || "";
-            if (ct.includes("application/json")) {
-              const j = await resp.json();
-              throw new Error(j.message || j.detail || "Unexpected JSON response.");
-            }
-
-            const blob = await resp.blob();
-            if (!blob || blob.size === 0) throw new Error(`Empty audio on part ${i + 1}.`);
-            collectedBlobs.push(blob);
-
-            setProgress(
-              ((i + 1) / chunks.length) * 100,
-              `Completed part ${i + 1} of ${chunks.length}`,
-              `${i + 1} / ${chunks.length} parts`
-            );
-          }
+            failed = lastErr || new Error("Part generate nahi hua.");
+          };
+          const worker = async () => { while (!failed && nextIdx < chunks.length) { const i = nextIdx++; await part(i); } };
+          await Promise.all(Array.from({ length: Math.min(3, chunks.length) }, worker));
+          if (failed) throw failed;
+          results.forEach((b) => collectedBlobs.push(b));
 
           const finalBlob = new Blob(collectedBlobs, { type: collectedBlobs[0]?.type || `audio/${fmt}` });
           clearAudioUrl();
@@ -2145,6 +1801,11 @@
           setBox("cloneErrBox", "Voice Name aur Sample Audio File dono zaroori hain.", "err");
           return;
         }
+        if (file.size > 20 * 1024 * 1024) {
+          $("cloneErrBox").style.display = "block";
+          setBox("cloneErrBox", "Sample audio 20 MB se chhota rakhein (10–60 second ka saaf audio best hai).", "err");
+          return;
+        }
         if (file.size === 0) {
           $("cloneErrBox").style.display = "block";
           setBox("cloneErrBox", "Sample audio file empty hai.", "err");
@@ -2164,6 +1825,7 @@
           fd.append("train_mode", "fast");
           if (transcript) fd.append("texts", transcript);
 
+          $("runCloneBtn").disabled = true;
           const resp = await fetch(`${getEndpoint()}/model`, {
             method: "POST",
             headers: {
@@ -2205,7 +1867,7 @@
         } catch (err) {
           $("cloneErrBox").style.display = "block";
           setBox("cloneErrBox", `Clone error: ${err.message}`, "err");
-        }
+        } finally { $("runCloneBtn").disabled = false; }
       });
 
       $("copyClonedIdBtn").addEventListener("click", async () => {
@@ -2226,8 +1888,10 @@
         setBox("studioStatus", `Selected "${lastClonedTitle}" (${lastClonedId})`, "ok");
       });
 
-      function unlockOwner() {
-        if ((($("ownerPasswordInput").value || "").trim()) === OWNER_PASS) {
+      async function unlockOwner() {
+        let ok = false;
+        try { ok = (await sha256hex(($("ownerPasswordInput").value || "").trim())) === OWNER_PASS_SHA; } catch (_) {}
+        if (ok) {
           $("ownerGateCard").style.display = "none";
           $("ownerKeyCreatorCard").style.display = "grid";
           $("ownerPasswordInput").value = "";
@@ -2286,28 +1950,20 @@
         });
       });
 
-      document.querySelectorAll(".plan-select-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          $("utrInput").value = `${b.dataset.plan} — UTR: `;
-          $("utrInput").focus();
-          setBox("planStatusBox", `Selected ${b.dataset.plan}. UTR likh kar save karein.`, "ok");
-        });
-      });
-
-      $("submitUtrBtn").addEventListener("click", () => {
-        const v = $("utrInput").value.trim();
-        if (!v) {
-          setBox("planStatusBox", "Plan aur UTR details likhein.", "err");
-          return;
-        }
-        try {
-          localStorage.setItem("janusia_utr_note", v);
-        } catch (_) {}
-        setBox("planStatusBox", `✓ Saved: ${v}`, "ok");
-      });
-
       $("recheckConnBtn").addEventListener("click", checkDirectNetwork);
 
+      function restoreKey() {
+        try {
+          const raw = localStorage.getItem("jn_ftts_keyfile"); if (!raw) return;
+          const pkg = unpackJkey(raw), endTs = new Date(`${pkg.exp}T23:59:59.999`).getTime();
+          if (Number.isNaN(endTs) || Date.now() > endTs) { localStorage.removeItem("jn_ftts_keyfile"); return; }
+          activeKey = pkg.key; activeExpMs = endTs; activeTag = pkg.tag || "JANUSIA-PASS";
+          $("keyFileNameLabel").textContent = "Saved key file (auto connected)";
+        } catch (_) { try { localStorage.removeItem("jn_ftts_keyfile"); } catch (__) {} }
+      }
+      restoreKey();
+      window.addEventListener("storage", () => { restoreKey(); refreshKeyChips(); });
+      try { if (window.parent !== window) document.body.classList.add("embedded"); } catch (_) {}
       checkDirectNetwork();
       refreshKeyChips();
       loadSavedClones();

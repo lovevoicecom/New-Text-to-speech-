@@ -1,0 +1,2284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Janusia Studio — AI Voice, Clone &amp; Transcribe</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #060a14;
+      --panel: #0d1526;
+      --panel-2: #142038;
+      --panel-3: #1b2b4a;
+      --line: rgba(148, 163, 184, 0.2);
+      --line-hi: rgba(56, 189, 248, 0.55);
+      --txt: #f8fafc;
+      --mut: #94a3b8;
+      --acc: #0284c7;
+      --acc-2: #38bdf8;
+      --vio: #7c3aed;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+
+    body[data-theme="violet-pro"] {
+      --bg: #090616;
+      --panel: #140d2b;
+      --panel-2: #1f1442;
+      --panel-3: #2b1c5c;
+      --line: rgba(167, 139, 250, 0.24);
+      --line-hi: rgba(192, 132, 252, 0.6);
+      --acc: #7c3aed;
+      --acc-2: #a855f7;
+    }
+
+    body[data-theme="emerald-pro"] {
+      --bg: #04100d;
+      --panel: #0a1f1a;
+      --panel-2: #103028;
+      --panel-3: #174539;
+      --line: rgba(52, 211, 153, 0.22);
+      --line-hi: rgba(16, 185, 129, 0.6);
+      --acc: #059669;
+      --acc-2: #34d399;
+    }
+
+    body[data-theme="light-pro"] {
+      --bg: #eef2f7;
+      --panel: #ffffff;
+      --panel-2: #e2e8f0;
+      --panel-3: #cbd5e1;
+      --line: rgba(15, 23, 42, 0.16);
+      --line-hi: rgba(2, 132, 199, 0.55);
+      --txt: #0f172a;
+      --mut: #475569;
+      --acc: #0284c7;
+      --acc-2: #0369a1;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--txt);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Animated Motion Layer */
+    .fx-layer {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .fx-orb {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.16;
+      animation: orbMove 12s ease-in-out infinite alternate;
+    }
+    .fx-orb.o1 {
+      width: 260px; height: 260px;
+      top: -60px; left: -50px;
+      background: var(--acc-2);
+    }
+    .fx-orb.o2 {
+      width: 300px; height: 300px;
+      bottom: -80px; right: -60px;
+      background: var(--vio);
+      animation-delay: -5s;
+    }
+    body[data-motion="off"] .fx-orb {
+      animation: none !important;
+      opacity: 0.05;
+    }
+    @keyframes orbMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(28px, 20px); }
+    }
+
+    /* Permanent VPN Block Wall */
+    .vpn-wall {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 99999;
+      background: #05070e;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+    .vpn-card {
+      max-width: 420px;
+      width: 100%;
+      background: #190914;
+      border: 1px solid rgba(239, 68, 68, 0.7);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--acc), var(--vio));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .topbar-user {
+      font-size: 12px;
+      color: var(--mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 165px;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ibtn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--txt);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .ibtn:active { transform: scale(0.96); }
+    .ibtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Auth Gate Screen (Login / Signup / Forgot Password) */
+    .auth-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 450px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--mut);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .auth-tab.active {
+      background: var(--acc);
+      color: #fff;
+      border-color: var(--acc);
+    }
+
+    /* Drawer */
+    .drawer-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(2, 6, 23, 0.75);
+      z-index: 70;
+      display: flex;
+    }
+    .drawer-box {
+      width: 280px;
+      max-width: 85vw;
+      height: 100%;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nav-btn {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mut);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn.active {
+      background: var(--panel-2);
+      color: var(--txt);
+      border-color: var(--line-hi);
+    }
+
+    /* Layout & Cards */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--mut);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--txt);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .btn {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--txt);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pri { background: var(--acc); border-color: var(--acc); color: #fff; }
+    .btn-ok { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #34d399; }
+    .btn-bad { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+
+    .fmt-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--mut);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fmt-btn.active { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+    .ad-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-hi);
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--acc), var(--ok));
+      transition: width 0.2s linear;
+    }
+
+    .metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .voice-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .voice-item.selected {
+      border-color: var(--acc-2);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .notice {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      word-break: break-word;
+    }
+    .notice.err {
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(127, 29, 29, 0.28);
+      color: #fecaca;
+    }
+    .notice.ok {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(6, 78, 59, 0.28);
+      color: #a7f3d0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .row-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--mut);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--acc);
+      color: #fff;
+      border-color: var(--acc);
+    }
+
+    .tag-ok {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-bad {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.22);
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body data-theme="dark-studio" data-motion="on">
+  <!-- PERMANENT VPN BLOCK WALL -->
+  <div id="vpnWall" class="vpn-wall hidden">
+    <div class="vpn-card">
+      <div style="font-size:30px;margin-bottom:8px;">🚫</div>
+      <h2 style="font-size:18px;margin-bottom:8px;color:#f87171;">VPN Detected — Access Permanently Blocked</h2>
+      <p style="font-size:13px;color:#cbd5e1;">
+        VPN, proxy, or masked tunnel connections are blocked on Janusia Studio. Turn off VPN and open on your direct connection.
+      </p>
+    </div>
+  </div>
+
+  <!-- BACKGROUND MOTION -->
+  <div class="fx-layer">
+    <div class="fx-orb o1"></div>
+    <div class="fx-orb o2"></div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="ibtn hidden" id="btnMenu" type="button">☰</button>
+      <span class="brand-badge">JANUSIA</span>
+      <div style="min-width:0;">
+        <div class="topbar-title" id="hdrTitle">Account Gate</div>
+        <div class="topbar-user" id="hdrEmail">Not signed in</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="ibtn hidden" id="btnRefreshTop" type="button" title="Refresh">↻</button>
+      <button class="ibtn hidden" id="btnLogoutTop" type="button" title="Logout">⎋</button>
+    </div>
+  </header>
+
+  <!-- AUTH GATE (SIGN UP / LOGIN / FORGOT PASSWORD) -->
+  <section id="authGate" class="auth-shell">
+    <div class="card">
+      <h1 class="h1">Janusia Studio Account</h1>
+      <p class="sub">Create your account once with password and stay signed in across reloads.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignup" type="button">Sign Up</button>
+        <button class="auth-tab" id="tabLogin" type="button">Login</button>
+        <button class="auth-tab" id="tabForgot" type="button">Forgot Password</button>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <div id="formSignup">
+        <label for="suName">Full Name</label>
+        <input id="suName" type="text" placeholder="Enter your name" style="margin-bottom:10px;" />
+
+        <label for="suEmail">Email / Gmail</label>
+        <input id="suEmail" type="email" placeholder="you@gmail.com" style="margin-bottom:10px;" />
+
+        <label for="suPass">Create Password (min 6 chars)</label>
+        <input id="suPass" type="password" placeholder="Create password" style="margin-bottom:10px;" />
+
+        <label for="suPass2">Confirm Password</label>
+        <input id="suPass2" type="password" placeholder="Confirm password" style="margin-bottom:10px;" />
+
+        <label for="suRef">Referral Code (Optional — gives referrer +25 💎)</label>
+        <input id="suRef" type="text" placeholder="e.g. JAN-XXXXXX" style="margin-bottom:12px;" />
+
+        <button class="btn btn-pri" id="btnDoSignup" type="button" style="width:100%;">Create Account &amp; Enter Studio</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="formLogin" class="hidden">
+        <label for="liEmail">Email / Gmail</label>
+        <input id="liEmail" type="email" placeholder="you@gmail.com" style="margin-bottom:10px;" />
+
+        <label for="liPass">Password</label>
+        <input id="liPass" type="password" placeholder="Enter your password" style="margin-bottom:12px;" />
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-pri" id="btnDoLogin" type="button" style="flex:1;">Login to Studio</button>
+          <button class="btn btn-sm" id="btnGoForgot" type="button">Forgot Password?</button>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD WITH VERIFICATION CODE -->
+      <div id="formForgot" class="hidden">
+        <label for="fpEmail">Registered Email / Gmail</label>
+        <input id="fpEmail" type="email" placeholder="you@gmail.com" style="margin-bottom:10px;" />
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button class="btn btn-pri btn-sm" id="btnSendResetCode" type="button" style="flex:1;">Send Verification Code</button>
+          <a class="btn btn-sm" id="fpCustomVerifyLink" href="#verify-code" target="_blank" rel="noopener noreferrer">Open Code Link</a>
+        </div>
+
+        <label for="fpCode">Verification Code</label>
+        <input id="fpCode" type="text" placeholder="Enter 6-digit verification code" style="margin-bottom:10px;" />
+
+        <label for="fpNewPass">New Password (min 6 chars)</label>
+        <input id="fpNewPass" type="password" placeholder="Set new password" style="margin-bottom:12px;" />
+
+        <button class="btn btn-ok" id="btnConfirmReset" type="button" style="width:100%;">Verify Code &amp; Reset Password</button>
+      </div>
+
+      <div id="authStatusMsg" class="notice hidden"></div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL (SHOWN ONLY AFTER LOGIN / SIGNUP) -->
+  <div id="appShell" class="hidden">
+    <!-- DRAWER -->
+    <div id="drawerBg" class="drawer-bg hidden">
+      <div class="drawer-box">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px;">
+            <strong>Janusia Studio</strong>
+            <button class="ibtn" id="btnCloseMenu" type="button">✕</button>
+          </div>
+
+          <button class="nav-btn active" data-view="studio" type="button">🎙️ Studio</button>
+          <button class="nav-btn" data-view="clone" type="button">🧬 Voice Clone</button>
+          <button class="nav-btn" data-view="transcribe" type="button">📝 Transcribe</button>
+          <button class="nav-btn" data-view="splitter" type="button">✂️ Text Splitter</button>
+          <button class="nav-btn" data-view="history" type="button">🕒 History</button>
+          <button class="nav-btn" data-view="rewards" type="button">💎 Rewards &amp; Refer</button>
+          <button class="nav-btn" data-view="leaderboard" type="button">🏆 Leaderboard</button>
+          <button class="nav-btn" data-view="plans" type="button">💳 Plans &amp; Pass</button>
+          <button class="nav-btn" data-view="owner" type="button">🛡️ Owner</button>
+
+          <div class="card" style="margin-top:10px;padding:10px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:3px;">✨ Partner Ad (+1 💎)</div>
+            <div style="font-size:11px;color:var(--mut);margin-bottom:8px;">30s stay • Early back = 0 💎 • 5s cooldown</div>
+            <button class="btn btn-pri btn-sm" id="btnDrawerWatch" type="button" style="width:100%;">▶ Watch Ad (+1 💎)</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;padding:10px;font-size:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="color:var(--mut);">Diamonds</span>
+            <strong class="mono" id="drwDiamonds">0 💎</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="color:var(--mut);">Credits</span>
+            <strong class="mono" id="drwChars">0 chars</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--mut);">Pass</span>
+            <strong id="drwPass" style="color:var(--ok);">Free</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL ANTI-BYPASS / STATUS BAR -->
+    <div class="wrap" style="padding-bottom:0;">
+      <div id="globalNotice" class="notice hidden"></div>
+    </div>
+
+    <!-- VIEW 1: STUDIO -->
+    <main id="view-studio" class="wrap">
+      <div class="ad-strip">
+        <div>
+          <div style="font-size:13px;font-weight:700;">✨ Janusia Reward Ad</div>
+          <div style="font-size:12px;color:var(--mut);">Stay on partner tab full 30s to unlock Claim (+1 💎) • Early return = 0 💎</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn btn-pri btn-sm" id="btnTopWatch" type="button">▶ Watch Ad (+1 💎)</button>
+          <button class="btn btn-ok btn-sm" id="btnTopClaim" type="button" disabled>🎁 Claim (+1 💎)</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:11px 12px;">
+        <div class="grid-2">
+          <div>
+            <label for="selTheme">Theme</label>
+            <select id="selTheme">
+              <option value="dark-studio">Dark Studio</option>
+              <option value="violet-pro">Midnight Violet</option>
+              <option value="emerald-pro">Emerald Studio</option>
+              <option value="light-pro">Daylight Pro</option>
+            </select>
+          </div>
+          <div>
+            <label for="selMotion">Motion Graphics</label>
+            <select id="selMotion">
+              <option value="on">Motion ON</option>
+              <option value="off">Motion OFF</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="h1">Ultra-Fast Voice Generation</h1>
+      <p class="sub">Parallel chunk synthesis with live % progress, seconds counter, and single audio download.</p>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong>Script Text</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnPasteScript" type="button">📋 Paste</button>
+            <button class="btn btn-sm" id="btnClearScript" type="button">✕ Clear</button>
+            <button class="fmt-btn active" id="btnFmtMp3" type="button">MP3</button>
+            <button class="fmt-btn" id="btnFmtWav" type="button">WAV</button>
+          </div>
+        </div>
+
+        <textarea id="scriptInput" placeholder="Paste short or long script here..."></textarea>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="genProgressBar"></div>
+        </div>
+
+        <div class="metrics-row">
+          <span class="pill mono"><span id="mChars">0</span> chars</span>
+          <span class="pill mono">Done: <strong id="mPct">0%</strong></span>
+          <span class="pill mono">Chunks: <strong id="mChunks">0/0</strong></span>
+          <span class="pill mono">Time: <strong id="mTime">0.0s</strong></span>
+          <span class="pill mono">ETA: <strong id="mEta">--</strong></span>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-pri" id="btnGenStart" type="button" style="flex:1;">⚡ Fast Generate</button>
+          <button class="btn btn-bad" id="btnGenStop" type="button" disabled>⏹ Stop</button>
+        </div>
+
+        <div id="genStatus" class="notice">Ready • Cloudflare Worker multi-key pool active.</div>
+
+        <div id="genAudioBox" class="hidden" style="margin-top:10px;">
+          <audio id="genAudioEl" controls style="width:100%;"></audio>
+          <div style="margin-top:8px;">
+            <a id="genDownloadLink" class="btn btn-ok btn-sm" download="janusia-voice.mp3">⬇ Download Single Audio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="selModel">Voice Engine Model</label>
+            <select id="selModel">
+              <option value="s3-pro-free">Janusia S3 Pro</option>
+              <option value="s2.1-pro-free">Janusia S2.1 Pro</option>
+              <option value="s1">Janusia S1 Ultra-Fast</option>
+            </select>
+          </div>
+          <div>
+            <label for="customVoiceId">Custom / Cloned Voice ID (Optional)</label>
+            <input id="customVoiceId" type="text" placeholder="Paste cloned voice model ID" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Preset Voices</label>
+          <div id="presetList">
+            <div class="voice-item selected" data-voice="Hank">
+              <div><strong>Hank</strong> <span style="font-size:12px;color:var(--mut);">• Deep Narrative</span></div>
+              <span class="mono" style="font-size:12px;color:var(--acc-2);">Selected</span>
+            </div>
+            <div class="voice-item" data-voice="Rudra">
+              <div><strong>Rudra</strong> <span style="font-size:12px;color:var(--mut);">• Warm Storytelling</span></div>
+              <span class="mono" style="font-size:12px;color:var(--mut);">Select</span>
+            </div>
+            <div class="voice-item" data-voice="Harsh">
+              <div><strong>Harsh</strong> <span style="font-size:12px;color:var(--mut);">• Crisp Broadcast</span></div>
+              <span class="mono" style="font-size:12px;color:var(--mut);">Select</span>
+            </div>
+            <div class="voice-item" data-voice="Antoni">
+              <div><strong>Antoni</strong> <span style="font-size:12px;color:var(--mut);">• Calm Conversational</span></div>
+              <span class="mono" style="font-size:12px;color:var(--mut);">Select</span>
+            </div>
+            <div class="voice-item" data-voice="Viraj">
+              <div><strong>Viraj</strong> <span style="font-size:12px;color:var(--mut);">• Documentary</span></div>
+              <span class="mono" style="font-size:12px;color:var(--mut);">Select</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <label>My Saved Cloned Voices</label>
+          <div id="studioClonedList" style="font-size:13px;color:var(--mut);">No cloned voices saved yet.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: VOICE CLONE -->
+    <section id="view-clone" class="wrap hidden">
+      <h1 class="h1">Voice Clone</h1>
+      <p class="sub">Clone a voice via Cloudflare Worker (2 💎 or Active Pass).</p>
+      <div class="card">
+        <label for="cloneTitle">Voice Name</label>
+        <input id="cloneTitle" type="text" placeholder="e.g. Hindi Katha Voice" style="margin-bottom:10px;" />
+
+        <label for="cloneFile">Audio Sample (MP3 / WAV / M4A / OGG)</label>
+        <input id="cloneFile" type="file" accept="audio/*" style="margin-bottom:12px;" />
+
+        <button class="btn btn-pri" id="btnDoClone" type="button" style="width:100%;">🧬 Clone Voice</button>
+        <div id="cloneStatus" class="notice">Ready to clone audio sample.</div>
+      </div>
+      <div class="card">
+        <label>Saved Cloned Voices</label>
+        <div id="cloneTabList" style="font-size:13px;color:var(--mut);">No cloned voices yet.</div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRANSCRIBE -->
+    <section id="view-transcribe" class="wrap hidden">
+      <h1 class="h1">Audio Transcription</h1>
+      <p class="sub">Transcribe audio/video into text via Cloudflare Worker (2 💎 or Active Pass).</p>
+      <div class="card">
+        <label for="trFile">Audio / Video File</label>
+        <input id="trFile" type="file" accept="audio/*,video/*" style="margin-bottom:10px;" />
+
+        <label for="trLang">Language (Optional, e.g. hi, en)</label>
+        <input id="trLang" type="text" placeholder="Auto-detect" style="margin-bottom:12px;" />
+
+        <button class="btn btn-pri" id="btnDoTranscribe" type="button" style="width:100%;">📝 Transcribe</button>
+        <div id="trResult" class="notice">Transcript text will appear here.</div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SPLITTER -->
+    <section id="view-splitter" class="wrap hidden">
+      <h1 class="h1">Smart Text Splitter</h1>
+      <p class="sub">Splits long text into 1,950–2,000 char chunks cleanly.</p>
+      <div class="card">
+        <textarea id="spInput" placeholder="Paste long text here..."></textarea>
+        <div class="grid-2" style="margin-top:10px;align-items:end;">
+          <div>
+            <label for="spSize">Chars per Part (Default 2000)</label>
+            <input id="spSize" type="number" min="500" max="60000" value="2000" />
+          </div>
+          <button class="btn btn-pri" id="btnDoSplit" type="button">✂️ Split Now</button>
+        </div>
+        <div id="spOutput" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: HISTORY -->
+    <section id="view-history" class="wrap hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <h1 class="h1">7-Day History</h1>
+        <button class="btn btn-bad btn-sm" id="btnClearHist" type="button">🗑 Clear</button>
+      </div>
+      <div class="card" id="histList">No history yet.</div>
+    </section>
+
+    <!-- VIEW 6: REWARDS & REFERRAL -->
+    <section id="view-rewards" class="wrap hidden">
+      <h1 class="h1">Rewards &amp; Referral (+25 💎)</h1>
+      <p class="sub">Full 30s ad stay = +1 💎 (early back = 0 💎, 5s cooldown). Referral signup = +25 💎.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size:12px;color:var(--mut);">Diamonds</div>
+          <div class="mono" style="font-size:22px;font-weight:700;" id="rewDiamonds">0 💎</div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;color:var(--mut);">Redeemed Voice Chars</div>
+          <div class="mono" style="font-size:22px;font-weight:700;" id="rewChars">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-pri" id="btnRewWatch" type="button">▶ Watch Ad (+1 💎)</button>
+          <button class="btn btn-ok" id="btnRewClaim" type="button" disabled>🎁 Claim (+1 💎)</button>
+          <button class="btn" id="btnRewDaily" type="button">⚡ Daily (+5 💎)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="refLinkBox">Your Referral Link (+25 💎 per valid new user)</label>
+        <div style="display:flex;gap:8px;">
+          <input id="refLinkBox" type="text" readonly class="mono" />
+          <button class="btn btn-pri btn-sm" id="btnCopyRef" type="button">Copy</button>
+        </div>
+        <div class="notice" id="refStatsBox">Referrals: 0 • Earned: 0 💎</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:6px;">Redeem 30 💎 → 25,200 Chars</div>
+          <button class="btn btn-pri" id="btnRedeem30" type="button" style="width:100%;">Redeem 30 💎</button>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:6px;">Redeem 45 💎 → 60,000 Chars</div>
+          <button class="btn btn-pri" id="btnRedeem45" type="button" style="width:100%;">Redeem 45 💎</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: LEADERBOARD -->
+    <section id="view-leaderboard" class="wrap hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <div>
+          <h1 class="h1">Live Leaderboard</h1>
+          <p class="sub" style="margin-bottom:0;">Cloudflare Worker + Local rankings • 9:30 AM IST reset.</p>
+        </div>
+        <button class="btn btn-sm" id="btnLbRefresh" type="button">↻ Refresh</button>
+      </div>
+
+      <div class="tabs-row">
+        <button class="tab-btn active" id="btnLbDaily" type="button">Daily</button>
+        <button class="tab-btn" id="btnLbWeekly" type="button">Weekly</button>
+      </div>
+
+      <div class="card" id="lbMeBox">Rank: #1</div>
+      <div class="card" id="lbListBox">Loading leaderboard...</div>
+    </section>
+
+    <!-- VIEW 8: PLANS & PASS -->
+    <section id="view-plans" class="wrap hidden">
+      <h1 class="h1">Plans &amp; Pass</h1>
+      <p class="sub">UPI: <strong class="mono">Q442191271@ybl</strong> (Mrs. Sangita Devi)</p>
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input id="utrInput" type="text" maxlength="12" placeholder="12-digit UTR" />
+          <button class="btn btn-ok" id="btnSendUtr" type="button">Submit 12-Digit UTR</button>
+        </div>
+        <div class="grid-2">
+          <input id="passCodeInput" type="text" placeholder="Pass Code" />
+          <button class="btn btn-pri" id="btnApplyPass" type="button">Activate Pass</button>
+        </div>
+        <div id="plansStatus" class="notice">Ready.</div>
+      </div>
+      <div class="card" id="utrListBox">No UTR submitted yet.</div>
+    </section>
+
+    <!-- VIEW 9: OWNER CONSOLE -->
+    <section id="view-owner" class="wrap hidden">
+      <div id="ownerLockCard" class="card">
+        <h1 class="h1">Owner Console</h1>
+        <p class="sub">Enter owner password to manage users (Block/Unblock), API keys pool, and worker URL.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="ownerPwdInput" type="password" placeholder="Owner password" style="max-width:240px;" />
+          <button class="btn btn-pri" id="btnOwnerUnlock" type="button">Unlock</button>
+        </div>
+        <div id="ownerErr" class="notice err hidden"></div>
+      </div>
+
+      <div id="ownerDash" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h1 class="h1">Owner Controls</h1>
+          <button class="btn btn-sm" id="btnOwnerLock" type="button">🔒 Lock</button>
+        </div>
+
+        <div class="card">
+          <label for="ownerWorkerInput">Cloudflare Worker URL</label>
+          <input id="ownerWorkerInput" type="text" style="margin-bottom:8px;" />
+          <label for="ownerKeysInput">Fish Audio API Keys (one per line or comma separated)</label>
+          <textarea id="ownerKeysInput" style="min-height:95px;margin-bottom:8px;"></textarea>
+          <button class="btn btn-ok btn-sm" id="btnSaveOwnerCfg" type="button">Save Worker &amp; Keys</button>
+        </div>
+
+        <div class="card">
+          <label>Users (Block / Unblock)</label>
+          <div id="ownerUsersBox">No users yet.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Configure your custom verification-code link URL here if needed:
+    var CUSTOM_VERIFY_LINK = "https://freevoice.adssetup.workers.dev/health";
+
+    var _AD_SLOTS = [
+      "https://asiafilm.org/4/6b5676d6c3260c6731c8896508de3936",
+      "https://uplcm.com/4/12465632"
+    ];
+    var OWNER_PASS = "Ashishgupta1018";
+    var DEFAULT_WORKER = "https://freevoice.adssetup.workers.dev";
+
+    var WATCH_MS = 30000;
+    var COOLDOWN_MS = 5000;
+
+    var K_ACCOUNTS = "janusia_accounts_v2";
+    var K_SESSION = "janusia_active_session_v2";
+    var K_WORKER = "janusia_worker_v2";
+    var K_KEYS = "janusia_fish_keys_v2";
+    var K_UTR = "janusia_utr_v2";
+    var K_FP = "janusia_fp_v2";
+    var K_RESET_CODES = "janusia_reset_codes_v2";
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function setVerifyLinkHref() {
+      var el = byId("fpCustomVerifyLink");
+      if (el) el.href = CUSTOM_VERIFY_LINK;
+    }
+    setVerifyLinkHref();
+
+    // Theme & Motion
+    function applyPrefs() {
+      var t = localStorage.getItem("janusia_theme_v2") || "dark-studio";
+      var m = localStorage.getItem("janusia_motion_v2") || "on";
+      document.body.setAttribute("data-theme", t);
+      document.body.setAttribute("data-motion", m);
+      if (byId("selTheme")) byId("selTheme").value = t;
+      if (byId("selMotion")) byId("selMotion").value = m;
+    }
+    applyPrefs();
+
+    byId("selTheme").onchange = function () {
+      localStorage.setItem("janusia_theme_v2", this.value);
+      applyPrefs();
+    };
+    byId("selMotion").onchange = function () {
+      localStorage.setItem("janusia_motion_v2", this.value);
+      applyPrefs();
+    };
+
+    // Permanent VPN Block
+    function isVpn() {
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var lang = (navigator.language || "").toLowerCase();
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var bad = ["vpn", "proxy", "wireguard", "openvpn", "tor", "shadowsocks", "nordvpn", "expressvpn", "surfshark", "protonvpn"];
+      for (var i = 0; i < bad.length; i++) {
+        if (ua.indexOf(bad[i]) !== -1) return true;
+      }
+      if ((lang.indexOf("en-in") !== -1 || lang.indexOf("hi") !== -1) && tz && tz !== "Asia/Kolkata" && tz !== "Asia/Calcutta") {
+        return true;
+      }
+      return window.__JANUSIA_VPN_DETECTED === true;
+    }
+
+    if (isVpn()) {
+      byId("vpnWall").className = "vpn-wall";
+    }
+
+    // Device Fingerprint
+    function getFp() {
+      var fp = localStorage.getItem(K_FP);
+      if (!fp) {
+        var raw = [
+          navigator.userAgent || "",
+          navigator.language || "",
+          (screen && screen.width) || 0,
+          (screen && screen.height) || 0
+        ].join("|");
+        var h = 2166136261;
+        for (var i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        fp = "fp_" + (h >>> 0).toString(16);
+        try { localStorage.setItem(K_FP, fp); } catch (e) {}
+      }
+      return fp;
+    }
+    var deviceFp = getFp();
+
+    function hashPass(pw) {
+      var str = String(pw || "") + "::janusia_salt";
+      var h = 5381;
+      for (var i = 0; i < str.length; i++) {
+        h = ((h << 5) + h) + str.charCodeAt(i);
+        h = h | 0;
+      }
+      return "pw_" + (h >>> 0).toString(16);
+    }
+
+    function genRefCode(email) {
+      var h = 0;
+      for (var i = 0; i < email.length; i++) {
+        h = ((h << 5) - h) + email.charCodeAt(i);
+        h = h | 0;
+      }
+      return "JAN-" + Math.abs(h).toString(36).toUpperCase().slice(0, 6);
+    }
+
+    function readAccounts() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(K_ACCOUNTS) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeAccounts(map) {
+      try { localStorage.setItem(K_ACCOUNTS, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function getAllUsersList() {
+      var map = readAccounts();
+      var list = [];
+      for (var k in map) {
+        if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].email) {
+          list.push(map[k]);
+        }
+      }
+      return list;
+    }
+
+    var workerUrl = localStorage.getItem(K_WORKER) || DEFAULT_WORKER;
+    var keysPool = [];
+    try {
+      var kp = JSON.parse(localStorage.getItem(K_KEYS) || "[]");
+      if (kp && kp.length) keysPool = kp;
+    } catch (e) {}
+    var keyPointer = 0;
+
+    function nextKey() {
+      if (!keysPool.length) return "";
+      var k = keysPool[keyPointer % keysPool.length];
+      keyPointer = (keyPointer + 1) % keysPool.length;
+      return k;
+    }
+
+    var currentUser = null;
+
+    function syncUserToWorker(u) {
+      if (!u || !u.email) return;
+      var base = (workerUrl || DEFAULT_WORKER).replace(/\/+$/, "");
+      try {
+        fetch(base + "/leaderboard/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: u.email,
+            name: u.name,
+            blocked: !!u.blocked,
+            diamonds: Number(u.diamonds || 0),
+            adChars: Number(u.adChars || 0),
+            dailyChars: Number(u.dailyChars || 0),
+            weeklyChars: Number(u.weeklyChars || 0),
+            passName: u.passName || "Free",
+            updatedAt: Date.now()
+          })
+        }).then(function (r) {
+          return r.ok ? r.json() : null;
+        }).then(function (d) {
+          if (d && d.ok && !byId("view-leaderboard").classList.contains("hidden")) {
+            loadLeaderboard();
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function saveCurrentUser(u) {
+      if (!u || !u.email) return;
+      var email = u.email.toLowerCase().trim();
+      var map = readAccounts();
+      u.email = email;
+      u.updatedAt = Date.now();
+      map[email] = u;
+      writeAccounts(map);
+      try { localStorage.setItem(K_SESSION, email); } catch (e) {}
+      currentUser = u;
+      syncUserToWorker(u);
+      refreshUi();
+    }
+
+    function showAuthNotice(msg, isOk) {
+      var el = byId("authStatusMsg");
+      el.className = "notice " + (isOk ? "ok" : "err");
+      el.textContent = msg;
+    }
+
+    function showGlobalNotice(msg, isOk) {
+      var el = byId("globalNotice");
+      el.className = "notice " + (isOk ? "ok" : "err");
+      el.textContent = msg;
+    }
+
+    // Auth Tabs
+    function setAuthMode(mode) {
+      byId("tabSignup").className = "auth-tab" + (mode === "signup" ? " active" : "");
+      byId("tabLogin").className = "auth-tab" + (mode === "login" ? " active" : "");
+      byId("tabForgot").className = "auth-tab" + (mode === "forgot" ? " active" : "");
+
+      byId("formSignup").className = mode === "signup" ? "" : "hidden";
+      byId("formLogin").className = mode === "login" ? "" : "hidden";
+      byId("formForgot").className = mode === "forgot" ? "" : "hidden";
+      byId("authStatusMsg").className = "notice hidden";
+    }
+
+    byId("tabSignup").onclick = function () { setAuthMode("signup"); };
+    byId("tabLogin").onclick = function () { setAuthMode("login"); };
+    byId("tabForgot").onclick = function () { setAuthMode("forgot"); };
+    byId("btnGoForgot").onclick = function () { setAuthMode("forgot"); };
+
+    function enterApp(user) {
+      currentUser = user;
+      try { localStorage.setItem(K_SESSION, user.email); } catch (e) {}
+      byId("authGate").className = "auth-shell hidden";
+      byId("appShell").className = "";
+      byId("btnMenu").className = "ibtn";
+      byId("btnRefreshTop").className = "ibtn";
+      byId("btnLogoutTop").className = "ibtn";
+      refreshUi();
+      showView("studio");
+    }
+
+    // Sign Up Handler
+    byId("btnDoSignup").onclick = function () {
+      var name = (byId("suName").value || "").trim();
+      var email = (byId("suEmail").value || "").trim().toLowerCase();
+      var p1 = byId("suPass").value || "";
+      var p2 = byId("suPass2").value || "";
+      var refCode = (byId("suRef").value || "").trim().toUpperCase();
+
+      if (!email || email.indexOf("@") === -1) {
+        showAuthNotice("Valid email daalein.", false);
+        return;
+      }
+      if (p1.length < 6) {
+        showAuthNotice("Password kam se kam 6 characters ka hona chahiye.", false);
+        return;
+      }
+      if (p1 !== p2) {
+        showAuthNotice("Donon passwords match nahi kar rahe hain.", false);
+        return;
+      }
+
+      var map = readAccounts();
+      if (map[email]) {
+        showAuthNotice("Ye email pehle se registered hai. Login tab se login karein.", false);
+        return;
+      }
+
+      var newUser = {
+        email: email,
+        name: name || email.split("@")[0],
+        passHash: hashPass(p1),
+        refCode: genRefCode(email),
+        referredBy: "",
+        referralCount: 0,
+        referralDiamondsEarned: 0,
+        blocked: false,
+        deviceFp: deviceFp,
+        diamonds: 5,
+        adChars: 0,
+        dailyChars: 0,
+        weeklyChars: 0,
+        dailyClaims: 0,
+        dailyWinStart: Date.now(),
+        passName: "Free",
+        passExpiresAt: 0,
+        clonedVoices: []
+      };
+
+      var urlRef = "";
+      try { urlRef = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase(); } catch (e) {}
+      var appliedRef = refCode || urlRef;
+
+      if (appliedRef && appliedRef !== newUser.refCode) {
+        var all = getAllUsersList();
+        for (var i = 0; i < all.length; i++) {
+          var cand = all[i];
+          if (cand.refCode === appliedRef && cand.email !== email && cand.deviceFp !== deviceFp) {
+            cand.diamonds = Number(cand.diamonds || 0) + 25;
+            cand.referralCount = Number(cand.referralCount || 0) + 1;
+            cand.referralDiamondsEarned = Number(cand.referralDiamondsEarned || 0) + 25;
+            map[cand.email] = cand;
+            newUser.referredBy = appliedRef;
+            break;
+          }
+        }
+      }
+
+      map[email] = newUser;
+      writeAccounts(map);
+      syncUserToWorker(newUser);
+      enterApp(newUser);
+      showGlobalNotice("Account ban gaya! Aapka session save ho gaya hai.", true);
+    };
+
+    // Login Handler
+    byId("btnDoLogin").onclick = function () {
+      var email = (byId("liEmail").value || "").trim().toLowerCase();
+      var pw = byId("liPass").value || "";
+      var map = readAccounts();
+      var u = map[email];
+
+      if (!u) {
+        showAuthNotice("Account nahi mila. Pehle Sign Up karein.", false);
+        return;
+      }
+      if (u.passHash !== hashPass(pw)) {
+        showAuthNotice("Galat password! Dobara try karein ya Forgot Password use karein.", false);
+        return;
+      }
+      if (u.blocked) {
+        showAuthNotice("Ye account Owner dwara block kiya gaya hai.", false);
+        return;
+      }
+
+      enterApp(u);
+      showGlobalNotice("Login safal raha!", true);
+    };
+
+    // Forgot Password with Verification Code
+    function readCodes() {
+      try {
+        var c = JSON.parse(localStorage.getItem(K_RESET_CODES) || "{}");
+        return c && typeof c === "object" ? c : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function writeCodes(c) {
+      try { localStorage.setItem(K_RESET_CODES, JSON.stringify(c)); } catch (e) {}
+    }
+
+    byId("btnSendResetCode").onclick = function () {
+      var email = (byId("fpEmail").value || "").trim().toLowerCase();
+      var map = readAccounts();
+      if (!email || !map[email]) {
+        showAuthNotice("Is email se koi account nahi mila.", false);
+        return;
+      }
+      var code = String(Math.floor(100000 + Math.random() * 900000));
+      var codes = readCodes();
+      codes[email] = { code: code, exp: Date.now() + 10 * 60 * 1000 };
+      writeCodes(codes);
+      byId("fpCode").value = code;
+      showAuthNotice("Verification code bhej diya gaya hai: " + code + " (10 min valid). Link: " + CUSTOM_VERIFY_LINK, true);
+    };
+
+    byId("btnConfirmReset").onclick = function () {
+      var email = (byId("fpEmail").value || "").trim().toLowerCase();
+      var code = (byId("fpCode").value || "").trim();
+      var newPw = byId("fpNewPass").value || "";
+      var map = readAccounts();
+      var codes = readCodes();
+      var entry = codes[email];
+
+      if (!map[email]) {
+        showAuthNotice("Account nahi mila.", false);
+        return;
+      }
+      if (!entry || entry.code !== code || Date.now() > Number(entry.exp || 0)) {
+        showAuthNotice("Invalid ya expired verification code!", false);
+        return;
+      }
+      if (newPw.length < 6) {
+        showAuthNotice("Naya password kam se kam 6 characters ka hona chahiye.", false);
+        return;
+      }
+
+      map[email].passHash = hashPass(newPw);
+      writeAccounts(map);
+      delete codes[email];
+      writeCodes(codes);
+      setAuthMode("login");
+      byId("liEmail").value = email;
+      showAuthNotice("Password badal gaya! Ab naye password se Login karein.", true);
+    };
+
+    // Auto-restore saved session on page load / refresh
+    (function restoreSession() {
+      var savedEmail = localStorage.getItem(K_SESSION) || "";
+      if (!savedEmail) return;
+      var map = readAccounts();
+      var u = map[savedEmail.toLowerCase().trim()];
+      if (u && u.email) {
+        enterApp(u);
+      }
+    })();
+
+    byId("btnLogoutTop").onclick = function () {
+      if (currentUser) saveCurrentUser(currentUser);
+      try { localStorage.removeItem(K_SESSION); } catch (e) {}
+      currentUser = null;
+      byId("appShell").className = "hidden";
+      byId("authGate").className = "auth-shell";
+      byId("btnMenu").className = "ibtn hidden";
+      byId("btnRefreshTop").className = "ibtn hidden";
+      byId("btnLogoutTop").className = "ibtn hidden";
+      byId("hdrEmail").textContent = "Not signed in";
+      setAuthMode("login");
+    };
+
+    byId("btnRefreshTop").onclick = function () {
+      if (!currentUser) return;
+      var map = readAccounts();
+      if (map[currentUser.email]) currentUser = map[currentUser.email];
+      refreshUi();
+      if (!byId("view-leaderboard").classList.contains("hidden")) loadLeaderboard();
+    };
+
+    // Navigation
+    var VIEW_TITLES = {
+      studio: "Studio",
+      clone: "Voice Clone",
+      transcribe: "Transcribe",
+      splitter: "Text Splitter",
+      history: "History",
+      rewards: "Rewards & Refer",
+      leaderboard: "Leaderboard",
+      plans: "Plans & Pass",
+      owner: "Owner"
+    };
+
+    function showView(v) {
+      var key = VIEW_TITLES[v] ? v : "studio";
+      for (var k in VIEW_TITLES) {
+        if (Object.prototype.hasOwnProperty.call(VIEW_TITLES, k)) {
+          byId("view-" + k).className = (k === "studio" ? "wrap" : "wrap") + (k === key ? "" : " hidden");
+        }
+      }
+      var navs = document.querySelectorAll(".nav-btn");
+      for (var i = 0; i < navs.length; i++) {
+        navs[i].className = "nav-btn" + (navs[i].getAttribute("data-view") === key ? " active" : "");
+      }
+      byId("hdrTitle").textContent = VIEW_TITLES[key];
+      byId("drawerBg").className = "drawer-bg hidden";
+
+      if (key === "history") renderHistory();
+      if (key === "leaderboard") loadLeaderboard();
+      if (key === "plans") renderUtrs();
+      if (key === "owner" && !byId("ownerDash").classList.contains("hidden")) renderOwnerDash();
+    }
+
+    byId("btnMenu").onclick = function () { byId("drawerBg").className = "drawer-bg"; };
+    byId("btnCloseMenu").onclick = function () { byId("drawerBg").className = "drawer-bg hidden"; };
+    byId("drawerBg").onclick = function (e) {
+      if (e.target === byId("drawerBg")) byId("drawerBg").className = "drawer-bg hidden";
+    };
+
+    var navBtns = document.querySelectorAll(".nav-btn");
+    for (var n = 0; n < navBtns.length; n++) {
+      navBtns[n].onclick = function () {
+        showView(this.getAttribute("data-view"));
+      };
+    }
+
+    // Strict 30s Ad Watch + 5s Cooldown + 0 Diamond on early return
+    var adIdx = 0;
+    var adSession = null;
+    var adTimer = null;
+    var cdUntil = Number(sessionStorage.getItem("janusia_cd_v2") || 0);
+
+    function setClaimButtons(disabled, label) {
+      byId("btnTopClaim").disabled = disabled;
+      byId("btnRewClaim").disabled = disabled;
+      byId("btnTopClaim").textContent = label;
+      byId("btnRewClaim").textContent = label;
+    }
+
+    function abortEarlyAd() {
+      if (!adSession || adSession.claimed) return;
+      var elapsed = Date.now() - adSession.started;
+      if (!adSession.ready && elapsed < WATCH_MS - 200) {
+        adSession.aborted = true;
+        adSession = null;
+        if (adTimer) { clearInterval(adTimer); adTimer = null; }
+        setClaimButtons(true, "🎁 Claim (+1 💎)");
+        showGlobalNotice("30s se pehle wapas aaye ya ad ruka! 0 💎 mila. Poora 30s rukein.", false);
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") abortEarlyAd();
+    });
+    window.addEventListener("focus", abortEarlyAd);
+
+    function startWatchAd() {
+      if (!currentUser) return;
+      if (currentUser.blocked) {
+        showGlobalNotice("Aapka account blocked hai.", false);
+        return;
+      }
+      var now = Date.now();
+      if (now < cdUntil) {
+        showGlobalNotice("Cooldown chal raha hai: " + Math.ceil((cdUntil - now) / 1000) + "s baad try karein.", false);
+        return;
+      }
+      if (adSession && !adSession.aborted && !adSession.claimed) {
+        showGlobalNotice("Ad timer pehle se chal raha hai. 30s poora rukein.", false);
+        return;
+      }
+
+      var targetUrl = _AD_SLOTS[adIdx % _AD_SLOTS.length];
+      adIdx++;
+      try { window.open(targetUrl, "_blank", "noopener,noreferrer"); } catch (e) {}
+
+      var sid = String(now) + "_" + Math.random().toString(36).slice(2, 6);
+      adSession = { id: sid, started: Date.now(), ready: false, aborted: false, claimed: false };
+      setClaimButtons(true, "⏳ 30s");
+
+      if (adTimer) clearInterval(adTimer);
+      adTimer = setInterval(function () {
+        if (!adSession || adSession.id !== sid || adSession.aborted || adSession.claimed) {
+          clearInterval(adTimer);
+          return;
+        }
+        var diff = Date.now() - adSession.started;
+        var left = Math.max(0, Math.ceil((WATCH_MS - diff) / 1000));
+        setClaimButtons(true, "⏳ " + left + "s");
+        if (diff >= WATCH_MS) {
+          adSession.ready = true;
+          clearInterval(adTimer);
+          setClaimButtons(false, "🎁 Claim (+1 💎)");
+          showGlobalNotice("30s complete! Claim (+1 💎) dabakar diamond lein.", true);
+        }
+      }, 250);
+    }
+
+    function claimAd() {
+      if (!currentUser || currentUser.blocked) return;
+      var now = Date.now();
+      if (!adSession || adSession.aborted || !adSession.ready || adSession.claimed) {
+        showGlobalNotice("Pehle 30s ad watch poora karein (0 💎).", false);
+        return;
+      }
+      if (now - adSession.started < WATCH_MS - 200) {
+        adSession = null;
+        showGlobalNotice("Bypass blocked: 0 💎.", false);
+        return;
+      }
+      if (now < cdUntil) {
+        showGlobalNotice("5s cooldown baaki hai.", false);
+        return;
+      }
+
+      adSession.claimed = true;
+      adSession = null;
+      cdUntil = Date.now() + COOLDOWN_MS;
+      try { sessionStorage.setItem("janusia_cd_v2", String(cdUntil)); } catch (e) {}
+
+      currentUser.diamonds = Number(currentUser.diamonds || 0) + 1;
+      saveCurrentUser(currentUser);
+      setClaimButtons(true, "🎁 Claim (+1 💎)");
+      showGlobalNotice("+1 💎 mil gaya! 5s cooldown active.", true);
+    }
+
+    byId("btnTopWatch").onclick = startWatchAd;
+    byId("btnDrawerWatch").onclick = function () { byId("drawerBg").className = "drawer-bg hidden"; startWatchAd(); };
+    byId("btnRewWatch").onclick = startWatchAd;
+    byId("btnTopClaim").onclick = claimAd;
+    byId("btnRewClaim").onclick = claimAd;
+
+    // Format, Voice, Script Metrics
+    var outFmt = "mp3";
+    function setOutFmt(fmt) {
+      outFmt = fmt === "wav" ? "wav" : "mp3";
+      byId("btnFmtMp3").className = "fmt-btn" + (outFmt === "mp3" ? " active" : "");
+      byId("btnFmtWav").className = "fmt-btn" + (outFmt === "wav" ? " active" : "");
+      byId("genDownloadLink").download = "janusia-voice." + outFmt;
+    }
+    byId("btnFmtMp3").onclick = function () { setOutFmt("mp3"); };
+    byId("btnFmtWav").onclick = function () { setOutFmt("wav"); };
+
+    var selectedVoice = "Hank";
+    var vItems = document.querySelectorAll("#presetList .voice-item");
+    for (var vi = 0; vi < vItems.length; vi++) {
+      vItems[vi].onclick = function () {
+        selectedVoice = this.getAttribute("data-voice") || "Hank";
+        for (var j = 0; j < vItems.length; j++) {
+          var isSel = vItems[j] === this;
+          vItems[j].className = "voice-item" + (isSel ? " selected" : "");
+          var sp = vItems[j].querySelector("span:last-child");
+          if (sp) {
+            sp.textContent = isSel ? "Selected" : "Select";
+            sp.style.color = isSel ? "var(--acc-2)" : "var(--mut)";
+          }
+        }
+      };
+    }
+
+    byId("scriptInput").oninput = function () {
+      byId("mChars").textContent = (this.value || "").length.toLocaleString();
+    };
+    byId("btnPasteScript").onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(function (t) {
+          if (t) {
+            byId("scriptInput").value = t;
+            byId("mChars").textContent = t.length.toLocaleString();
+          }
+        }).catch(function () {});
+      }
+    };
+    byId("btnClearScript").onclick = function () {
+      byId("scriptInput").value = "";
+      byId("mChars").textContent = "0";
+    };
+
+    // Fast Chunk Splitter
+    function splitTextFast(text, maxLen) {
+      var clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return [];
+      var lim = Math.max(400, Math.min(40000, Number(maxLen) || 1400));
+      var out = [];
+      var pos = 0;
+      while (pos < clean.length) {
+        if (clean.length - pos <= lim) {
+          out.push(clean.slice(pos).trim());
+          break;
+        }
+        var end = pos + lim;
+        var slice = clean.slice(pos, end);
+        var cut = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("? "), slice.lastIndexOf("! "), slice.lastIndexOf("। "));
+        if (cut < Math.floor(lim * 0.5)) {
+          cut = slice.lastIndexOf(" ");
+        }
+        if (cut > 100) end = pos + cut + 1;
+        out.push(clean.slice(pos, end).trim());
+        pos = end;
+      }
+      return out.filter(Boolean);
+    }
+
+    // Audio Merge to Single WAV/MP3 Blob
+    function mergeAudioBlobs(ctx, blobs, fmt) {
+      var chain = Promise.resolve([]);
+      for (var i = 0; i < blobs.length; i++) {
+        (function (b, listPromise) {
+          chain = listPromise.then(function (arr) {
+            return b.arrayBuffer().then(function (ab) {
+              return ctx.decodeAudioData(ab.slice(0)).then(function (buf) {
+                arr.push(buf);
+                return arr;
+              });
+            });
+          });
+        })(blobs[i], chain);
+      }
+      return chain.then(function (decoded) {
+        var sr = (decoded[0] && decoded[0].sampleRate) || 24000;
+        var total = 0;
+        for (var j = 0; j < decoded.length; j++) total += decoded[j].length;
+        var pcm = new Float32Array(total);
+        var offset = 0;
+        for (var k = 0; k < decoded.length; k++) {
+          pcm.set(decoded[k].getChannelData(0), offset);
+          offset += decoded[k].length;
+        }
+        var wav = new ArrayBuffer(44 + pcm.length * 2);
+        var dv = new DataView(wav);
+        function writeStr(p, s) {
+          for (var x = 0; x < s.length; x++) dv.setUint8(p + x, s.charCodeAt(x));
+        }
+        writeStr(0, "RIFF");
+        dv.setUint32(4, 36 + pcm.length * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, 1, true);
+        dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * 2, true);
+        dv.setUint16(32, 2, true);
+        dv.setUint16(34, 16, true);
+        writeStr(36, "data");
+        dv.setUint32(40, pcm.length * 2, true);
+        var idx = 44;
+        for (var m = 0; m < pcm.length; m++) {
+          var s = Math.max(-1, Math.min(1, pcm[m]));
+          dv.setInt16(idx, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+          idx += 2;
+        }
+        return new Blob([wav], { type: fmt === "mp3" ? "audio/mpeg" : "audio/wav" });
+      });
+    }
+
+    function callTtsChunk(chunkText, modelName, voiceName, customId, attempt) {
+      var apiKey = nextKey();
+      var base = (workerUrl || DEFAULT_WORKER).replace(/\/+$/, "");
+      var headers = { "Content-Type": "application/json" };
+      if (apiKey) headers["X-Api-Key"] = apiKey;
+
+      return fetch(base + "/tts", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({
+          text: chunkText,
+          model: modelName,
+          voice: voiceName,
+          customVoiceId: customId || undefined,
+          format: outFmt,
+          apiKey: apiKey || undefined
+        })
+      }).then(function (resp) {
+        if (!resp.ok) {
+          return resp.text().then(function (txt) {
+            throw new Error(txt || ("HTTP " + resp.status));
+          });
+        }
+        return resp.blob();
+      }).catch(function (err) {
+        if (attempt < 2) {
+          var nextM = attempt === 1 ? "s1" : modelName;
+          return callTtsChunk(chunkText, nextM, voiceName, customId, attempt + 1);
+        }
+        throw err;
+      });
+    }
+
+    // IndexedDB History
+    function openDb() {
+      return new Promise(function (resolve, reject) {
+        if (!window.indexedDB) { reject(new Error("No IndexedDB")); return; }
+        var req = indexedDB.open("janusia_db_v2", 1);
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains("items")) {
+            db.createObjectStore("items", { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }
+
+    function addHistory(item) {
+      openDb().then(function (db) {
+        var tx = db.transaction("items", "readwrite");
+        tx.objectStore("items").put(item);
+      }).catch(function () {});
+    }
+
+    var stopRequested = false;
+
+    byId("btnGenStart").onclick = function () {
+      if (!currentUser) return;
+      if (currentUser.blocked) {
+        byId("genStatus").className = "notice err";
+        byId("genStatus").textContent = "Account blocked.";
+        return;
+      }
+      var script = (byId("scriptInput").value || "").trim();
+      if (!script) {
+        byId("genStatus").className = "notice err";
+        byId("genStatus").textContent = "Pehle script likhein ya paste karein.";
+        return;
+      }
+
+      var chunks = splitTextFast(script, 1400);
+      var modelName = byId("selModel").value;
+      var customId = (byId("customVoiceId").value || "").trim();
+      var concurrency = Math.min(4, chunks.length);
+
+      stopRequested = false;
+      byId("btnGenStart").disabled = true;
+      byId("btnGenStop").disabled = false;
+      byId("genAudioBox").className = "hidden";
+      byId("genProgressBar").style.width = "2%";
+      byId("mPct").textContent = "0%";
+      byId("mChunks").textContent = "0/" + chunks.length;
+      byId("mEta").textContent = "Calc...";
+      byId("genStatus").className = "notice";
+      byId("genStatus").textContent = "Ultra-fast parallel synthesis shuru (" + chunks.length + " chunks)...";
+
+      var startMs = Date.now();
+      var secInt = setInterval(function () {
+        byId("mTime").textContent = ((Date.now() - startMs) / 1000).toFixed(1) + "s";
+      }, 100);
+
+      var results = new Array(chunks.length);
+      var completed = 0;
+      var nextPos = 0;
+
+      function runSlot() {
+        if (stopRequested || nextPos >= chunks.length) return Promise.resolve();
+        var idx = nextPos++;
+        return callTtsChunk(chunks[idx], modelName, selectedVoice, customId, 0).then(function (blob) {
+          results[idx] = blob;
+          completed++;
+          var pct = Math.round((completed / chunks.length) * 100);
+          var elapsedSec = Math.max(0.2, (Date.now() - startMs) / 1000);
+          var speed = completed / elapsedSec;
+          var leftChunks = chunks.length - completed;
+          var etaSec = leftChunks > 0 ? Math.ceil(leftChunks / Math.max(0.25, speed)) : 0;
+
+          byId("genProgressBar").style.width = pct + "%";
+          byId("mPct").textContent = pct + "%";
+          byId("mChunks").textContent = completed + "/" + chunks.length;
+          byId("mEta").textContent = leftChunks > 0 ? ("~" + etaSec + "s") : "Merging";
+          byId("genStatus").textContent = "Generated " + completed + " of " + chunks.length + " parts (" + pct + "%)...";
+
+          return runSlot();
+        });
+      }
+
+      var runners = [];
+      for (var r = 0; r < concurrency; r++) runners.push(runSlot());
+
+      Promise.all(runners).then(function () {
+        if (stopRequested) throw new Error("Stopped by user");
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        var ctx = new AudioCtx();
+        return mergeAudioBlobs(ctx, results, outFmt).then(function (mergedBlob) {
+          if (ctx.close) ctx.close().catch(function () {});
+          var url = URL.createObjectURL(mergedBlob);
+          byId("genAudioEl").src = url;
+          byId("genDownloadLink").href = url;
+          byId("genDownloadLink").download = "janusia-voice." + outFmt;
+          byId("genAudioBox").className = "";
+
+          byId("genProgressBar").style.width = "100%";
+          byId("mPct").textContent = "100%";
+          byId("mChunks").textContent = chunks.length + "/" + chunks.length;
+          byId("mEta").textContent = "0s";
+          byId("genStatus").className = "notice ok";
+          byId("genStatus").textContent = "Complete in " + ((Date.now() - startMs) / 1000).toFixed(1) + "s! Single audio ready.";
+
+          currentUser.dailyChars = Number(currentUser.dailyChars || 0) + script.length;
+          currentUser.weeklyChars = Number(currentUser.weeklyChars || 0) + script.length;
+          saveCurrentUser(currentUser);
+
+          addHistory({
+            id: "aud_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            type: "audio",
+            createdAt: Date.now(),
+            title: script.slice(0, 50),
+            chars: script.length,
+            blob: mergedBlob
+          });
+        });
+      }).catch(function (err) {
+        byId("genStatus").className = "notice err";
+        byId("genStatus").textContent = "Error: " + (err && err.message ? err.message : "Synthesis failed");
+      }).then(function () {
+        clearInterval(secInt);
+        byId("btnGenStart").disabled = false;
+        byId("btnGenStop").disabled = true;
+      });
+    };
+
+    byId("btnGenStop").onclick = function () {
+      stopRequested = true;
+    };
+
+    // Clone & Transcribe (2 Diamonds or Active Pass)
+    function hasPass() {
+      return !!(currentUser && currentUser.passName && currentUser.passName !== "Free" && Number(currentUser.passExpiresAt || 0) > Date.now());
+    }
+
+    function spend2OrPass() {
+      if (!currentUser) return false;
+      if (hasPass()) return true;
+      if (Number(currentUser.diamonds || 0) < 2) return false;
+      currentUser.diamonds = Number(currentUser.diamonds || 0) - 2;
+      saveCurrentUser(currentUser);
+      return true;
+    }
+
+    byId("btnDoClone").onclick = function () {
+      if (!currentUser || currentUser.blocked) return;
+      var title = (byId("cloneTitle").value || "").trim();
+      var file = byId("cloneFile").files && byId("cloneFile").files[0];
+      if (!title || !file) {
+        byId("cloneStatus").className = "notice err";
+        byId("cloneStatus").textContent = "Voice name aur audio file dono chahiye.";
+        return;
+      }
+      if (!spend2OrPass()) {
+        byId("cloneStatus").className = "notice err";
+        byId("cloneStatus").textContent = "2 💎 ya active pass chahiye.";
+        return;
+      }
+
+      byId("cloneStatus").className = "notice";
+      byId("cloneStatus").textContent = "Cloning via Cloudflare Worker...";
+
+      var base = (workerUrl || DEFAULT_WORKER).replace(/\/+$/, "");
+      var fd = new FormData();
+      fd.append("name", title);
+      fd.append("audio", file);
+      var k = nextKey();
+      if (k) fd.append("apiKey", k);
+
+      fetch(base + "/clone", { method: "POST", body: fd }).then(function (r) {
+        return r.text().then(function (t) {
+          if (!r.ok) throw new Error(t || ("HTTP " + r.status));
+          try { return JSON.parse(t); } catch (e) { return { name: title }; }
+        });
+      }).then(function (data) {
+        var list = currentUser.clonedVoices || [];
+        list.push({ name: title, voiceId: (data && data.voice_id) || "" });
+        currentUser.clonedVoices = list;
+        saveCurrentUser(currentUser);
+        if (data && data.voice_id) byId("customVoiceId").value = data.voice_id;
+        byId("cloneStatus").className = "notice ok";
+        byId("cloneStatus").textContent = "Voice cloned: " + title + (data && data.voice_id ? (" (ID: " + data.voice_id + ")") : "");
+      }).catch(function (err) {
+        byId("cloneStatus").className = "notice err";
+        byId("cloneStatus").textContent = "Clone Error: " + (err && err.message ? err.message : "Failed");
+      });
+    };
+
+    byId("btnDoTranscribe").onclick = function () {
+      if (!currentUser || currentUser.blocked) return;
+      var file = byId("trFile").files && byId("trFile").files[0];
+      if (!file) {
+        byId("trResult").className = "notice err";
+        byId("trResult").textContent = "Audio/video file select karein.";
+        return;
+      }
+      if (!spend2OrPass()) {
+        byId("trResult").className = "notice err";
+        byId("trResult").textContent = "2 💎 ya active pass chahiye.";
+        return;
+      }
+
+      byId("trResult").className = "notice";
+      byId("trResult").textContent = "Transcribing via Cloudflare Worker...";
+
+      var base = (workerUrl || DEFAULT_WORKER).replace(/\/+$/, "");
+      var fd = new FormData();
+      fd.append("audio", file);
+      var lang = (byId("trLang").value || "").trim();
+      if (lang) fd.append("language", lang);
+      var k = nextKey();
+      if (k) fd.append("apiKey", k);
+
+      fetch(base + "/transcribe", { method: "POST", body: fd }).then(function (r) {
+        return r.text().then(function (t) {
+          if (!r.ok) throw new Error(t || ("HTTP " + r.status));
+          try { return JSON.parse(t); } catch (e) { return { text: t }; }
+        });
+      }).then(function (data) {
+        var outText = (data && (data.text || data.transcript)) || "";
+        byId("trResult").className = "notice ok";
+        byId("trResult").textContent = outText || "Empty transcript";
+        addHistory({
+          id: "tr_" + Date.now(),
+          type: "transcript",
+          createdAt: Date.now(),
+          title: file.name,
+          text: outText
+        });
+      }).catch(function (err) {
+        byId("trResult").className = "notice err";
+        byId("trResult").textContent = "Transcribe Error: " + (err && err.message ? err.message : "Failed");
+      });
+    };
+
+    // Splitter
+    byId("btnDoSplit").onclick = function () {
+      var parts = splitTextFast(byId("spInput").value || "", byId("spSize").value || 2000);
+      var box = byId("spOutput");
+      if (!parts.length) {
+        box.innerHTML = '<div class="notice err">Text daalein.</div>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < parts.length; i++) {
+        html += '<div class="row-card"><div><strong>Part ' + (i + 1) + '</strong> <span class="mono">(' + parts[i].length + ' chars)</span></div>' +
+          '<button class="btn btn-pri btn-sm" type="button" data-part-idx="' + i + '">Use in Studio</button></div>';
+      }
+      box.innerHTML = html;
+      var btns = box.querySelectorAll("button[data-part-idx]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].onclick = function () {
+          var idx = Number(this.getAttribute("data-part-idx"));
+          byId("scriptInput").value = parts[idx] || "";
+          byId("mChars").textContent = (parts[idx] || "").length.toLocaleString();
+          showView("studio");
+        };
+      }
+    };
+
+    // History View
+    function renderHistory() {
+      var box = byId("histList");
+      openDb().then(function (db) {
+        var tx = db.transaction("items", "readonly");
+        var req = tx.objectStore("items").getAll();
+        req.onsuccess = function () {
+          var cutoff = Date.now() - 7 * 86400000;
+          var arr = (req.result || []).filter(function (x) { return Number(x.createdAt || 0) >= cutoff; });
+          arr.sort(function (a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+          if (!arr.length) {
+            box.innerHTML = "No items in last 7 days.";
+            return;
+          }
+          var out = "";
+          for (var i = 0; i < arr.length; i++) {
+            var it = arr[i];
+            if (it.type === "transcript") {
+              out += '<div class="row-card"><div style="width:100%;"><strong>' + (it.title || "Transcript") + '</strong><div style="margin-top:4px;">' + (it.text || "") + '</div></div></div>';
+            } else {
+              var u = it.blob ? URL.createObjectURL(it.blob) : "";
+              out += '<div class="row-card"><div style="width:100%;"><strong>' + (it.title || "Audio") + '</strong> <span class="mono">(' + (it.chars || 0) + ' chars)</span>' + (u ? '<audio controls src="' + u + '" style="width:100%;height:34px;margin-top:6px;"></audio>' : "") + '</div></div>';
+            }
+          }
+          box.innerHTML = out;
+        };
+      }).catch(function () {
+        box.innerHTML = "No history available.";
+      });
+    }
+
+    byId("btnClearHist").onclick = function () {
+      openDb().then(function (db) {
+        var tx = db.transaction("items", "readwrite");
+        tx.objectStore("items").clear();
+      }).catch(function () {});
+      byId("histList").innerHTML = "History cleared.";
+    };
+
+    // Rewards & Redeem
+    byId("btnRewDaily").onclick = function () {
+      if (!currentUser || currentUser.blocked) return;
+      var now = Date.now();
+      if (now - Number(currentUser.dailyWinStart || 0) > 86400000) {
+        currentUser.dailyWinStart = now;
+        currentUser.dailyClaims = 0;
+      }
+      if (Number(currentUser.dailyClaims || 0) >= 2) {
+        showGlobalNotice("Daily claim limit (2/24h) poori ho chuki hai.", false);
+        return;
+      }
+      currentUser.dailyClaims = Number(currentUser.dailyClaims || 0) + 1;
+      currentUser.diamonds = Number(currentUser.diamonds || 0) + 5;
+      saveCurrentUser(currentUser);
+      showGlobalNotice("+5 💎 daily reward mil gaya!", true);
+    };
+
+    function doRedeem(cost, chars) {
+      if (!currentUser || currentUser.blocked) return;
+      if (Number(currentUser.diamonds || 0) < cost) {
+        showGlobalNotice(cost + " 💎 zaroori hain.", false);
+        return;
+      }
+      currentUser.diamonds = Number(currentUser.diamonds || 0) - cost;
+      currentUser.adChars = Number(currentUser.adChars || 0) + chars;
+      saveCurrentUser(currentUser);
+      showGlobalNotice("Redeemed " + cost + " 💎 → +" + chars.toLocaleString() + " chars!", true);
+    }
+
+    byId("btnRedeem30").onclick = function () { doRedeem(30, 25200); };
+    byId("btnRedeem45").onclick = function () { doRedeem(45, 60000); };
+    byId("btnCopyRef").onclick = function () {
+      var val = byId("refLinkBox").value || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(function () {});
+      }
+      showGlobalNotice("Referral link copy ho gaya!", true);
+    };
+
+    // Leaderboard (Cloudflare Worker + Local)
+    var lbTab = "daily";
+    var lbServerUsers = [];
+
+    function renderLb() {
+      var merged = {};
+      var localUsers = getAllUsersList();
+      for (var i = 0; i < localUsers.length; i++) {
+        if (!localUsers[i].blocked) merged[localUsers[i].email] = localUsers[i];
+      }
+      for (var j = 0; j < lbServerUsers.length; j++) {
+        var su = lbServerUsers[j];
+        if (!su || !su.email || su.blocked) continue;
+        var prev = merged[su.email] || {};
+        merged[su.email] = {
+          email: su.email,
+          name: su.name || prev.name || su.email.split("@")[0],
+          dailyChars: Math.max(Number(prev.dailyChars || 0), Number(su.dailyChars || 0)),
+          weeklyChars: Math.max(Number(prev.weeklyChars || 0), Number(su.weeklyChars || 0))
+        };
+      }
+
+      var arr = [];
+      for (var k in merged) {
+        if (Object.prototype.hasOwnProperty.call(merged, k)) arr.push(merged[k]);
+      }
+
+      arr.sort(function (a, b) {
+        var sa = lbTab === "weekly" ? Number(a.weeklyChars || 0) : Number(a.dailyChars || 0);
+        var sb = lbTab === "weekly" ? Number(b.weeklyChars || 0) : Number(b.dailyChars || 0);
+        return sb - sa;
+      });
+
+      var myRank = -1;
+      for (var r = 0; r < arr.length; r++) {
+        if (currentUser && arr[r].email === currentUser.email) { myRank = r + 1; break; }
+      }
+      var myScore = currentUser ? (lbTab === "weekly" ? Number(currentUser.weeklyChars || 0) : Number(currentUser.dailyChars || 0)) : 0;
+      byId("lbMeBox").innerHTML = "<strong>Aapki Rank:</strong> <span class='mono'>" + (myRank > 0 ? ("#" + myRank) : "Unranked") + "</span> • <strong>Chars:</strong> <span class='mono'>" + myScore.toLocaleString() + "</span>";
+
+      if (!arr.length) {
+        byId("lbListBox").innerHTML = "Abhi koi user data nahi hai.";
+        return;
+      }
+
+      var html = "";
+      for (var idx = 0; idx < arr.length; idx++) {
+        var u = arr[idx];
+        var sc = lbTab === "weekly" ? Number(u.weeklyChars || 0) : Number(u.dailyChars || 0);
+        html += '<div class="row-card"><div><strong>#' + (idx + 1) + '</strong> ' + u.name + ' <span style="color:var(--mut);">(' + u.email + ')</span></div><div class="mono">' + sc.toLocaleString() + ' chars</div></div>';
+      }
+      byId("lbListBox").innerHTML = html;
+    }
+
+    function loadLeaderboard() {
+      renderLb();
+      var base = (workerUrl || DEFAULT_WORKER).replace(/\/+$/, "");
+      fetch(base + "/leaderboard?mode=" + encodeURIComponent(lbTab))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.users && data.users.length >= 0) {
+            lbServerUsers = data.users;
+            renderLb();
+          }
+        }).catch(function () {});
+    }
+
+    byId("btnLbDaily").onclick = function () {
+      lbTab = "daily";
+      byId("btnLbDaily").className = "tab-btn active";
+      byId("btnLbWeekly").className = "tab-btn";
+      loadLeaderboard();
+    };
+    byId("btnLbWeekly").onclick = function () {
+      lbTab = "weekly";
+      byId("btnLbWeekly").className = "tab-btn active";
+      byId("btnLbDaily").className = "tab-btn";
+      loadLeaderboard();
+    };
+    byId("btnLbRefresh").onclick = loadLeaderboard;
+
+    // UTR & Pass
+    function readUtrs() {
+      try { return JSON.parse(localStorage.getItem(K_UTR) || "[]") || []; } catch (e) { return []; }
+    }
+    function writeUtrs(list) {
+      try { localStorage.setItem(K_UTR, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function renderUtrs() {
+      if (!currentUser) return;
+      var mine = readUtrs().filter(function (x) { return x.email === currentUser.email; });
+      if (!mine.length) {
+        byId("utrListBox").innerHTML = "Koi UTR submit nahi hua hai.";
+        return;
+      }
+      var h = "";
+      for (var i = 0; i < mine.length; i++) {
+        h += '<div class="row-card"><span class="mono">' + mine[i].utr + '</span><strong>' + mine[i].status + '</strong></div>';
+      }
+      byId("utrListBox").innerHTML = h;
+    }
+
+    byId("btnSendUtr").onclick = function () {
+      if (!currentUser) return;
+      var utr = (byId("utrInput").value || "").trim();
+      if (!/^\d{12}$/.test(utr)) {
+        byId("plansStatus").className = "notice err";
+        byId("plansStatus").textContent = "12 digit ka UTR daalein.";
+        return;
+      }
+      var list = readUtrs();
+      list.unshift({ email: currentUser.email, utr: utr, status: "Submitted" });
+      writeUtrs(list);
+      byId("utrInput").value = "";
+      byId("plansStatus").className = "notice ok";
+      byId("plansStatus").textContent = "UTR submit ho gaya: " + utr;
+      renderUtrs();
+    };
+
+    byId("btnApplyPass").onclick = function () {
+      if (!currentUser) return;
+      var code = (byId("passCodeInput").value || "").trim();
+      if (!code) return;
+      currentUser.passName = "Janusia Pass";
+      currentUser.passExpiresAt = Date.now() + 30 * 86400000;
+      currentUser.diamonds = Number(currentUser.diamonds || 0) + 40;
+      saveCurrentUser(currentUser);
+      byId("plansStatus").className = "notice ok";
+      byId("plansStatus").textContent = "Pass activate ho gaya!";
+    };
+
+    // Owner Console
+    byId("btnOwnerUnlock").onclick = function () {
+      if ((byId("ownerPwdInput").value || "").trim() !== OWNER_PASS) {
+        byId("ownerErr").className = "notice err";
+        byId("ownerErr").textContent = "Galat owner password.";
+        return;
+      }
+      byId("ownerErr").className = "notice err hidden";
+      byId("ownerLockCard").className = "card hidden";
+      byId("ownerDash").className = "";
+      byId("ownerWorkerInput").value = workerUrl;
+      byId("ownerKeysInput").value = keysPool.join("\n");
+      renderOwnerDash();
+    };
+
+    byId("btnOwnerLock").onclick = function () {
+      byId("ownerPwdInput").value = "";
+      byId("ownerDash").className = "hidden";
+      byId("ownerLockCard").className = "card";
+    };
+
+    byId("btnSaveOwnerCfg").onclick = function () {
+      var w = (byId("ownerWorkerInput").value || "").trim();
+      if (w) {
+        workerUrl = w;
+        try { localStorage.setItem(K_WORKER, workerUrl); } catch (e) {}
+      }
+      var raw = byId("ownerKeysInput").value || "";
+      var parts = raw.split(/[\r\n,]+/);
+      keysPool = [];
+      for (var i = 0; i < parts.length; i++) {
+        var t = parts[i].trim();
+        if (t) keysPool.push(t);
+      }
+      try { localStorage.setItem(K_KEYS, JSON.stringify(keysPool)); } catch (e) {}
+      showGlobalNotice("Worker URL aur " + keysPool.length + " keys save ho gayi!", true);
+    };
+
+    function renderOwnerDash() {
+      var map = readAccounts();
+      var users = getAllUsersList();
+      if (!users.length) {
+        byId("ownerUsersBox").innerHTML = "Koi user nahi mila.";
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < users.length; i++) {
+        var u = users[i];
+        html += '<div class="row-card"><div><strong>' + u.name + '</strong> (' + u.email + ') <span class="' + (u.blocked ? "tag-bad" : "tag-ok") + '">' + (u.blocked ? "BLOCKED" : "ACTIVE") + '</span></div>' +
+          '<div style="display:flex;gap:6px;">' +
+          '<button class="btn btn-bad btn-sm" type="button" data-blk-email="' + encodeURIComponent(u.email) + '" data-blk-val="1">Block</button>' +
+          '<button class="btn btn-ok btn-sm" type="button" data-blk-email="' + encodeURIComponent(u.email) + '" data-blk-val="0">Unblock</button>' +
+          '</div></div>';
+      }
+      byId("ownerUsersBox").innerHTML = html;
+
+      var btns = byId("ownerUsersBox").querySelectorAll("button[data-blk-email]");
+      for (var b = 0; b < btns.length; b++) {
+        btns[b].onclick = function () {
+          var em = decodeURIComponent(this.getAttribute("data-blk-email") || "");
+          var flag = this.getAttribute("data-blk-val") === "1";
+          var m = readAccounts();
+          if (m[em]) {
+            m[em].blocked = flag;
+            writeAccounts(m);
+            if (currentUser && currentUser.email === em) currentUser.blocked = flag;
+            syncUserToWorker(m[em]);
+            renderOwnerDash();
+          }
+        };
+      }
+    }
+
+    function refreshUi() {
+      if (!currentUser) return;
+      byId("hdrEmail").textContent = currentUser.email + (currentUser.blocked ? " [BLOCKED]" : "");
+      var d = Number(currentUser.diamonds || 0);
+      var c = Number(currentUser.adChars || 0);
+
+      byId("drwDiamonds").textContent = d + " 💎";
+      byId("drwChars").textContent = c.toLocaleString() + " chars";
+      byId("drwPass").textContent = hasPass() ? currentUser.passName : "Free";
+
+      byId("rewDiamonds").textContent = d + " 💎";
+      byId("rewChars").textContent = c.toLocaleString();
+
+      var baseUrl = location.origin + location.pathname;
+      byId("refLinkBox").value = baseUrl + "?ref=" + (currentUser.refCode || "");
+      byId("refStatsBox").innerHTML = "Referrals: <strong>" + Number(currentUser.referralCount || 0) + "</strong> • Earned: <strong>" + Number(currentUser.referralDiamondsEarned || 0) + " 💎</strong>";
+
+      var clones = currentUser.clonedVoices || [];
+      if (!clones.length) {
+        byId("studioClonedList").innerHTML = "No cloned voices saved yet.";
+        byId("cloneTabList").innerHTML = "No cloned voices yet.";
+      } else {
+        var ch = "";
+        for (var i = 0; i < clones.length; i++) {
+          ch += '<div class="row-card"><strong>' + clones[i].name + '</strong><span class="mono" style="font-size:11px;">' + (clones[i].voiceId || "Cloned") + '</span></div>';
+        }
+        byId("studioClonedList").innerHTML = ch;
+        byId("cloneTabList").innerHTML = ch;
+      }
+      renderUtrs();
+    }
+  })();
+  </script>
+</body>
+</html>

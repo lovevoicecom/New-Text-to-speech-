@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janusia — Login & Sign Up</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: #0b0f19;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #131a2a;
+      border: 1px solid #243047;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .brand { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 6px; color: #60a5fa; }
+    .sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #243047;
+      background: #0f1524;
+      color: #94a3b8;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #2a3752;
+      background: #0b101d;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #3b82f6; }
+    .row { display: flex; gap: 8px; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      white-space: nowrap;
+      width: auto;
+      padding: 0 14px;
+      margin-top: 0;
+    }
+    .link {
+      display: block;
+      text-align: right;
+      font-size: 12px;
+      color: #60a5fa;
+      margin-top: 10px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    .msg.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+    .hidden { display: none !important; }
+    .user-box { text-align: center; }
+    .user-box h2 { margin-bottom: 6px; font-size: 20px; }
+    .user-box p { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="brand">Janusia</div>
+    <div class="sub">Secure Studio Account</div>
+
+    <!-- AUTH SECTION -->
+    <div id="authSection">
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" onclick="switchView('login')">Login</button>
+        <button class="tab" id="tabSignup" onclick="switchView('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter password" />
+        </div>
+        <button class="btn" id="btnLogin" onclick="doLogin()">Login</button>
+        <button class="link" onclick="switchView('reset')">Forgot Password?</button>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupForm" class="hidden">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="suName" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <div class="row">
+            <input type="email" id="suEmail" placeholder="you@example.com" />
+            <button class="btn btn-outline" id="btnSuOtp" onclick="sendOtp('signup')">Send OTP</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>6-Digit Email OTP</label>
+          <input type="text" id="suOtp" maxlength="6" placeholder="123456" />
+        </div>
+        <div class="field">
+          <label>Password (min 6 chars)</label>
+          <input type="password" id="suPass" placeholder="Create password" />
+        </div>
+        <button class="btn" id="btnSignup" onclick="doSignup()">Create Account</button>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="resetForm" class="hidden">
+        <div class="field">
+          <label>Registered Email</label>
+          <div class="row">
+            <input type="email" id="rsEmail" placeholder="you@example.com" />
+            <button class="btn btn-outline" id="btnRsOtp" onclick="sendOtp('reset')">Send OTP</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>6-Digit Reset OTP</label>
+          <input type="text" id="rsOtp" maxlength="6" placeholder="123456" />
+        </div>
+        <div class="field">
+          <label>New Password (min 6 chars)</label>
+          <input type="password" id="rsPass" placeholder="New password" />
+        </div>
+        <button class="btn" id="btnReset" onclick="doReset()">Reset Password</button>
+        <button class="link" onclick="switchView('login')">Back to Login</button>
+      </div>
+    </div>
+
+    <!-- LOGGED IN DASHBOARD -->
+    <div id="appSection" class="hidden user-box">
+      <h2 id="welcomeName">Welcome!</h2>
+      <p id="welcomeEmail"></p>
+      <!-- Yahan aap apna Janusia TTS Studio ka main content dikha sakte hain -->
+      <button class="btn" style="background:#dc2626;" onclick="doLogout()">Logout</button>
+    </div>
+
+    <div id="msgBox" class="msg"></div>
+  </div>
+
+  <script>
+    const API_BASE = "https://janusiastart.janusiastart.workers.dev";
+    const TOKEN_KEY = "janusia_auth_token";
+
+    function showMsg(text, isError = false) {
+      const box = document.getElementById("msgBox");
+      box.textContent = text;
+      box.className = "msg " + (isError ? "err" : "ok");
+    }
+
+    function clearMsg() {
+      const box = document.getElementById("msgBox");
+      box.className = "msg";
+      box.textContent = "";
+    }
+
+    function switchView(view) {
+      clearMsg();
+      document.getElementById("loginForm").classList.toggle("hidden", view !== "login");
+      document.getElementById("signupForm").classList.toggle("hidden", view !== "signup");
+      document.getElementById("resetForm").classList.toggle("hidden", view !== "reset");
+      document.getElementById("tabLogin").classList.toggle("active", view === "login");
+      document.getElementById("tabSignup").classList.toggle("active", view === "signup");
+    }
+
+    function showLoggedIn(user) {
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("welcomeName").textContent = "Welcome, " + (user.name || "User");
+      document.getElementById("welcomeEmail").textContent = user.email;
+      clearMsg();
+    }
+
+    async function sendOtp(type) {
+      clearMsg();
+      const email = document.getElementById(type === "signup" ? "suEmail" : "rsEmail").value.trim();
+      const btn = document.getElementById(type === "signup" ? "btnSuOtp" : "btnRsOtp");
+      if (!email) return showMsg("Pehle email dalein.", true);
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const res = await fetch(`${API_BASE}/auth/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, type })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "OTP nahi gaya");
+        showMsg(data.message || "OTP bhej diya gaya hai! Inbox ya Spam check karein.");
+      } catch (err) {
+        showMsg(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send OTP";
+      }
+    }
+
+    async function doSignup() {
+      clearMsg();
+      const name = document.getElementById("suName").value.trim();
+      const email = document.getElementById("suEmail").value.trim();
+      const otp = document.getElementById("suOtp").value.trim();
+      const password = document.getElementById("suPass").value;
+      const btn = document.getElementById("btnSignup");
+
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+      try {
+        const res = await fetch(`${API_BASE}/auth/signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, otp, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Signup fail ho gaya");
+        localStorage.setItem(TOKEN_KEY, data.token);
+        showLoggedIn(data.user);
+      } catch (err) {
+        showMsg(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    }
+
+    async function doLogin() {
+      clearMsg();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const btn = document.getElementById("btnLogin");
+
+      btn.disabled = true;
+      btn.textContent = "Logging in...";
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Login fail ho gaya");
+        localStorage.setItem(TOKEN_KEY, data.token);
+        showLoggedIn(data.user);
+      } catch (err) {
+        showMsg(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login";
+      }
+    }
+
+    async function doReset() {
+      clearMsg();
+      const email = document.getElementById("rsEmail").value.trim();
+      const otp = document.getElementById("rsOtp").value.trim();
+      const newPassword = document.getElementById("rsPass").value;
+      const btn = document.getElementById("btnReset");
+
+      btn.disabled = true;
+      btn.textContent = "Resetting...";
+      try {
+        const res = await fetch(`${API_BASE}/auth/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, otp, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Reset fail ho gaya");
+        switchView("login");
+        showMsg(data.message || "Password reset ho gaya! Ab Login karein.");
+      } catch (err) {
+        showMsg(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Reset Password";
+      }
+    }
+
+    async function doLogout() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (token) {
+        fetch(`${API_BASE}/auth/logout`, {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token }
+        }).catch(() => {});
+      }
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      switchView("login");
+    }
+
+    // Auto-Login on page load
+    (async function checkSession() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) return;
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (!res.ok) {
+          localStorage.removeItem(TOKEN_KEY);
+          return;
+        }
+        const data = await res.json();
+        if (data.user) showLoggedIn(data.user);
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

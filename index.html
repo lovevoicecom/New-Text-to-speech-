@@ -1,0 +1,373 @@
+/**
+ * Janusia Studio — jaudio-proxy worker.js (Full Working Build)
+ * Bindings: KV Namespace `ENGINE_KV`
+ * Secrets / Vars: `OWNER_PASSWORD`, `INTERNAL_KEY` (optional)
+ */
+
+const LINKS = {
+  PROXY: "https://jaudio-proxy.polished-haze-db97.workers.dev",
+  USAGE_PROXY: "https://usagekv.rt5gfrrf.workers.dev",
+  REVENUE_PROXY: "https://revenueuse.radhe747.workers.dev",
+  PLANS_PROXY: "https://janusipayment.gaming65j.workers.dev",
+  TG: "https://t.me/Janusia10"
+};
+
+const FREE_MODELS = ["s3-pro-free", "s2.1-pro-free", "s2-pro-free"];
+const FISH_TTS = "https://api.fish.audio/v1/tts";
+const FISH_ASR = "https://api.fish.audio/v1/asr";
+const FISH_MODEL = "https://api.fish.audio/model";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Owner-Password,X-Internal-Key,X-Job,X-Fallback,model",
+  "Access-Control-Expose-Headers": "X-Model-Used,X-Chars-Left,X-Monthly"
+};
+
+const norm = (u) => String(u || "").replace(/\/+$/, "");
+const json = (data, status = 200, extra = {}) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", ...CORS, ...extra }
+  });
+
+function maskKey(k) {
+  if (!k || k.length < 10) return "****";
+  return k.slice(0, 6) + "..." + k.slice(-4);
+}
+
+function isOwner(req, env) {
+  const pass = req.headers.get("X-Owner-Password") || "";
+  return !!env.OWNER_PASSWORD && pass === env.OWNER_PASSWORD;
+}
+
+async function loadKeys(env) {
+  if (!env.ENGINE_KV) return [];
+  const raw = await env.ENGINE_KV.get("keys_list", "json");
+  return Array.isArray(raw) ? raw : [];
+}
+
+async function saveKeys(env, keys) {
+  if (!env.ENGINE_KV) return;
+  await env.ENGINE_KV.put("keys_list", JSON.stringify(keys));
+}
+
+function shuffleActive(keys) {
+  const list = keys.filter((k) => k && k.on !== false && typeof k.key === "string" && k.key.trim().length >= 8);
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function buildChain(requested, allowFallback) {
+  const reqModel = String(requested || "s3-pro-free").trim();
+  const out = [reqModel];
+  if (allowFallback) {
+    for (const m of FREE_MODELS) {
+      if (!out.includes(m)) out.push(m);
+    }
+  }
+  return out;
+}
+
+async function disableKey(env, keys, keyId, reason) {
+  const idx = keys.findIndex((k) => k.id === keyId);
+  if (idx >= 0) {
+    keys[idx].on = false;
+    keys[idx].lastError = reason;
+    await saveKeys(env, keys);
+  }
+}
+
+async function forwardTelemetry(env, endpoint, payload) {
+  try {
+    const headers = { "Content-Type": "application/json" };
+    if (env.INTERNAL_KEY) headers["X-Internal-Key"] = env.INTERNAL_KEY;
+    await fetch(norm(endpoint), {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload)
+    });
+  } catch (_) {}
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    if (req.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS });
+    }
+
+    const url = new URL(req.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    try {
+      // Status & Links
+      if (path === "/" || path === "/engine/status") {
+        const keys = await loadKeys(env);
+        const active = shuffleActive(keys).length;
+        return json({
+          ok: true,
+          canGenerate: active > 0,
+          activeKeys: active,
+          totalKeys: keys.length,
+          models: FREE_MODELS,
+          links: LINKS,
+          message: active > 0
+            ? `Engine ready (${active} active keys) — Models: ${FREE_MODELS.join(", ")}`
+            : "No active API key in ENGINE_KV. Add a key in Owner panel."
+        });
+      }
+
+      // Network check
+      if (path === "/net/check") {
+        return json({ blocked: false, ok: true });
+      }
+
+      // TTS job start
+      if (path === "/v1/tts/start" && req.method === "POST") {
+        return json({ ok: true, job: crypto.randomUUID() });
+      }
+
+      // TTS Generate (rotates keys + falls back across all free models)
+      if ((path === "/v1/tts" || path === "/tts") && req.method === "POST") {
+        const body = await req.json().catch(() => ({}));
+        const text = String(body.text || "").trim();
+        if (!text) return json({ error: "Text is required" }, 400);
+
+        const keys = await loadKeys(env);
+        const activeKeys = shuffleActive(keys);
+        if (!activeKeys.length) {
+          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
+        }
+
+        const requestedModel = body.model || req.headers.get("model") || "s3-pro-free";
+        const allowFallback = req.headers.get("X-Fallback") !== "0" && body.backup !== false;
+        const chain = buildChain(requestedModel, allowFallback);
+        const format = body.format === "wav" ? "wav" : "mp3";
+        const refId = body.reference_id || body.referenceId || body.voice_id || "";
+
+        let lastStatus = 502;
+        let lastError = "All keys and models failed";
+
+        for (const model of chain) {
+          for (const item of activeKeys) {
+            const payload = {
+              text,
+              format,
+              normalize: true,
+              latency: "balanced",
+              ...(format === "mp3" ? { mp3_bitrate: 192 } : {}),
+              ...(refId ? { reference_id: refId } : {}),
+              ...(body.language && body.language !== "auto" ? { language: body.language } : {}),
+              ...(typeof body.speed === "number" ? { prosody: { speed: body.speed } } : {})
+            };
+
+            const res = await fetch(FISH_TTS, {
+              method: "POST",
+              headers: {
+                "Authorization": "Bearer " + item.key,
+                "Content-Type": "application/json",
+                "model": model
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+              const buf = await res.arrayBuffer();
+              if (buf.byteLength > 0) {
+                const bg = Promise.all([
+                  forwardTelemetry(env, LINKS.USAGE_PROXY + "/usage/log", {
+                    chars: text.length,
+                    model,
+                    source: "jaudio-proxy"
+                  }),
+                  forwardTelemetry(env, LINKS.REVENUE_PROXY + "/usage/record", {
+                    chars: text.length,
+                    model,
+                    source: "jaudio-proxy"
+                  })
+                ]);
+                if (ctx && ctx.waitUntil) ctx.waitUntil(bg);
+
+                return new Response(buf, {
+                  status: 200,
+                  headers: {
+                    ...CORS,
+                    "Content-Type": format === "wav" ? "audio/wav" : "audio/mpeg",
+                    "X-Model-Used": model
+                  }
+                });
+              }
+            }
+
+            lastStatus = res.status;
+            lastError = (await res.text().catch(() => "")).slice(0, 240) || ("HTTP " + res.status);
+
+            if (res.status === 401 || res.status === 402 || res.status === 403) {
+              await disableKey(env, keys, item.id, "Disabled (" + res.status + ")");
+            }
+          }
+        }
+
+        return json({ code: "tts_failed", error: lastError, status: lastStatus }, lastStatus >= 400 ? lastStatus : 502);
+      }
+
+      // Instant Voice Clone (/model)
+      if (path === "/model" && req.method === "POST") {
+        const keys = await loadKeys(env);
+        const activeKeys = shuffleActive(keys);
+        if (!activeKeys.length) {
+          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
+        }
+
+        const formBytes = await req.arrayBuffer();
+        const ct = req.headers.get("Content-Type") || "";
+        let lastStatus = 502;
+        let lastText = '{"error":"Clone failed"}';
+
+        for (const item of activeKeys) {
+          const r = await fetch(FISH_MODEL, {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + item.key,
+              ...(ct ? { "Content-Type": ct } : {})
+            },
+            body: formBytes
+          });
+          lastStatus = r.status;
+          lastText = await r.text();
+          if (r.ok) {
+            return new Response(lastText, {
+              status: 200,
+              headers: { "Content-Type": "application/json", ...CORS }
+            });
+          }
+          if (r.status === 401 || r.status === 402 || r.status === 403) {
+            await disableKey(env, keys, item.id, "Disabled (" + r.status + ")");
+          }
+        }
+
+        return new Response(lastText, {
+          status: lastStatus >= 400 ? lastStatus : 502,
+          headers: { "Content-Type": "application/json", ...CORS }
+        });
+      }
+
+      // Transcribe / ASR (/v1/asr)
+      if (path === "/v1/asr" && req.method === "POST") {
+        const keys = await loadKeys(env);
+        const activeKeys = shuffleActive(keys);
+        if (!activeKeys.length) {
+          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
+        }
+
+        const formBytes = await req.arrayBuffer();
+        const ct = req.headers.get("Content-Type") || "";
+        const model = req.headers.get("model") || "transcribe-2-pro";
+        let lastStatus = 502;
+        let lastText = '{"error":"ASR failed"}';
+
+        for (const item of activeKeys) {
+          const r = await fetch(FISH_ASR, {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + item.key,
+              "model": model,
+              ...(ct ? { "Content-Type": ct } : {})
+            },
+            body: formBytes
+          });
+          lastStatus = r.status;
+          lastText = await r.text();
+          if (r.ok) {
+            return new Response(lastText, {
+              status: 200,
+              headers: { "Content-Type": "application/json", ...CORS }
+            });
+          }
+          if (r.status === 401 || r.status === 402 || r.status === 403) {
+            await disableKey(env, keys, item.id, "Disabled (" + r.status + ")");
+          }
+        }
+
+        return new Response(lastText, {
+          status: lastStatus >= 400 ? lastStatus : 502,
+          headers: { "Content-Type": "application/json", ...CORS }
+        });
+      }
+
+      // Owner Key Management
+      if (path.startsWith("/owner/keys")) {
+        if (!isOwner(req, env)) return json({ error: "Invalid owner password" }, 401);
+        const keys = await loadKeys(env);
+
+        if (path === "/owner/keys") {
+          return json({
+            keys: keys.map((k) => ({
+              id: k.id,
+              label: k.label || "Key",
+              masked: maskKey(k.key),
+              on: k.on !== false,
+              lastError: k.lastError || ""
+            }))
+          });
+        }
+
+        const body = await req.json().catch(() => ({}));
+
+        if (path === "/owner/keys/add") {
+          const newKey = String(body.key || "").trim();
+          if (newKey.length < 16) return json({ error: "Invalid API key" }, 400);
+          if (!keys.some((k) => k.key === newKey)) {
+            keys.unshift({
+              id: crypto.randomUUID(),
+              label: String(body.label || "JAS Key").slice(0, 40),
+              key: newKey,
+              on: true,
+              lastError: ""
+            });
+            await saveKeys(env, keys);
+          }
+          return json({ ok: true, total: keys.length });
+        }
+
+        if (path === "/owner/keys/toggle") {
+          const k = keys.find((x) => x.id === body.id);
+          if (k) {
+            k.on = !!body.on;
+            if (k.on) k.lastError = "";
+            await saveKeys(env, keys);
+          }
+          return json({ ok: true });
+        }
+
+        if (path === "/owner/keys/delete") {
+          const next = keys.filter((x) => x.id !== body.id);
+          await saveKeys(env, next);
+          return json({ ok: true, total: next.length });
+        }
+      }
+
+      // Plans Proxy Pass-through
+      if (path.startsWith("/plans/")) {
+        const headers = new Headers(req.headers);
+        headers.delete("host");
+        const r = await fetch(norm(LINKS.PLANS_PROXY) + path, {
+          method: req.method,
+          headers,
+          body: req.method === "GET" || req.method === "HEAD" ? undefined : await req.arrayBuffer()
+        });
+        return new Response(await r.arrayBuffer(), {
+          status: r.status,
+          headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", ...CORS }
+        });
+      }
+
+      return json({ error: "Route not found: " + path }, 404);
+    } catch (err) {
+      return json({ error: err && err.message ? err.message : "Worker error" }, 500);
+    }
+  }
+};

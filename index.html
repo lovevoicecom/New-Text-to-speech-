@@ -1,373 +1,762 @@
-/**
- * Janusia Studio — jaudio-proxy worker.js (Full Working Build)
- * Bindings: KV Namespace `ENGINE_KV`
- * Secrets / Vars: `OWNER_PASSWORD`, `INTERNAL_KEY` (optional)
- */
+<!DOCTYPE html>
+<!--
+  Janusia Studio (Janu Free TTS) — tool-tts.html
+  Endpoints:
+    PROXY         = https://jaudio-proxy.polished-haze-db97.workers.dev
+    USAGE_PROXY   = https://usagekv.rt5gfrrf.workers.dev
+    REVENUE_PROXY = https://revenueuse.radhe747.workers.dev
+    PLANS_PROXY   = https://janusipayment.gaming65j.workers.dev
+    TG            = https://t.me/Janusia10
+-->
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080b14" />
+<title>Janusia Studio — Janu Free TTS</title>
+<meta name="robots" content="noindex" />
+<style>
+:root{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185;--okt:#6ee7b7;--badt:#fecdd3;--warnt:#fde68a;--link:#67e8f9;--onacc:#fff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;overflow-x:hidden;line-height:1.45}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea,a{font-family:inherit}
+.shell,.wrap{max-width:1040px;margin:0 auto;padding:10px 12px}
+.wrap{display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--onacc);background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.hdr h1{margin:0;font-size:1.05rem;color:#c4b5fd}
+.hdr small{display:block;font-size:.72rem;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips.single-col{grid-template-columns:minmax(0,1fr)}
+.chip{padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.75rem;color:var(--sub)}
+.chip strong{display:block;margin-top:3px;font-size:.88rem}
+.chip.ok{border-color:rgba(16,185,129,.5);color:var(--okt)}.chip.warn{border-color:rgba(245,158,11,.5);color:var(--warnt)}.chip.bad{border-color:rgba(251,113,133,.55);color:var(--badt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.view{display:none;flex-direction:column;gap:12px}.view.active{display:flex}
+label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=password],input[type=email],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:.9rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:185px;resize:vertical;line-height:1.55}
+.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.good{color:var(--okt);border-color:rgba(16,185,129,.45)}.btn.danger{color:#fda4af;border-color:rgba(251,113,133,.4)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;border:none;border-radius:13px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:var(--onacc);font-size:.98rem;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.big:disabled{opacity:.5;cursor:not-allowed}
+.sw{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--sub);cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--violet)}
+.msg{padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word;min-height:40px}
+.msg.ok{border-color:rgba(16,185,129,.5);color:var(--okt)}.msg.err{border-color:rgba(251,113,133,.55);color:var(--badt)}
+.bar{height:7px;border-radius:7px;background:var(--bg2);overflow:hidden}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .1s}
+.studio{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.span2{grid-column:1/-1}
+.out{display:none;flex-direction:column;gap:12px;padding:16px;border-radius:18px;border:1px solid rgba(6,182,212,.45);background:linear-gradient(145deg,var(--card),var(--card2))}
+.out.show{display:flex}
+.eq{display:flex;align-items:flex-end;gap:3px;height:36px;padding:6px 8px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.eq i{flex:1;height:22%;border-radius:4px;background:linear-gradient(180deg,var(--cyan),var(--violet));opacity:.55}
+.out.playing .eq i{opacity:1;animation:eq var(--d,.5s) ease-in-out infinite alternate}
+@keyframes eq{to{height:100%}}
+audio{display:block;width:100%;height:38px}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,var(--ok),#34d399);color:#04210f;font-weight:800;font-size:.9rem;text-decoration:none}
+.list{display:flex;flex-direction:column;gap:8px;max-height:480px;overflow-y:auto}
+.item{padding:11px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.item small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);display:inline-block}
+.pill.ok{color:var(--okt);border-color:rgba(16,185,129,.5)}.pill.bad{color:var(--badt);border-color:rgba(251,113,133,.5)}.pill.warn{color:var(--warnt);border-color:rgba(245,158,11,.5)}
+.otp{font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--link);word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}.muted{color:var(--muted);font-size:.78rem}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 15px;display:flex;flex-direction:column;gap:10px}
+.plan.rec{border:2px solid var(--violet)}
+.plan .price{font-size:1.95rem;font-weight:900}
+.plan ul{list-style:none;margin:0;padding:10px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px;font-size:.82rem;color:var(--sub);flex:1}
+.plan li::before{content:"✓ ";color:var(--ok);font-weight:900}
+.vcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vcard>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:.78rem;color:var(--sub);line-height:1.5}
+.stat b{display:block;color:var(--text);margin-bottom:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line)}
+.tab{border:none;border-radius:11px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc)}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8)}
+.modal.show{display:flex}
+.vpnlock{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,7,15,.96);backdrop-filter:blur(8px)}.vpnlock.show{display:flex}
+.sheet{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:11px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg2)}
+.seg button{border:none;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer}
+.seg button.active{background:var(--card2);color:var(--text)}
+.qrimg{width:210px;height:210px;margin:0 auto;display:block;border-radius:14px;background:#fff;border:2px solid var(--cyan);object-fit:contain}
+#ownOpen{display:none;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:900px){.studio{grid-template-columns:1.35fr 1fr;align-items:start}.view.active.two{display:grid;grid-template-columns:1fr 1fr;align-items:start}#ownOpen{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.plans{grid-template-columns:repeat(4,1fr)}.vcard{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){body{padding-bottom:28px}.nav{position:sticky;top:8px;max-width:1016px;margin:8px auto 0;border:1px solid var(--line);border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hdr">
+    <div class="brand"><div class="logo">J</div><div><h1>Janu Free TTS</h1><small id="subInfo">Free: 5-min window • Max 5,000 chars/script</small></div></div>
+    <div class="row">
+      <a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <button id="acctBtn" class="btn good" type="button">Login</button>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Main">
+    <button class="tab active" data-t="vStudio" type="button">🎙 Studio</button>
+    <button class="tab" data-t="vTools" type="button">🧰 Tools</button>
+    <button class="tab" data-t="vHistory" type="button">🕘 History</button>
+    <button class="tab" data-t="vPlans" type="button">💎 Plans</button>
+    <button class="tab" data-t="vOwner" type="button">🔐 Owner</button>
+  </nav>
+</div>
 
-const LINKS = {
-  PROXY: "https://jaudio-proxy.polished-haze-db97.workers.dev",
-  USAGE_PROXY: "https://usagekv.rt5gfrrf.workers.dev",
-  REVENUE_PROXY: "https://revenueuse.radhe747.workers.dev",
-  PLANS_PROXY: "https://janusipayment.gaming65j.workers.dev",
-  TG: "https://t.me/Janusia10"
-};
+<main class="wrap">
+  <div id="chipsRow" class="chips">
+    <div id="planChip" class="chip warn"><div>Plan</div><strong id="planVal">Free (5 min)</strong></div>
+    <div id="freeChip" class="chip ok"><div>Free Limit (5 min)</div><strong id="freeVal">4,200 chars • 5m 0s</strong></div>
+  </div>
 
-const FREE_MODELS = ["s3-pro-free", "s2.1-pro-free", "s2-pro-free"];
-const FISH_TTS = "https://api.fish.audio/v1/tts";
-const FISH_ASR = "https://api.fish.audio/v1/asr";
-const FISH_MODEL = "https://api.fish.audio/model";
+  <!-- STUDIO -->
+  <section id="vStudio" class="view active">
+    <div class="studio">
+      <div class="card">
+        <div class="row"><strong id="scriptLbl">Your Script (5,000 chars max)</strong><div class="row"><button id="pasteBtn" class="btn" type="button">📋 Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div></div>
+        <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
+        <div class="row muted"><span id="charStat">0 / 5,000 chars</span><span id="estStat">Est: --</span></div>
+        <div class="row muted"><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+      <div class="card">
+        <strong>Settings</strong>
+        <div><label for="modelSel">Working Free Models</label>
+          <select id="modelSel">
+            <option value="s3-pro-free" selected>S3 Pro Free (Default / Fast)</option>
+            <option value="s2.1-pro-free">S2.1 Pro Free</option>
+            <option value="s2-pro-free">S2 Pro Free</option>
+          </select>
+        </div>
+        <div class="g2">
+          <div><label for="fmtSel">Format</label><select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV (Lossless)</option></select></div>
+          <div><label for="langSel">Language</label><select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select></div>
+        </div>
+        <label class="sw" for="fbChk"><input id="fbChk" type="checkbox" checked /> Auto-switch to backup free model if busy</label>
+        <label class="sw" for="enhChk"><input id="enhChk" type="checkbox" checked /> Instant Studio Enhance (Zero-Lag Polish)</label>
+        <div><label for="savedSel">Voice Library</label><select id="savedSel"><option value="">— Default Voice —</option></select></div>
+        <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
+        <div class="g2"><button id="genBtn" class="big" type="button">⚡ Generate</button><button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button></div>
+        <div id="studioMsg" class="msg">Ready. Script likho aur Generate dabao.</div>
+      </div>
+      <div id="outBox" class="out span2">
+        <div class="row">
+          <strong style="color:var(--okt)">✓ Studio Audio Ready</strong>
+          <div class="row"><span id="outMetaModel" class="pill ok">s3-pro-free</span><span id="outMetaFmt" class="pill">MP3 192k</span><span id="outMetaSize" class="pill">--</span></div>
+        </div>
+        <div id="eq" class="eq" aria-hidden="true"></div>
+        <audio id="player" controls preload="auto"></audio>
+        <div class="g2">
+          <a id="dlLink" class="dl" href="#" download="janusia.mp3">⬇ Download Audio</a>
+          <button id="replayBtn" class="btn" type="button">↻ Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Owner-Password,X-Internal-Key,X-Job,X-Fallback,model",
-  "Access-Control-Expose-Headers": "X-Model-Used,X-Chars-Left,X-Monthly"
-};
+  <!-- TOOLS -->
+  <section id="vTools" class="view two">
+    <div class="card full">
+      <div class="row"><strong>🩺 Voice Engine Status — Abhi Voice Karein Ya Na?</strong><button id="engCheckBtn" class="btn good" type="button">Check Now</button></div>
+      <div id="engCheckMsg" class="msg">Check Now dabakar abhi engine ki speed aur readiness check karein.</div>
+    </div>
+    <div class="card full">
+      <div class="row"><strong>⚡ Direct Key Connect</strong><span id="dPill" class="pill">Off</span></div>
+      <div class="g2"><input id="dKey" type="password" placeholder="Engine key paste karo (sk-...)" autocomplete="off" /><div class="g2"><button id="dConnect" class="btn good" type="button">Connect</button><button id="dDisc" class="btn danger" type="button" disabled>Disconnect</button></div></div>
+      <div id="dMsg" class="msg">Direct Key abhi off hai.</div>
+    </div>
+    <div class="card full">
+      <div class="row"><strong>Voice ID Library</strong></div>
+      <div id="libList" class="vcard"></div>
+    </div>
+    <div class="card">
+      <strong>My Saved Voice IDs</strong>
+      <div class="g2"><input id="vName" type="text" placeholder="Voice name" /><input id="vId" type="text" placeholder="Voice ID" /></div>
+      <button id="vSave" class="btn" type="button">Save Voice</button>
+      <div id="voiceList" class="list"></div>
+    </div>
+    <div class="card">
+      <strong>Instant Voice Clone</strong>
+      <input id="cName" type="text" placeholder="Voice Name" />
+      <div class="row"><button id="pickAud" class="btn" type="button">🎵 Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" class="muted">Koi audio nahi</span></div>
+      <button id="cloneBtn" class="big" type="button">Voice Clone Banao</button>
+      <div id="cloneMsg" class="msg">Max 15 MB audio sample.</div>
+    </div>
+    <div class="card full">
+      <strong>Transcribe (Speech → Text)</strong>
+      <div class="row"><button id="pickAsr" class="btn" type="button">🎵 Audio chuno</button><input id="asrFile" type="file" accept="audio/*,video/*" style="display:none" /><span id="asrName" class="muted">Koi audio nahi</span></div>
+      <button id="asrBtn" class="big" type="button">Transcribe Karo</button>
+      <div id="asrMsg" class="msg">Max 15 MB audio/video.</div>
+      <textarea id="asrOut" readonly placeholder="Transcribed text yahan aayega..."></textarea>
+      <button id="asrCopy" class="btn" type="button">Copy Text</button>
+    </div>
+  </section>
 
-const norm = (u) => String(u || "").replace(/\/+$/, "");
-const json = (data, status = 200, extra = {}) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json", ...CORS, ...extra }
+  <!-- HISTORY -->
+  <section id="vHistory" class="view">
+    <div class="card">
+      <div class="row"><strong>History (30 Days Local Storage)</strong><button id="clrHist" class="btn danger" type="button">Clear All</button></div>
+      <div id="histBox" class="list"></div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="vPlans" class="view">
+    <div id="planGrid" class="plans"></div>
+    <div id="planMsg" class="msg">Plan chuno → UPI se pay karo → 12-digit UTR submit karo → Owner confirm karte hi one-time code My Payments mein aayega.</div>
+    <div class="card">
+      <div class="row"><strong>My Payments</strong><button id="mineRef" class="btn" type="button">Refresh</button></div>
+      <div id="mineList" class="list"></div>
+    </div>
+    <div class="card">
+      <strong>Single-Use Pass Activate Karo</strong>
+      <input id="codeInp" type="text" placeholder="JN-XXXX-XXXX-XXXX" autocomplete="off" />
+      <button id="codeBtn" class="btn good" type="button">Activate Code</button>
+      <div id="codeMsg" class="msg">Ek code sirf ek baar chalega.</div>
+    </div>
+  </section>
+
+  <!-- OWNER -->
+  <section id="vOwner" class="view">
+    <div id="ownLock" class="card">
+      <strong>Owner Panel</strong>
+      <input id="ownPass" type="password" placeholder="Owner password daalo" autocomplete="off" />
+      <button id="ownUnlock" class="big" type="button">Unlock</button>
+      <div id="ownLockMsg" class="msg">Locked.</div>
+    </div>
+    <div id="ownOpen">
+      <div class="card full">
+        <div class="row"><strong>Monthly Usage &amp; Total Revenue</strong><div class="row"><button id="statRef" class="btn" type="button">Refresh</button><button id="ownLock2" class="btn" type="button">Lock</button></div></div>
+        <div id="statBox" class="stat"><div>Refresh dabakar stats dekhein.</div></div>
+      </div>
+      <div class="card">
+        <div class="row"><strong>Payment Confirmations (UTR)</strong><button id="utrRef" class="btn" type="button">Refresh</button></div>
+        <div id="utrList" class="list"></div>
+      </div>
+      <div class="card">
+        <div class="row"><strong>Users &amp; Custom Limit</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
+        <div class="g2"><input id="limEmail" type="text" placeholder="user@gmail.com" /><input id="limChars" type="number" placeholder="Daily chars (e.g. 150000)" /></div>
+        <div class="g2"><button id="limSet" class="btn good" type="button">Set Limit</button><button id="limReset" class="btn danger" type="button">Reset Default</button></div>
+        <div id="limMsg" class="msg">User limit control.</div>
+        <div id="userList" class="list"></div>
+      </div>
+      <div class="card full">
+        <div class="row"><strong>Engine Keys</strong><button id="keysRef" class="btn" type="button">Refresh</button></div>
+        <div class="g2"><input id="fkLabel" type="text" placeholder="Key Label" /><input id="fkKey" type="password" placeholder="Engine API key" /></div>
+        <button id="fkAdd" class="btn good" type="button">Add Key</button>
+        <div id="fkList" class="list"></div>
+      </div>
+      <div id="ownMsg" class="msg full">Owner ready.</div>
+    </div>
+  </section>
+</main>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal">
+  <div class="sheet">
+    <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn" type="button">✕</button></div>
+    <div class="seg"><button id="segSignup" type="button">Sign up</button><button id="segLogin" class="active" type="button">Login</button></div>
+    <div id="fName" style="display:none"><label for="aName">Naam</label><input id="aName" type="text" placeholder="Apna naam" /></div>
+    <div><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" /></div>
+    <div><label for="aPass">Password (min 8 characters)</label><input id="aPass" type="password" placeholder="********" /></div>
+    <label id="fTerms" class="sw" style="display:none"><input id="aTerms" type="checkbox" /><span>Main Terms &amp; Privacy Policy accept karta hoon.</span></label>
+    <button id="authSubmit" class="big" type="button">Login</button>
+    <div id="authMsg" class="msg">Apni details daalo.</div>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div id="payModal" class="modal">
+  <div class="sheet">
+    <div class="row"><strong id="payTitle">Payment</strong><button id="payClose" class="btn" type="button">✕</button></div>
+    <div style="text-align:center"><strong id="payAmt" style="font-size:1.8rem">₹0</strong><div class="muted">Payee: <b>Mrs Sangita Devi</b></div></div>
+    <a id="payUpi" class="big" href="#">⚡ Pay Without Scan (UPI App)</a>
+    <div class="muted" style="text-align:center">Ya neeche QR Scanner scan karein:</div>
+    <img id="payQr" class="qrimg" src="" alt="UPI QR Scanner" />
+    <div><label for="utrInp">12-Digit UTR Number Daalo</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" placeholder="123456789012" /></div>
+    <button id="utrBtn" class="big" type="button">Submit UTR</button>
+    <div id="utrMsg" class="msg">Pay karne ke baad 12-digit UTR submit karein.</div>
+  </div>
+</div>
+
+<!-- VPN LOCK -->
+<div id="vpnLock" class="vpnlock" role="alert">
+  <div class="sheet" style="text-align:center;border-color:rgba(251,113,133,.6)">
+    <div style="font-size:2.4rem">🛡️</div>
+    <strong style="color:var(--badt);font-size:1.1rem">VPN / Proxy Blocked</strong>
+    <div id="vpnMsg" class="msg err">VPN ya Proxy connected hai. Website use karne ke liye VPN band karein.</div>
+    <button id="vpnRetry" class="big" type="button">Dobara Check Karo</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
+  var USAGE_PROXY = "https://usagekv.rt5gfrrf.workers.dev";
+  var REVENUE_PROXY = "https://revenueuse.radhe747.workers.dev";
+  var PLANS_PROXY = "https://janusipayment.gaming65j.workers.dev";
+  var TG = "https://t.me/Janusia10";
+
+  var FREE_DAILY_CHARS = 4200, FREE_SCRIPT_MAX = 5000, PRO_MAX = 60000;
+  var CHUNK = 2200, WORKERS = 3, TRIES = 2, DAY = 86400000, HISTORY_DAYS = 30, FREE_WINDOW_MS = 300000, CPS = 14, FILE_MAX = 15 * 1024 * 1024;
+  var FREE_MODELS = ["s3-pro-free", "s2.1-pro-free", "s2-pro-free"];
+  var DEF_VOICES = [
+    { id: "fcad38c8e6fd43c6b755d426a5f63184", name: "Hank" },
+    { id: "61857cc7983e4a9eb064f7b348a86fab", name: "Rudra" },
+    { id: "7f872e8b14ff4ae2b2eeaf9c1b4aa93a", name: "Harsh" },
+    { id: "f284206b2aeb4d97bfc14dbeae4fbd42", name: "Antoni" },
+    { id: "88f03d9a79ab49c8ace763f1d9f9c900", name: "Viraj" }
+  ];
+  var PLANS = [
+    { id: "p7",  name: "Starter Creator Pass",  price: 300,  days: "7 din",  gets: ["120,000 characters credit", "7 din valid", "Voice clone + MP3/WAV", "60,000 chars/script"] },
+    { id: "p28", name: "Pro Studio Pass",       price: 999,  days: "28 din", rec: true, gets: ["150,000 characters/day", "28 din valid", "Voice clone + MP3/WAV", "Daily reset"] },
+    { id: "p30", name: "Creator Plus Pass",     price: 1049, days: "30 din", gets: ["150,000 characters/day", "30 din valid", "Voice clone + MP3/WAV", "Best value"] },
+    { id: "pu",  name: "Unlimited Studio Pass", price: 1499, days: "28 din", gets: ["Unlimited voice generation", "28 din valid", "No daily cap", "Voice clone + MP3/WAV"] }
+  ];
+
+  var S = { token: "", email: "", name: "", pro: null, usage: null, owner: "", running: false, ctrl: null, t0: 0, th: null, mode: "login", plan: null, urlMain: "", urls: [], direct: null, dbp: null, mem: [] };
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = function(n){ return Number(n || 0).toLocaleString("en-IN"); };
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function msg(id, t, c){ var el = $(id); if(!el) return; el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
+  function E(m, s){ var e = new Error(m); e.status = s || 0; return e; }
+  function mmss(sec){ sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m ? m + "m " + s + "s" : s + "s"; }
+  function devId(){ var id = ""; try{ id = localStorage.getItem("jn_dev") || ""; if(!id){ id = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("jn_dev", id); } }catch(_){} return id + "|" + screen.width + "x" + screen.height; }
+
+  (function(){ var eq = $("eq"); for(var i=0;i<30;i++){ var b = document.createElement("i"); b.style.setProperty("--d", (0.35 + Math.random()*0.6).toFixed(2) + "s"); eq.appendChild(b); } })();
+
+  function hasActiveSub(){ return !!(S.direct || (S.pro && Number(S.pro.exp || 0) > Date.now())); }
+  function maxChars(){ return hasActiveSub() ? PRO_MAX : FREE_SCRIPT_MAX; }
+
+  function getLocalFreeWindow(){
+    try{
+      var raw = localStorage.getItem("jn_fw:" + (S.email || "guest"));
+      if(!raw) return { start: 0, used: 0, left: FREE_DAILY_CHARS, winLeftMs: FREE_WINDOW_MS, active: false, expiredToday: false };
+      var o = JSON.parse(raw);
+      var start = Number(o.start || 0);
+      if(!start) return { start: 0, used: 0, left: FREE_DAILY_CHARS, winLeftMs: FREE_WINDOW_MS, active: false, expiredToday: false };
+      var age = Date.now() - start;
+      if(age >= DAY){ localStorage.removeItem("jn_fw:" + (S.email || "guest")); return { start: 0, used: 0, left: FREE_DAILY_CHARS, winLeftMs: FREE_WINDOW_MS, active: false, expiredToday: false }; }
+      if(age >= FREE_WINDOW_MS) return { start: start, used: Number(o.used || 0), left: 0, winLeftMs: 0, active: true, expiredToday: true };
+      var used = Number(o.used || 0);
+      return { start: start, used: used, left: Math.max(0, FREE_DAILY_CHARS - used), winLeftMs: Math.max(0, FREE_WINDOW_MS - age), active: true, expiredToday: false };
+    }catch(_){ return { start: 0, used: 0, left: FREE_DAILY_CHARS, winLeftMs: FREE_WINDOW_MS, active: false, expiredToday: false }; }
+  }
+
+  function startOrConsumeFreeWindow(chars){
+    if(hasActiveSub()) return;
+    try{
+      var cur = getLocalFreeWindow();
+      var start = cur.active ? cur.start : Date.now();
+      var nextUsed = (cur.active ? cur.used : 0) + Number(chars || 0);
+      localStorage.setItem("jn_fw:" + (S.email || "guest"), JSON.stringify({ start: start, used: nextUsed }));
+    }catch(_){}
+  }
+
+  async function call(path, init){
+    init = init || {};
+    var h = new Headers(init.headers || {});
+    if(S.token && !h.has("Authorization")) h.set("Authorization", "Bearer " + S.token);
+    init.headers = h;
+    try{ return await fetch(PROXY + path, init); }
+    catch(e){ if(e && e.name === "AbortError") throw e; throw E("Network error — internet ya Worker URL check karein.", 0); }
+  }
+  async function api(path, body, o){
+    var h = { "Content-Type": "application/json", "Accept": "application/json" };
+    if(o && o.owner) h["X-Owner-Password"] = S.owner;
+    var r = await call(path, { method: "POST", headers: h, body: JSON.stringify(body || {}), signal: o && o.signal });
+    var raw = await r.text(), j = null; try{ j = raw ? JSON.parse(raw) : null; }catch(_){}
+    if(!r.ok){ if(j && j.vpn) showVpn(j.message); throw E((j && (j.message || j.error)) || ("HTTP " + r.status), r.status); }
+    return j || {};
+  }
+  async function plansCall(path, body, useOwner){
+    var h = { "Content-Type": "application/json", "Accept": "application/json" };
+    if(useOwner && S.owner) h["X-Owner-Password"] = S.owner;
+    var payload = Object.assign({ email: S.email || "" }, body || {});
+    try{
+      var r = await fetch(PLANS_PROXY + path, { method: "POST", headers: h, body: JSON.stringify(payload) });
+      var raw = await r.text(), j = null; try{ j = raw ? JSON.parse(raw) : null; }catch(_){}
+      if(r.ok && j && !j.error) return j;
+      if(r.status === 401 && useOwner) throw E((j && j.message) || "Owner password galat hai.", 401);
+    }catch(e){ if(e && e.status === 401) throw e; }
+    return api(path, payload, { owner: !!useOwner });
+  }
+  async function usageCall(path, body, useOwner){
+    try{ var h = { "Content-Type": "application/json" }; if(useOwner && S.owner) h["X-Owner-Password"] = S.owner; var r = await fetch(USAGE_PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); return r.ok ? (await r.json()) : {}; }catch(_){ return {}; }
+  }
+  async function revenueCall(path, body, useOwner){
+    try{ var h = { "Content-Type": "application/json" }; if(useOwner && S.owner) h["X-Owner-Password"] = S.owner; var r = await fetch(REVENUE_PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); return r.ok ? (await r.json()) : {}; }catch(_){ return {}; }
+  }
+
+  function renderUI(){
+    $("acctBtn").textContent = S.token ? "Logout" : "Login";
+    var subActive = hasActiveSub();
+    $("chipsRow").classList.toggle("single-col", subActive);
+    if(S.direct){
+      $("subInfo").textContent = "Direct Key Active • Max 60,000 chars/script";
+      $("planVal").textContent = "Direct Key Active"; $("planChip").className = "chip ok"; $("freeChip").style.display = "none";
+    } else if(subActive){
+      var expTxt = S.pro && S.pro.exp ? (" • Exp: " + new Date(S.pro.exp).toLocaleDateString()) : "";
+      $("subInfo").textContent = (S.email || "Subscriber") + " • " + (S.pro.label || "Active Plan") + expTxt;
+      $("planVal").textContent = (S.pro.label || "Active Plan") + expTxt; $("planChip").className = "chip ok"; $("freeChip").style.display = "none";
+    } else {
+      $("freeChip").style.display = "block";
+      var fw = getLocalFreeWindow();
+      var left = fw.expiredToday ? 0 : ((S.usage && S.usage.left != null) ? Math.min(fw.left, Number(S.usage.left)) : fw.left);
+      $("subInfo").textContent = (S.email ? S.email + " • " : "") + "Free: 5-min window • Max 5,000 chars/script";
+      $("planVal").textContent = fw.expiredToday ? "Free Expired (Next Day)" : "Free (5 min)";
+      $("planChip").className = fw.expiredToday ? "chip bad" : "chip warn";
+      $("freeVal").textContent = fw.expiredToday ? "0 chars • Next day on" : (nf(left) + " chars • " + mmss(fw.winLeftMs / 1000) + " left");
+      $("freeChip").className = "chip " + (!fw.expiredToday && left > 0 ? "ok" : "bad");
+    }
+    $("scriptLbl").textContent = "Your Script (" + nf(maxChars()) + " chars max)";
+    if(!S.running) $("genBtn").disabled = !subActive && getLocalFreeWindow().expiredToday;
+    updateEst();
+  }
+
+  function loadEmailPro(email){
+    if(!email) return null;
+    try{ var raw = localStorage.getItem("jn_sub:" + email.toLowerCase()); if(!raw) return null; var p = JSON.parse(raw); if(p && Number(p.exp || 0) > Date.now()) return p; localStorage.removeItem("jn_sub:" + email.toLowerCase()); }catch(_){}
+    return null;
+  }
+  function saveEmailPro(email, pro){
+    if(!email) return;
+    try{ if(pro && Number(pro.exp || 0) > Date.now()) localStorage.setItem("jn_sub:" + email.toLowerCase(), JSON.stringify(pro)); else localStorage.removeItem("jn_sub:" + email.toLowerCase()); }catch(_){}
+  }
+  function normalizePro(rawPro, fallbackLabel, fallbackDays){
+    var daysMap = { "Starter Creator Pass": 7, "Pro Studio Pass": 28, "Creator Plus Pass": 30, "Unlimited Studio Pass": 28 };
+    var label = (rawPro && rawPro.label) || fallbackLabel || "Active Pass";
+    var days = fallbackDays || daysMap[label] || 28;
+    var exp = Date.now() + days * DAY;
+    if(rawPro && Number(rawPro.exp || 0) > Date.now()){ var candidate = Number(rawPro.exp); if(candidate <= Date.now() + (days + 2) * DAY) exp = candidate; }
+    return { label: label, days: days, exp: exp };
+  }
+  function saveS(){ try{ if(S.pro && S.email) saveEmailPro(S.email, S.pro); if(S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name, pro: S.pro })); else sessionStorage.removeItem("jn_s"); }catch(_){} }
+  function loadS(){
+    try{ var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if(o && o.token){ S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; var localP = loadEmailPro(S.email); S.pro = localP || (o.pro && Number(o.pro.exp || 0) > Date.now() ? normalizePro(o.pro) : null); if(S.pro && S.email) saveEmailPro(S.email, S.pro); } }catch(_){}
+  }
+
+  function showVpn(reason){ $("vpnMsg").textContent = (reason || "VPN / Proxy detected.") + " VPN band karein, phir Dobara Check Karo dabayein."; $("vpnLock").classList.add("show"); }
+  async function checkVpnClient(){ try{ var r = await call("/net/check", { method: "GET" }); var j = await r.json(); if(j && j.blocked) showVpn(j.reason); else $("vpnLock").classList.remove("show"); }catch(_){} }
+  $("vpnRetry").addEventListener("click", checkVpnClient);
+
+  async function syncSubFromPlans(){
+    if(!S.token || !S.email) return;
+    try{ var items = (await plansCall("/plans/mine", {}, false)).items || []; var actItem = items.find(function(x){ return x && (x.status === "redeemed" || x.status === "approved"); }); if(actItem){ S.pro = normalizePro({ label: actItem.plan, exp: actItem.exp }, actItem.plan); saveEmailPro(S.email, S.pro); saveS(); renderUI(); } }catch(_){}
+  }
+  async function refreshMe(){
+    if(!S.token){ renderUI(); return; }
+    try{ var j = await api("/auth/me", {}); S.email = j.email || S.email; S.name = j.name || S.name; var savedP = loadEmailPro(S.email); if(savedP) S.pro = savedP; else if(j.pro && Number(j.pro.exp || 0) > Date.now()){ S.pro = normalizePro(j.pro); saveEmailPro(S.email, S.pro); } else if(!S.pro || Number(S.pro.exp || 0) <= Date.now()) S.pro = null; S.usage = j.usage || S.usage; saveS(); }catch(_){}
+    renderUI();
+    if(!hasActiveSub()) await syncSubFromPlans();
+  }
+  setInterval(function(){ if(hasActiveSub()) return; var fw = getLocalFreeWindow(); if(fw.active){ renderUI(); if(fw.expiredToday && !S.running) $("genBtn").disabled = true; } }, 1000);
+
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.t;
+      document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+      document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("active", t === b); });
+      $(id).classList.add("active");
+      if(id === "vPlans"){ renderPlans(); loadMine(); }
+      if(id === "vHistory") loadHistory();
+      if(id === "vTools") renderVoices();
+    });
   });
 
-function maskKey(k) {
-  if (!k || k.length < 10) return "****";
-  return k.slice(0, 6) + "..." + k.slice(-4);
-}
+  function setAuthMode(m){ S.mode = m; var su = m === "signup"; $("authTitle").textContent = su ? "Create Account" : "Login"; $("segSignup").classList.toggle("active", su); $("segLogin").classList.toggle("active", !su); $("fName").style.display = su ? "block" : "none"; $("fTerms").style.display = su ? "flex" : "none"; $("authSubmit").textContent = su ? "Sign up & Start" : "Login"; }
+  function openAuth(m){ setAuthMode(m || "login"); msg("authMsg", "Apni details daalo."); $("authModal").classList.add("show"); }
+  function closeAuth(){ $("authModal").classList.remove("show"); $("aPass").value = ""; }
+  $("acctBtn").addEventListener("click", function(){ if(S.token){ S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.usage = null; saveS(); renderUI(); msg("studioMsg", "Logout ho gaya."); } else openAuth("login"); });
+  $("authClose").addEventListener("click", closeAuth);
+  $("segSignup").addEventListener("click", function(){ setAuthMode("signup"); });
+  $("segLogin").addEventListener("click", function(){ setAuthMode("login"); });
+  $("authSubmit").addEventListener("click", async function(){
+    var btn = $("authSubmit"); btn.disabled = true;
+    try{
+      var email = $("aMail").value.trim().toLowerCase(), pass = $("aPass").value;
+      if(!/^[a-z0-9._%+\-]+@gmail\.com$/i.test(email)) throw E("Valid Gmail daalo (you@gmail.com).");
+      if(pass.length < 8) throw E("Password kam se kam 8 characters ka ho.");
+      if(S.mode === "signup"){
+        var name = $("aName").value.trim(); if(name.length < 2) throw E("Apna naam daalo."); if(!$("aTerms").checked) throw E("Terms accept karo.");
+        msg("authMsg", "Account ban raha hai...");
+        var j = await api("/auth/signup", { name: name, email: email, password: pass, dev: devId() });
+        S.token = j.token; S.email = email; S.name = j.name || name; saveS(); closeAuth(); await refreshMe(); msg("studioMsg", "✓ Account ready: " + email, "ok");
+      } else {
+        msg("authMsg", "Login ho raha hai...");
+        var j2 = await api("/auth/login", { email: email, password: pass });
+        S.token = j2.token; S.email = email; S.name = j2.name || ""; saveS(); closeAuth(); await refreshMe(); msg("studioMsg", "✓ Logged in: " + email, "ok");
+      }
+    }catch(e){ msg("authMsg", e.message || "Failed", "err"); }
+    finally{ btn.disabled = false; }
+  });
 
-function isOwner(req, env) {
-  const pass = req.headers.get("X-Owner-Password") || "";
-  return !!env.OWNER_PASSWORD && pass === env.OWNER_PASSWORD;
-}
+  function updateEst(){ var lim = maxChars(), n = $("script").value.length; $("charStat").textContent = nf(n) + " / " + nf(lim) + " chars"; $("estStat").textContent = n ? ("≈ " + mmss(n / CPS) + " audio") : "Est: --"; }
+  $("script").addEventListener("input", function(){ var lim = maxChars(), t = $("script"); if(t.value.length > lim){ t.value = t.value.slice(0, lim); msg("studioMsg", "Max " + nf(lim) + " characters allowed.", "err"); } updateEst(); });
+  $("pasteBtn").addEventListener("click", async function(){ try{ var x = await navigator.clipboard.readText(); if(x){ $("script").value = x.slice(0, maxChars()); updateEst(); } }catch(_){ $("script").focus(); } });
+  $("clearBtn").addEventListener("click", function(){ $("script").value = ""; updateEst(); });
 
-async function loadKeys(env) {
-  if (!env.ENGINE_KV) return [];
-  const raw = await env.ENGINE_KV.get("keys_list", "json");
-  return Array.isArray(raw) ? raw : [];
-}
-
-async function saveKeys(env, keys) {
-  if (!env.ENGINE_KV) return;
-  await env.ENGINE_KV.put("keys_list", JSON.stringify(keys));
-}
-
-function shuffleActive(keys) {
-  const list = keys.filter((k) => k && k.on !== false && typeof k.key === "string" && k.key.trim().length >= 8);
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [list[i], list[j]] = [list[j], list[i]];
-  }
-  return list;
-}
-
-function buildChain(requested, allowFallback) {
-  const reqModel = String(requested || "s3-pro-free").trim();
-  const out = [reqModel];
-  if (allowFallback) {
-    for (const m of FREE_MODELS) {
-      if (!out.includes(m)) out.push(m);
+  function splitChunks(text, size){
+    var out = [], i = 0;
+    while(i < text.length){
+      var end = Math.min(i + size, text.length);
+      if(end < text.length){ var sub = text.slice(i, end), cut = Math.max(sub.lastIndexOf("\n"), sub.lastIndexOf(". "), sub.lastIndexOf("।"), sub.lastIndexOf(" ")); if(cut > Math.floor(size * 0.5)) end = i + cut + 1; }
+      var part = text.slice(i, end).trim(); if(part) out.push(part); i = end;
     }
+    return out;
   }
-  return out;
-}
 
-async function disableKey(env, keys, keyId, reason) {
-  const idx = keys.findIndex((k) => k.id === keyId);
-  if (idx >= 0) {
-    keys[idx].on = false;
-    keys[idx].lastError = reason;
-    await saveKeys(env, keys);
+  function getChain(selected){
+    var list = [selected];
+    if(!$("fbChk").checked) return list;
+    for(var i = 0; i < FREE_MODELS.length; i++){ if(list.indexOf(FREE_MODELS[i]) === -1) list.push(FREE_MODELS[i]); }
+    return list;
   }
-}
 
-async function forwardTelemetry(env, endpoint, payload) {
-  try {
-    const headers = { "Content-Type": "application/json" };
-    if (env.INTERNAL_KEY) headers["X-Internal-Key"] = env.INTERNAL_KEY;
-    await fetch(norm(endpoint), {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload)
-    });
-  } catch (_) {}
-}
+  $("stopBtn").addEventListener("click", function(){ if(S.ctrl) S.ctrl.abort(); });
+  $("replayBtn").addEventListener("click", function(){ var p = $("player"); if(p.src){ p.currentTime = 0; p.play().catch(function(){}); } });
+  $("player").addEventListener("play", function(){ $("outBox").classList.add("playing"); });
+  $("player").addEventListener("pause", function(){ $("outBox").classList.remove("playing"); });
+  $("player").addEventListener("ended", function(){ $("outBox").classList.remove("playing"); });
 
-export default {
-  async fetch(req, env, ctx) {
-    if (req.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS });
+  $("genBtn").addEventListener("click", async function(){
+    if(S.running) return;
+    if(!S.token && !S.direct){ openAuth("login"); msg("studioMsg", "Generate ke liye login zaroori hai.", "err"); return; }
+    var lim = maxChars(), raw = $("script").value.trim();
+    if(!raw){ msg("studioMsg", "Pehle script likho.", "err"); return; }
+    if(raw.length > lim){ msg("studioMsg", "Max " + nf(lim) + " characters allowed.", "err"); return; }
+
+    if(!hasActiveSub()){
+      var fw = getLocalFreeWindow();
+      if(fw.expiredToday){ msg("studioMsg", "5-minute free window khatam ho gaya — next day on hoga ya Plans se subscription lein.", "err"); renderUI(); return; }
+      if(raw.length > fw.left){ msg("studioMsg", "Free limit mein sirf " + nf(fw.left) + " chars baaki hain.", "err"); return; }
+      if(!fw.active) startOrConsumeFreeWindow(0);
     }
 
-    const url = new URL(req.url);
-    const path = url.pathname.replace(/\/+$/, "") || "/";
+    var chunks = splitChunks(raw, CHUNK), lens = chunks.map(function(c){ return c.length; }), total = lens.reduce(function(a,b){ return a+b; }, 0);
+    var fmt = $("fmtSel").value === "wav" ? "wav" : "mp3", model = $("modelSel").value, enh = $("enhChk").checked;
+    var chain = getChain(model);
+    var base = { format: fmt };
+    var ref = $("voiceId").value.trim() || $("savedSel").value; if(ref) base.reference_id = ref;
+    var lang = $("langSel").value; if(lang !== "auto" && lang !== "hinglish") base.language = lang;
 
-    try {
-      // Status & Links
-      if (path === "/" || path === "/engine/status") {
-        const keys = await loadKeys(env);
-        const active = shuffleActive(keys).length;
-        return json({
-          ok: true,
-          canGenerate: active > 0,
-          activeKeys: active,
-          totalKeys: keys.length,
-          models: FREE_MODELS,
-          links: LINKS,
-          message: active > 0
-            ? `Engine ready (${active} active keys) — Models: ${FREE_MODELS.join(", ")}`
-            : "No active API key in ENGINE_KV. Add a key in Owner panel."
-        });
-      }
+    S.running = true; S.ctrl = new AbortController(); $("genBtn").disabled = true; $("stopBtn").disabled = false;
+    $("outBox").classList.remove("show", "playing"); $("barFill").style.width = "12%"; $("pctStat").textContent = "12%";
+    S.t0 = performance.now(); clearInterval(S.th);
+    S.th = setInterval(function(){ $("timeStat").textContent = ((performance.now() - S.t0)/1000).toFixed(1) + "s"; }, 70);
 
-      // Network check
-      if (path === "/net/check") {
-        return json({ blocked: false, ok: true });
-      }
+    var blobs = new Array(chunks.length), next = 0, got = 0, failErr = null, usedModel = model, job = "";
 
-      // TTS job start
-      if (path === "/v1/tts/start" && req.method === "POST") {
-        return json({ ok: true, job: crypto.randomUUID() });
-      }
-
-      // TTS Generate (rotates keys + falls back across all free models)
-      if ((path === "/v1/tts" || path === "/tts") && req.method === "POST") {
-        const body = await req.json().catch(() => ({}));
-        const text = String(body.text || "").trim();
-        if (!text) return json({ error: "Text is required" }, 400);
-
-        const keys = await loadKeys(env);
-        const activeKeys = shuffleActive(keys);
-        if (!activeKeys.length) {
-          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
-        }
-
-        const requestedModel = body.model || req.headers.get("model") || "s3-pro-free";
-        const allowFallback = req.headers.get("X-Fallback") !== "0" && body.backup !== false;
-        const chain = buildChain(requestedModel, allowFallback);
-        const format = body.format === "wav" ? "wav" : "mp3";
-        const refId = body.reference_id || body.referenceId || body.voice_id || "";
-
-        let lastStatus = 502;
-        let lastError = "All keys and models failed";
-
-        for (const model of chain) {
-          for (const item of activeKeys) {
-            const payload = {
-              text,
-              format,
-              normalize: true,
-              latency: "balanced",
-              ...(format === "mp3" ? { mp3_bitrate: 192 } : {}),
-              ...(refId ? { reference_id: refId } : {}),
-              ...(body.language && body.language !== "auto" ? { language: body.language } : {}),
-              ...(typeof body.speed === "number" ? { prosody: { speed: body.speed } } : {})
-            };
-
-            const res = await fetch(FISH_TTS, {
-              method: "POST",
-              headers: {
-                "Authorization": "Bearer " + item.key,
-                "Content-Type": "application/json",
-                "model": model
-              },
-              body: JSON.stringify(payload)
-            });
-
-            if (res.ok) {
-              const buf = await res.arrayBuffer();
-              if (buf.byteLength > 0) {
-                const bg = Promise.all([
-                  forwardTelemetry(env, LINKS.USAGE_PROXY + "/usage/log", {
-                    chars: text.length,
-                    model,
-                    source: "jaudio-proxy"
-                  }),
-                  forwardTelemetry(env, LINKS.REVENUE_PROXY + "/usage/record", {
-                    chars: text.length,
-                    model,
-                    source: "jaudio-proxy"
-                  })
-                ]);
-                if (ctx && ctx.waitUntil) ctx.waitUntil(bg);
-
-                return new Response(buf, {
-                  status: 200,
-                  headers: {
-                    ...CORS,
-                    "Content-Type": format === "wav" ? "audio/wav" : "audio/mpeg",
-                    "X-Model-Used": model
-                  }
+    async function fetchPart(i){
+      for(var m = 0; m < chain.length; m++){
+        var curModel = chain[m];
+        for(var at = 0; at < TRIES; at++){
+          if(failErr) return;
+          try{
+            var r = S.direct
+              ? await fetch("https://api.fish.audio/v1/tts", {
+                  method: "POST",
+                  headers: { "Authorization": "Bearer " + S.direct.key, "Content-Type": "application/json", "model": curModel },
+                  signal: S.ctrl.signal,
+                  body: JSON.stringify(Object.assign({ text: chunks[i], model: curModel, normalize: true, latency: "balanced" }, fmt === "mp3" ? { mp3_bitrate: 192 } : {}, base))
+                })
+              : await call("/v1/tts", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "model": curModel, "X-Job": job, "X-Fallback": $("fbChk").checked ? "1" : "0" },
+                  signal: S.ctrl.signal,
+                  body: JSON.stringify(Object.assign({ idx: i, text: chunks[i], model: curModel }, base))
                 });
-              }
-            }
-
-            lastStatus = res.status;
-            lastError = (await res.text().catch(() => "")).slice(0, 240) || ("HTTP " + res.status);
-
-            if (res.status === 401 || res.status === 402 || res.status === 403) {
-              await disableKey(env, keys, item.id, "Disabled (" + res.status + ")");
-            }
+            if(!r.ok){ var t = await r.text(), j = null; try{ j = JSON.parse(t); }catch(_){} throw E((j && j.message) || ("HTTP " + r.status), r.status); }
+            usedModel = r.headers.get("X-Model-Used") || curModel;
+            var b = await r.blob(); if(!b.size) throw E("Empty audio", 502);
+            blobs[i] = b; got++;
+            var pct = Math.min(97, Math.round((got / chunks.length) * 97));
+            $("barFill").style.width = pct + "%"; $("pctStat").textContent = pct + "%";
+            msg("studioMsg", "Generating (" + usedModel + "): " + got + " / " + chunks.length + "...");
+            return;
+          }catch(err){
+            if(err.name === "AbortError") throw err;
+            if(at === TRIES - 1 && m === chain.length - 1){ failErr = err; return; }
+            await sleep(140 * (at + 1));
           }
-        }
-
-        return json({ code: "tts_failed", error: lastError, status: lastStatus }, lastStatus >= 400 ? lastStatus : 502);
-      }
-
-      // Instant Voice Clone (/model)
-      if (path === "/model" && req.method === "POST") {
-        const keys = await loadKeys(env);
-        const activeKeys = shuffleActive(keys);
-        if (!activeKeys.length) {
-          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
-        }
-
-        const formBytes = await req.arrayBuffer();
-        const ct = req.headers.get("Content-Type") || "";
-        let lastStatus = 502;
-        let lastText = '{"error":"Clone failed"}';
-
-        for (const item of activeKeys) {
-          const r = await fetch(FISH_MODEL, {
-            method: "POST",
-            headers: {
-              "Authorization": "Bearer " + item.key,
-              ...(ct ? { "Content-Type": ct } : {})
-            },
-            body: formBytes
-          });
-          lastStatus = r.status;
-          lastText = await r.text();
-          if (r.ok) {
-            return new Response(lastText, {
-              status: 200,
-              headers: { "Content-Type": "application/json", ...CORS }
-            });
-          }
-          if (r.status === 401 || r.status === 402 || r.status === 403) {
-            await disableKey(env, keys, item.id, "Disabled (" + r.status + ")");
-          }
-        }
-
-        return new Response(lastText, {
-          status: lastStatus >= 400 ? lastStatus : 502,
-          headers: { "Content-Type": "application/json", ...CORS }
-        });
-      }
-
-      // Transcribe / ASR (/v1/asr)
-      if (path === "/v1/asr" && req.method === "POST") {
-        const keys = await loadKeys(env);
-        const activeKeys = shuffleActive(keys);
-        if (!activeKeys.length) {
-          return json({ code: "nokeys", error: "No active API key in ENGINE_KV" }, 503);
-        }
-
-        const formBytes = await req.arrayBuffer();
-        const ct = req.headers.get("Content-Type") || "";
-        const model = req.headers.get("model") || "transcribe-2-pro";
-        let lastStatus = 502;
-        let lastText = '{"error":"ASR failed"}';
-
-        for (const item of activeKeys) {
-          const r = await fetch(FISH_ASR, {
-            method: "POST",
-            headers: {
-              "Authorization": "Bearer " + item.key,
-              "model": model,
-              ...(ct ? { "Content-Type": ct } : {})
-            },
-            body: formBytes
-          });
-          lastStatus = r.status;
-          lastText = await r.text();
-          if (r.ok) {
-            return new Response(lastText, {
-              status: 200,
-              headers: { "Content-Type": "application/json", ...CORS }
-            });
-          }
-          if (r.status === 401 || r.status === 402 || r.status === 403) {
-            await disableKey(env, keys, item.id, "Disabled (" + r.status + ")");
-          }
-        }
-
-        return new Response(lastText, {
-          status: lastStatus >= 400 ? lastStatus : 502,
-          headers: { "Content-Type": "application/json", ...CORS }
-        });
-      }
-
-      // Owner Key Management
-      if (path.startsWith("/owner/keys")) {
-        if (!isOwner(req, env)) return json({ error: "Invalid owner password" }, 401);
-        const keys = await loadKeys(env);
-
-        if (path === "/owner/keys") {
-          return json({
-            keys: keys.map((k) => ({
-              id: k.id,
-              label: k.label || "Key",
-              masked: maskKey(k.key),
-              on: k.on !== false,
-              lastError: k.lastError || ""
-            }))
-          });
-        }
-
-        const body = await req.json().catch(() => ({}));
-
-        if (path === "/owner/keys/add") {
-          const newKey = String(body.key || "").trim();
-          if (newKey.length < 16) return json({ error: "Invalid API key" }, 400);
-          if (!keys.some((k) => k.key === newKey)) {
-            keys.unshift({
-              id: crypto.randomUUID(),
-              label: String(body.label || "JAS Key").slice(0, 40),
-              key: newKey,
-              on: true,
-              lastError: ""
-            });
-            await saveKeys(env, keys);
-          }
-          return json({ ok: true, total: keys.length });
-        }
-
-        if (path === "/owner/keys/toggle") {
-          const k = keys.find((x) => x.id === body.id);
-          if (k) {
-            k.on = !!body.on;
-            if (k.on) k.lastError = "";
-            await saveKeys(env, keys);
-          }
-          return json({ ok: true });
-        }
-
-        if (path === "/owner/keys/delete") {
-          const next = keys.filter((x) => x.id !== body.id);
-          await saveKeys(env, next);
-          return json({ ok: true, total: next.length });
         }
       }
-
-      // Plans Proxy Pass-through
-      if (path.startsWith("/plans/")) {
-        const headers = new Headers(req.headers);
-        headers.delete("host");
-        const r = await fetch(norm(LINKS.PLANS_PROXY) + path, {
-          method: req.method,
-          headers,
-          body: req.method === "GET" || req.method === "HEAD" ? undefined : await req.arrayBuffer()
-        });
-        return new Response(await r.arrayBuffer(), {
-          status: r.status,
-          headers: { "Content-Type": r.headers.get("Content-Type") || "application/json", ...CORS }
-        });
-      }
-
-      return json({ error: "Route not found: " + path }, 404);
-    } catch (err) {
-      return json({ error: err && err.message ? err.message : "Worker error" }, 500);
     }
+
+    try{
+      if(!S.direct && !hasActiveSub()){ var st = await api("/v1/tts/start", { lens: lens }, { signal: S.ctrl.signal }); job = st.job || ""; }
+      var wn = Math.min(WORKERS, chunks.length);
+      await Promise.all(Array.from({ length: wn }, function(){ return (async function(){ while(!failErr && next < chunks.length){ await fetchPart(next++); } })(); }));
+      if(failErr) throw failErr;
+
+      var finalBlob = new Blob(blobs, { type: fmt === "wav" ? "audio/wav" : "audio/mpeg" });
+      if(S.urlMain) URL.revokeObjectURL(S.urlMain);
+      S.urlMain = URL.createObjectURL(finalBlob);
+      var fname = "janusia-" + Date.now() + "." + fmt;
+      $("player").src = S.urlMain; $("dlLink").href = S.urlMain; $("dlLink").download = fname;
+      $("outMetaModel").textContent = usedModel; $("outMetaFmt").textContent = fmt.toUpperCase() + (enh ? " • Instant Enhance" : ""); $("outMetaSize").textContent = (finalBlob.size / 1048576).toFixed(2) + " MB";
+      $("outBox").classList.add("show"); $("barFill").style.width = "100%"; $("pctStat").textContent = "100%";
+
+      startOrConsumeFreeWindow(total); renderUI();
+      var secs = ((performance.now() - S.t0)/1000).toFixed(1);
+      msg("studioMsg", "✓ Voice ready in " + secs + "s (" + usedModel + ")", "ok");
+      $("player").play().catch(function(){});
+
+      await histPut({ id: Date.now() + "-" + Math.random().toString(36).slice(2,6), email: S.email || "direct", t: Date.now(), title: raw.slice(0, 60), fmt: fmt, mb: (finalBlob.size / 1048576).toFixed(2), fname: fname, blob: finalBlob });
+      if(S.email) usageCall("/usage/log", { email: S.email, name: S.name || "", chars: total, secs: Math.max(1, Math.round(total / CPS)), model: usedModel, paid: hasActiveSub() }, false);
+      revenueCall("/usage/record", { email: S.email || "guest", chars: total, secs: Math.max(1, Math.round(total / CPS)), model: usedModel, paid: hasActiveSub() }, false);
+    }catch(e){
+      if(e.name === "AbortError") msg("studioMsg", "Stopped.");
+      else msg("studioMsg", "Error: " + (e.message || "Failed"), "err");
+    }finally{ clearInterval(S.th); S.running = false; $("genBtn").disabled = false; $("stopBtn").disabled = true; }
+  });
+
+  $("engCheckBtn").addEventListener("click", async function(){
+    $("engCheckBtn").disabled = true; msg("engCheckMsg", "Checking engine status...");
+    try{ var r = await call("/engine/status", { method: "GET" }), j = await r.json(); msg("engCheckMsg", j.message || "Ready", j.canGenerate ? "ok" : "err"); }
+    catch(e){ msg("engCheckMsg", "Check failed: " + e.message, "err"); }
+    finally{ $("engCheckBtn").disabled = false; }
+  });
+
+  $("dConnect").addEventListener("click", function(){ var k = $("dKey").value.trim(); if(k.length < 20){ msg("dMsg", "Valid key paste karo.", "err"); return; } S.direct = { key: k }; $("dKey").value = ""; $("dPill").textContent = "ON"; $("dPill").className = "pill ok"; $("dConnect").disabled = true; $("dDisc").disabled = false; msg("dMsg", "✓ Direct Key connected.", "ok"); renderUI(); });
+  $("dDisc").addEventListener("click", function(){ S.direct = null; $("dPill").textContent = "Off"; $("dPill").className = "pill"; $("dConnect").disabled = false; $("dDisc").disabled = true; msg("dMsg", "Disconnected."); renderUI(); });
+
+  function getSavedVoices(){ try{ return JSON.parse(localStorage.getItem("jn_v:" + (S.email || "guest")) || "[]"); }catch(_){ return []; } }
+  function putSavedVoices(v){ try{ localStorage.setItem("jn_v:" + (S.email || "guest"), JSON.stringify(v)); }catch(_){} }
+  function renderVoices(){
+    var sv = getSavedVoices();
+    $("savedSel").innerHTML = '<option value="">— Default Voice —</option><optgroup label="Janusia Library">' + DEF_VOICES.map(function(v){ return '<option value="' + esc(v.id) + '">' + esc(v.name) + '</option>'; }).join("") + '</optgroup>' + (sv.length ? '<optgroup label="My Voices">' + sv.map(function(v){ return '<option value="' + esc(v.id) + '">' + esc(v.name) + '</option>'; }).join("") + '</optgroup>' : "");
+    $("libList").innerHTML = DEF_VOICES.map(function(v){ return '<div><strong>' + esc(v.name) + '</strong><small class="mono">' + esc(v.id) + '</small><div class="row"><button class="btn good" data-useid="' + esc(v.id) + '" data-usename="' + esc(v.name) + '" type="button">Use</button><button class="btn" data-copy="' + esc(v.id) + '" type="button">Copy</button></div></div>'; }).join("");
+    $("voiceList").innerHTML = sv.length ? sv.map(function(v, idx){ return '<div class="item"><div><strong>' + esc(v.name) + '</strong><small class="mono">' + esc(v.id) + '</small></div><div class="row"><button class="btn good" data-useid="' + esc(v.id) + '" data-usename="' + esc(v.name) + '" type="button">Use</button><button class="btn danger" data-delv="' + idx + '" type="button">Delete</button></div></div>'; }).join("") : '<div class="msg">Koi saved voice nahi.</div>';
   }
-};
+  $("savedSel").addEventListener("change", function(){ if(this.value) $("voiceId").value = this.value; });
+  $("vSave").addEventListener("click", function(){ var name = $("vName").value.trim() || "Custom Voice", id = $("vId").value.trim(); if(!/^[A-Za-z0-9_-]{8,64}$/.test(id)){ alert("Valid Voice ID daalo."); return; } var sv = getSavedVoices().filter(function(x){ return x.id !== id; }); sv.unshift({ id: id, name: name }); putSavedVoices(sv); $("vName").value = ""; $("vId").value = ""; renderVoices(); });
+  document.addEventListener("click", async function(e){ var b = e.target.closest("button"); if(!b) return; if(b.dataset.useid){ $("voiceId").value = b.dataset.useid; document.querySelector('[data-t="vStudio"]').click(); msg("studioMsg", "Voice selected: " + (b.dataset.usename || ""), "ok"); } if(b.dataset.copy){ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }catch(_){} } if(b.dataset.delv !== undefined){ var sv = getSavedVoices(); sv.splice(Number(b.dataset.delv), 1); putSavedVoices(sv); renderVoices(); } });
+
+  $("pickAud").addEventListener("click", function(){ $("cAudio").value = ""; $("cAudio").click(); });
+  $("cAudio").addEventListener("change", function(){ $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
+  $("cloneBtn").addEventListener("click", async function(){
+    if(!S.token && !S.direct){ openAuth("login"); return; }
+    var title = $("cName").value.trim(), file = $("cAudio").files[0];
+    if(!title || !file){ msg("cloneMsg", "Voice name aur audio sample dono chahiye.", "err"); return; }
+    if(file.size > FILE_MAX){ msg("cloneMsg", "Audio 15 MB se chhota hona chahiye.", "err"); return; }
+    $("cloneBtn").disabled = true; msg("cloneMsg", "Voice clone ban raha hai...");
+    try{
+      var fd = new FormData(); fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3"); fd.append("visibility", "private"); fd.append("train_mode", "fast");
+      var r = await call("/model", { method: "POST", headers: { "model": $("modelSel").value }, body: fd });
+      var j = await r.json(); if(!r.ok) throw E(j.message || "Clone failed", r.status);
+      var id = j._id || j.id || (j.data && (j.data._id || j.data.id)) || ""; if(!id) throw E("Voice ID nahi mila.", 502);
+      var sv = getSavedVoices(); sv.unshift({ id: id, name: title }); putSavedVoices(sv); renderVoices(); $("voiceId").value = id;
+      msg("cloneMsg", "✓ Voice cloned! ID: " + id, "ok");
+    }catch(e){ msg("cloneMsg", "Error: " + e.message, "err"); }
+    finally{ $("cloneBtn").disabled = false; }
+  });
+
+  $("pickAsr").addEventListener("click", function(){ $("asrFile").value = ""; $("asrFile").click(); });
+  $("asrFile").addEventListener("change", function(){ $("asrName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
+  $("asrBtn").addEventListener("click", async function(){
+    if(!S.token){ openAuth("login"); return; }
+    var f = $("asrFile").files[0]; if(!f){ msg("asrMsg", "Audio file chuno.", "err"); return; }
+    $("asrBtn").disabled = true; msg("asrMsg", "Transcribing...");
+    try{
+      var fd = new FormData(); fd.append("audio", f, f.name || "audio.mp3"); fd.append("ignore_timestamps", "true");
+      var r = await call("/v1/asr", { method: "POST", headers: { "model": "transcribe-2-pro" }, body: fd });
+      var raw = await r.text(), j = null; try{ j = JSON.parse(raw); }catch(_){}
+      if(!r.ok) throw E((j && j.message) || "Transcribe failed", r.status);
+      $("asrOut").value = (j && (j.text || (j.data && j.data.text))) || raw;
+      msg("asrMsg", "✓ Transcribe complete.", "ok");
+    }catch(e){ msg("asrMsg", "Error: " + e.message, "err"); }
+    finally{ $("asrBtn").disabled = false; }
+  });
+  $("asrCopy").addEventListener("click", async function(){ if($("asrOut").value) try{ await navigator.clipboard.writeText($("asrOut").value); }catch(_){} });
+
+  /* History (30-day rolling) */
+  function idb(){ if(!S.dbp) S.dbp = new Promise(function(res, rej){ if(!window.indexedDB){ rej(new Error("no idb")); return; } var r = indexedDB.open("janusia", 1); r.onupgradeneeded = function(){ r.result.createObjectStore("h", { keyPath: "id" }); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ rej(r.error); }; }); return S.dbp; }
+  function tx(m, fn){ return idb().then(function(db){ return new Promise(function(res, rej){ var t = db.transaction("h", m), q = fn(t.objectStore("h")); t.oncomplete = function(){ res(q && q.result); }; t.onerror = function(){ rej(t.error); }; }); }); }
+  async function histPut(rec){ try{ await tx("readwrite", function(s){ return s.put(rec); }); }catch(_){ S.mem.unshift(rec); } }
+  async function histDel(id){ S.mem = S.mem.filter(function(x){ return x.id !== id; }); try{ await tx("readwrite", function(s){ return s.delete(id); }); }catch(_){} }
+  async function histAll(){ var a = []; try{ a = (await tx("readonly", function(s){ return s.getAll(); })) || []; }catch(_){} return a.concat(S.mem); }
+  async function loadHistory(){
+    S.urls.forEach(function(u){ URL.revokeObjectURL(u); }); S.urls = [];
+    var all = await histAll(), cut = Date.now() - HISTORY_DAYS * DAY, list = [];
+    for(var i=0;i<all.length;i++){ if(all[i].t < cut) await histDel(all[i].id); else if(all[i].email === (S.email || "direct")) list.push(all[i]); }
+    list.sort(function(a,b){ return b.t - a.t; });
+    $("histBox").innerHTML = list.length ? list.map(function(h){ var u = URL.createObjectURL(h.blob); S.urls.push(u); return '<div class="item"><div><strong>' + esc(h.title) + '</strong><small>' + esc(new Date(h.t).toLocaleString()) + ' • ' + esc(h.fmt.toUpperCase()) + ' • ' + esc(h.mb) + ' MB</small><audio controls preload="none" src="' + u + '"></audio></div><div class="row"><a class="btn" href="' + u + '" download="' + esc(h.fname) + '">Save</a><button class="btn danger" data-hdel="' + esc(h.id) + '" type="button">Delete</button></div></div>'; }).join("") : '<div class="msg">Abhi koi history nahi hai.</div>';
+  }
+  $("histBox").addEventListener("click", async function(e){ var b = e.target.closest("[data-hdel]"); if(b){ await histDel(b.dataset.hdel); loadHistory(); } });
+  $("clrHist").addEventListener("click", async function(){ var all = await histAll(); for(var i=0;i<all.length;i++) await histDel(all[i].id); loadHistory(); });
+
+  function renderPlans(){ $("planGrid").innerHTML = PLANS.map(function(p){ return '<div class="plan' + (p.rec ? ' rec' : '') + '"><div class="row"><strong>' + esc(p.name) + '</strong><span class="pill ok">' + esc(p.days) + '</span></div><div class="price">₹' + nf(p.price) + '</div><ul>' + p.gets.map(function(g){ return '<li>' + esc(g) + '</li>'; }).join("") + '</ul><button class="' + (p.rec ? 'big' : 'btn good') + '" data-buy="' + p.id + '" type="button">Choose Plan →</button></div>'; }).join(""); }
+  $("planGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-buy]"); if(!b) return;
+    if(!S.token){ openAuth("login"); msg("authMsg", "Plan kharidne ke liye pehle login karo.", "err"); return; }
+    S.plan = PLANS.find(function(x){ return x.id === b.dataset.buy; }); if(!S.plan) return;
+    $("payTitle").textContent = S.plan.name; $("payAmt").textContent = "₹" + nf(S.plan.price);
+    $("payUpi").href = "upi://pay?pa=Q442191271@ybl&pn=Mrs%20Sangita%20Devi&am=" + S.plan.price.toFixed(2) + "&cu=INR&tn=Janusia%20" + encodeURIComponent(S.plan.name);
+    $("utrInp").value = ""; msg("utrMsg", "UPI button se pay karke 12-digit UTR daalein.");
+    $("payModal").classList.add("show");
+  });
+  $("payClose").addEventListener("click", function(){ $("payModal").classList.remove("show"); });
+  $("utrBtn").addEventListener("click", async function(){
+    var utr = $("utrInp").value.trim(); if(!/^\d{12}$/.test(utr)){ msg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err"); return; }
+    $("utrBtn").disabled = true; msg("utrMsg", "Submitting UTR...");
+    try{ var j = await plansCall("/plans/utr", { plan: S.plan.id, utr: utr }, false); $("payModal").classList.remove("show"); msg("planMsg", j.message || "✓ UTR submit ho gaya!", "ok"); loadMine(); }
+    catch(e){ msg("utrMsg", e.message || "UTR submit failed", "err"); }
+    finally{ $("utrBtn").disabled = false; }
+  });
+  async function loadMine(){
+    if(!S.token){ $("mineList").innerHTML = '<div class="msg">Login karke apne payments dekhein.</div>'; return; }
+    try{
+      var items = (await plansCall("/plans/mine", {}, false)).items || [];
+      if(!hasActiveSub() && items.length){ var actItem = items.find(function(x){ return x && (x.status === "redeemed" || x.status === "approved"); }); if(actItem){ S.pro = normalizePro({ label: actItem.plan, exp: actItem.exp }, actItem.plan); saveEmailPro(S.email, S.pro); saveS(); renderUI(); } }
+      $("mineList").innerHTML = items.length ? items.map(function(u){ var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : "warn"; return '<div class="item"><div><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + '</strong><small class="mono">UTR: ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + '</span></small>' + (u.code ? '<div class="otp">' + esc(u.code) + '</div>' : '') + '</div>' + (u.code && u.status !== "redeemed" && !hasActiveSub() ? '<button class="btn good" data-actcode="' + esc(u.code) + '" type="button">Activate</button>' : (hasActiveSub() ? '<span class="pill ok">Active ✓</span>' : '')) + '</div>'; }).join("") : '<div class="msg">Abhi koi payment request nahi hai.</div>';
+    }catch(e){ $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; }
+  }
+  $("mineRef").addEventListener("click", loadMine);
+  $("mineList").addEventListener("click", function(e){ var b = e.target.closest("[data-actcode]"); if(b) redeemCode(b.dataset.actcode); });
+  async function redeemCode(code){
+    if(!S.token){ openAuth("login"); return; }
+    code = String(code || "").trim().toUpperCase(); if(!code){ msg("codeMsg", "Pass code daalo.", "err"); return; }
+    msg("codeMsg", "Activating code...");
+    try{ var j = await plansCall("/key/redeem", { code: code }, false); var daysMap = { "Starter Creator Pass": 7, "Pro Studio Pass": 28, "Creator Plus Pass": 30, "Unlimited Studio Pass": 28 }; var lbl = j.label || (S.plan && S.plan.name) || "Pro Studio Pass"; var d = daysMap[lbl] || 28; S.pro = { label: lbl, days: d, exp: Date.now() + d * DAY }; saveEmailPro(S.email, S.pro); saveS(); renderUI(); msg("codeMsg", "✓ Subscription activate ho gaya (" + d + " din).", "ok"); $("codeInp").value = ""; loadMine(); }
+    catch(e){ msg("codeMsg", e.message || "Redeem failed", "err"); }
+  }
+  $("codeBtn").addEventListener("click", function(){ redeemCode($("codeInp").value); });
+
+  $("ownUnlock").addEventListener("click", async function(){ var p = $("ownPass").value; if(!p) return; S.owner = p; try{ await api("/owner/keys", {}, { owner: true }); $("ownPass").value = ""; $("ownLock").style.display = "none"; $("ownOpen").style.display = "grid"; loadKeys(); loadUtrs(); loadStats(); loadUsers(); }catch(e){ S.owner = ""; msg("ownLockMsg", e.message || "Password galat hai.", "err"); } });
+  $("ownLock2").addEventListener("click", function(){ S.owner = ""; $("ownOpen").style.display = "none"; $("ownLock").style.display = "flex"; });
+
+  async function loadStats(){ try{ var res = await revenueCall("/usage/monthly", {}, true), st = (res && res.stats) || {}; var f = st.free || { chars:0, minutes:0 }, p = st.paid || { chars:0, minutes:0 }; $("statBox").innerHTML = '<div><b>Free Usage</b>' + nf(f.chars) + ' chars • ' + nf(f.minutes) + ' min</div>' + '<div><b>Paid Usage</b>' + nf(p.chars) + ' chars • ' + nf(p.minutes) + ' min</div>' + '<div><b>Paid Count</b>' + nf(st.paidCount || 0) + ' activations</div>' + '<div><b>Total Revenue</b>₹' + nf(st.totalRevenue || st.revenue || 0) + '</div>'; }catch(_){} }
+  $("statRef").addEventListener("click", loadStats);
+
+  async function loadUtrs(){ try{ var items = (await plansCall("/owner/utrs", {}, true)).items || []; $("utrList").innerHTML = items.length ? items.map(function(u){ var cls = u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad"; return '<div class="item"><div><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + ' <span class="pill ' + cls + '">' + esc(u.status) + '</span></strong><small>' + esc(u.email) + ' • UTR: ' + esc(u.utr) + '</small>' + (u.code ? '<div class="otp">' + esc(u.code) + '</div>' : '') + '</div>' + (u.status === "pending" ? '<div class="row"><button class="btn good" data-aputr="' + esc(u.utr) + '" type="button">Confirm &amp; Activate</button><button class="btn danger" data-rjutr="' + esc(u.utr) + '" type="button">Reject</button></div>' : '') + '</div>'; }).join("") : '<div class="msg">Koi pending UTR nahi.</div>'; }catch(e){ $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; } }
+  $("utrRef").addEventListener("click", loadUtrs);
+  $("utrList").addEventListener("click", async function(e){ var b = e.target.closest("button"); if(!b) return; try{ if(b.dataset.aputr){ b.disabled = true; var r = await plansCall("/owner/utr/approve", { utr: b.dataset.aputr }, true); if(r.amount) revenueCall("/usage/revenue", { amount: Number(r.amount), paidCount: 1, email: r.email || "", plan: r.plan || "" }, false); msg("ownMsg", "✓ Payment confirmed! Code: " + r.code, "ok"); loadUtrs(); loadStats(); } if(b.dataset.rjutr){ b.disabled = true; await plansCall("/owner/utr/reject", { utr: b.dataset.rjutr }, true); loadUtrs(); } }catch(err){ msg("ownMsg", err.message, "err"); } });
+
+  async function loadUsers(){ var j = await usageCall("/usage/users", {}, true), users = (j && j.users) || []; $("userList").innerHTML = users.length ? users.map(function(u){ return '<div class="item"><div><strong>' + esc(u.email) + '</strong><small>' + nf(u.gens) + ' gens • ' + nf(u.chars) + ' chars</small></div></div>'; }).join("") : '<div class="msg">Users list khali hai.</div>'; }
+  $("usersRef").addEventListener("click", loadUsers);
+  $("limSet").addEventListener("click", async function(){ var email = $("limEmail").value.trim().toLowerCase(), chars = Number($("limChars").value) || 0; await usageCall("/usage/limit/set", { email: email, dailyChars: chars, reset: false }, true); msg("limMsg", "✓ Limit updated for " + email, "ok"); });
+  $("limReset").addEventListener("click", async function(){ var email = $("limEmail").value.trim().toLowerCase(); await usageCall("/usage/limit/set", { email: email, reset: true }, true); msg("limMsg", "✓ Reset to default 5 min/day for " + email, "ok"); });
+
+  async function loadKeys(){ try{ var keys = (await api("/owner/keys", {}, { owner: true })).keys || []; $("fkList").innerHTML = keys.length ? keys.map(function(k){ return '<div class="item"><div><strong>' + esc(k.label) + '</strong><small class="mono">' + esc(k.masked) + ' • <span class="pill ' + (k.on ? 'ok' : 'bad') + '">' + (k.on ? 'ON' : 'OFF') + '</span></small></div><div class="row"><button class="btn" data-tgk="' + esc(k.id) + '" data-on="' + (k.on ? '0' : '1') + '" type="button">' + (k.on ? 'OFF' : 'ON') + '</button><button class="btn danger" data-dlk="' + esc(k.id) + '" type="button">Delete</button></div></div>'; }).join("") : '<div class="msg err">Koi engine key nahi added hai.</div>'; }catch(e){ $("fkList").innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; } }
+  $("keysRef").addEventListener("click", loadKeys);
+  $("fkAdd").addEventListener("click", async function(){ try{ await api("/owner/keys/add", { label: $("fkLabel").value.trim() || "JAS Key", key: $("fkKey").value.trim() }, { owner: true }); $("fkLabel").value = ""; $("fkKey").value = ""; msg("ownMsg", "✓ Engine key added.", "ok"); loadKeys(); }catch(e){ msg("ownMsg", e.message, "err"); } });
+  $("fkList").addEventListener("click", async function(e){ var b = e.target.closest("button"); if(!b) return; try{ if(b.dataset.tgk){ await api("/owner/keys/toggle", { id: b.dataset.tgk, on: b.dataset.on === "1" }, { owner: true }); loadKeys(); } if(b.dataset.dlk){ await api("/owner/keys/delete", { id: b.dataset.dlk }, { owner: true }); loadKeys(); } }catch(err){ msg("ownMsg", err.message, "err"); } });
+
+  loadS(); renderVoices(); renderPlans(); renderUI(); checkVpnClient(); refreshMe();
+})();
+</script>
+</body>
+</html>

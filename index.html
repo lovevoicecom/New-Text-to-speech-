@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Janusia Studio (Janu Free TTS) — index.html (Build v3.1)
+  Janusia Studio (Janu Free TTS) — index.html (S3 Pro Fixed)
   Endpoints:
     PROXY         = https://jaudio-proxy.polished-haze-db97.workers.dev
     USAGE_PROXY   = https://usagekv.rt5gfrrf.workers.dev
@@ -134,18 +134,19 @@ audio{display:block;width:100%;height:38px}
       </div>
       <div class="card">
         <strong>Settings</strong>
-        <div><label for="modelSel">Working Free Models</label>
+        <div><label for="modelSel">S3 Pro &amp; Working Models</label>
           <select id="modelSel">
-            <option value="s3-pro-free" selected>S3 Pro Free (Default / Fast)</option>
+            <option value="s3-pro-free" selected>S3 Pro Free (New Flagship Free)</option>
+            <option value="s3-pro">S3 Pro (Standard / Credit)</option>
             <option value="s2.1-pro-free">S2.1 Pro Free</option>
-            <option value="s2-pro-free">S2 Pro Free</option>
+            <option value="s2.1-pro">S2.1 Pro</option>
           </select>
         </div>
         <div class="g2">
           <div><label for="fmtSel">Format</label><select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV (Lossless)</option></select></div>
           <div><label for="langSel">Language</label><select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select></div>
         </div>
-        <label class="sw" for="fbChk"><input id="fbChk" type="checkbox" checked /> Auto-switch to backup free model if busy</label>
+        <label class="sw" for="fbChk"><input id="fbChk" type="checkbox" checked /> Auto-switch to backup model if busy</label>
         <label class="sw" for="enhChk"><input id="enhChk" type="checkbox" checked /> Instant Studio Enhance (Zero-Lag Polish)</label>
         <div><label for="savedSel">Voice Library</label><select id="savedSel"><option value="">— Default Voice —</option></select></div>
         <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
@@ -313,7 +314,7 @@ audio{display:block;width:100%;height:38px}
 
   var FREE_DAILY_CHARS = 4200, FREE_SCRIPT_MAX = 5000, PRO_MAX = 60000;
   var CHUNK = 2200, WORKERS = 3, TRIES = 2, DAY = 86400000, HISTORY_DAYS = 30, FREE_WINDOW_MS = 300000, CPS = 14, FILE_MAX = 15 * 1024 * 1024;
-  var FREE_MODELS = ["s3-pro-free", "s2.1-pro-free", "s2-pro-free"];
+  var MODEL_FALLBACKS = ["s3-pro-free", "s3-pro", "s2.1-pro-free", "s2.1-pro"];
   var DEF_VOICES = [
     { id: "fcad38c8e6fd43c6b755d426a5f63184", name: "Hank" },
     { id: "61857cc7983e4a9eb064f7b348a86fab", name: "Rudra" },
@@ -524,7 +525,7 @@ audio{display:block;width:100%;height:38px}
   function getChain(selected){
     var list = [selected];
     if(!$("fbChk").checked) return list;
-    for(var i = 0; i < FREE_MODELS.length; i++){ if(list.indexOf(FREE_MODELS[i]) === -1) list.push(FREE_MODELS[i]); }
+    for(var i = 0; i < MODEL_FALLBACKS.length; i++){ if(list.indexOf(MODEL_FALLBACKS[i]) === -1) list.push(MODEL_FALLBACKS[i]); }
     return list;
   }
 
@@ -551,9 +552,8 @@ audio{display:block;width:100%;height:38px}
     var chunks = splitChunks(raw, CHUNK), lens = chunks.map(function(c){ return c.length; }), total = lens.reduce(function(a,b){ return a+b; }, 0);
     var fmt = $("fmtSel").value === "wav" ? "wav" : "mp3", model = $("modelSel").value, enh = $("enhChk").checked;
     var chain = getChain(model);
-    var base = { format: fmt };
-    var ref = $("voiceId").value.trim() || $("savedSel").value; if(ref) base.reference_id = ref;
-    var lang = $("langSel").value; if(lang !== "auto" && lang !== "hinglish") base.language = lang;
+    var ref = $("voiceId").value.trim() || $("savedSel").value;
+    var lang = $("langSel").value;
 
     S.running = true; S.ctrl = new AbortController(); $("genBtn").disabled = true; $("stopBtn").disabled = false;
     $("outBox").classList.remove("show", "playing"); $("barFill").style.width = "12%"; $("pctStat").textContent = "12%";
@@ -568,20 +568,26 @@ audio{display:block;width:100%;height:38px}
         for(var at = 0; at < TRIES; at++){
           if(failErr) return;
           try{
+            // S3 Pro official schema: `model` goes in HTTP header, clean JSON body without extra keys
+            var cleanBody = { text: chunks[i], format: fmt, normalize: true, latency: "balanced" };
+            if(fmt === "mp3") cleanBody.mp3_bitrate = 192;
+            if(ref) cleanBody.reference_id = ref;
+            if(lang !== "auto" && lang !== "hinglish") cleanBody.language = lang;
+
             var r = S.direct
               ? await fetch("https://api.fish.audio/v1/tts", {
                   method: "POST",
                   headers: { "Authorization": "Bearer " + S.direct.key, "Content-Type": "application/json", "model": curModel },
                   signal: S.ctrl.signal,
-                  body: JSON.stringify(Object.assign({ text: chunks[i], model: curModel, normalize: true, latency: "balanced" }, fmt === "mp3" ? { mp3_bitrate: 192 } : {}, base))
+                  body: JSON.stringify(cleanBody)
                 })
               : await call("/v1/tts", {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "model": curModel, "X-Job": job, "X-Fallback": $("fbChk").checked ? "1" : "0" },
                   signal: S.ctrl.signal,
-                  body: JSON.stringify(Object.assign({ idx: i, text: chunks[i], model: curModel }, base))
+                  body: JSON.stringify(Object.assign({ idx: i }, cleanBody))
                 });
-            if(!r.ok){ var t = await r.text(), j = null; try{ j = JSON.parse(t); }catch(_){} throw E((j && j.message) || ("HTTP " + r.status), r.status); }
+            if(!r.ok){ var t = await r.text(), j = null; try{ j = JSON.parse(t); }catch(_){} throw E((j && (j.message || j.error)) || ("HTTP " + r.status), r.status); }
             usedModel = r.headers.get("X-Model-Used") || curModel;
             var b = await r.blob(); if(!b.size) throw E("Empty audio", 502);
             blobs[i] = b; got++;
